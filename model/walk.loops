@@ -1,0 +1,2983 @@
+# written by combos.py 120 11 walk moving
+@ walk 000
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	or $24,$2,$8
+	sll $8,$8,1
+	dsll $15,$24,16
+	andi $3,$15,1
+	beq $3,$0,2f
+	nop
+	and $13,$24,$8
+2:
+	sll $13,$8,1
+	lh $24,34($6)
+	andi $3,$3,2
+	bne $3,$0,2f
+	nop
+	or $3,$13,$13
+	or $12,$13,$3
+	and $11,$12,$24
+2:
+	daddu $2,$3,$11
+	or $14,$12,$12
+	daddu $12,$11,$2
+	and $2,$14,$12
+	daddu $8,$2,$14
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 001
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $24,$3,$9
+	xor $13,$11,$8
+	lb $12,23($5)
+	dsubu $25,$15,$9
+	lw $9,48($6)
+	lh $2,12($5)
+	and $12,$9,$12
+	lw $13,36($5)
+	sb $13,9($7)
+	and $12,$9,$3
+	sll $11,$8,8
+	addu $25,$13,$24
+	lb $15,4($5)
+	dsll $2,$10,1
+	dsrl $3,$11,1
+	dsrl $11,$2,15
+	daddu $13,$3,$12
+	lw $24,48($6)
+	lw $3,8($5)
+	lhu $12,42($6)
+	sd $14,8($7)
+	lw $2,36($5)
+	dsll $13,$25,16
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 002
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	or $9,$3,$13
+	dsubu $12,$9,$9
+	and $2,$9,$9
+	lhu $8,14($6)
+	srl $24,$12,16
+	lwu $15,56($6)
+	and $15,$15,$15
+	dsll $24,$15,8
+	dsrl $8,$15,1
+	sb $24,47($7)
+	sh $24,32($7)
+	dsubu $9,$24,$2
+	xor $8,$25,$14
+	dsll $12,$9,16
+	or $14,$24,$2
+	lw $11,56($6)
+	lb $3,15($5)
+	and $10,$3,$14
+	sb $3,4($7)
+	srl $2,$10,8
+	lbu $12,4($5)
+	lwu $8,60($5)
+	sd $13,8($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 003
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	lw $14,32($6)
+	ld $15,24($6)
+	dmult $14,$14
+	mflo $9
+	xor $2,$14,$2
+	dsll $13,$2,1
+	lbu $14,58($6)
+	dmult $12,$13
+	mflo $13
+	dsubu $12,$14,$13
+	lhu $8,2($5)
+	and $9,$8,$8
+	lbu $13,15($6)
+	lwu $14,52($5)
+	dsubu $24,$14,$14
+	dsrl $9,$13,15
+	dmult $24,$9
+	mflo $9
+	sh $8,30($7)
+	xor $25,$9,$9
+	dsubu $15,$25,$3
+	ld $11,8($6)
+	dsll $13,$9,1
+	or $8,$15,$13
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 004
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	sb $8,59($7)
+	and $12,$3,$14
+	dsubu $12,$24,$9
+	dsubu $3,$12,$15
+	srl $15,$12,8
+	sll $3,$10,8
+	lh $8,42($6)
+	ld $8,48($5)
+	lbu $11,38($6)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 005
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $12,$8,$2
+	lw $3,48($6)
+	lwu $3,48($5)
+	xor $2,$12,$3
+	lwu $12,0($5)
+	or $14,$2,$12
+	lbu $24,56($5)
+	lwu $2,48($5)
+	dsll $12,$24,16
+	sll $11,$12,15
+	sll $2,$12,1
+	lw $2,20($6)
+	lh $2,40($6)
+	or $25,$2,$2
+	dsll $14,$2,1
+	sd $2,8($7)
+	and $14,$2,$2
+	xor $10,$25,$14
+	lwu $12,44($5)
+	sh $14,38($7)
+	lw $11,32($6)
+	lwu $15,24($6)
+	lb $9,25($5)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 006
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $9,35($5)
+	lwu $8,28($6)
+	sll $13,$11,8
+	sb $13,27($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 007
+%setup random
+%iter 512
+%align 7
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $8,$15,$14
+	srl $11,$3,1
+	srl $24,$15,16
+	xor $3,$3,$24
+	lh $25,40($6)
+	sh $25,40($7)
+	addu $10,$25,$15
+	srl $11,$10,8
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 008
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $15,$15,$9
+	dsubu $8,$8,$15
+	xor $2,$10,$9
+	srl $3,$2,15
+	lbu $11,10($6)
+	lhu $3,2($5)
+	or $14,$12,$3
+	addu $8,$11,$3
+	dsll $25,$25,1
+	or $3,$24,$14
+	lw $24,0($6)
+	ld $3,48($6)
+	lb $25,20($6)
+	srl $14,$3,15
+	and $24,$13,$3
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 009
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $3,$2,8
+	xor $14,$3,$8
+	addu $14,$3,$3
+	sd $13,48($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 010
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	and $2,$12,$14
+	lb $2,60($6)
+	or $8,$2,$8
+	sh $8,16($7)
+	lw $10,4($5)
+	dsrl $8,$2,1
+	addu $13,$8,$10
+	daddu $9,$13,$8
+	dsubu $2,$3,$13
+	sll $11,$13,15
+	and $3,$2,$9
+	lbu $24,50($6)
+	ld $3,56($5)
+	andi $3,$24,1
+	bne $3,$0,2f
+	nop
+	sh $8,36($7)
+	lw $25,36($6)
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 011
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	lhu $10,34($6)
+	lhu $13,48($5)
+	dsubu $8,$8,$25
+	daddu $9,$13,$3
+	and $12,$12,$3
+	sh $8,48($7)
+	dsll $25,$15,16
+	lhu $9,2($6)
+	or $9,$24,$14
+	ld $10,8($5)
+	xor $14,$10,$11
+	lw $25,24($5)
+	lbu $24,25($5)
+	daddu $11,$12,$11
+	dsubu $15,$13,$8
+	lw $3,32($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 012
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $8,$2,$3
+	dsll $12,$8,8
+	lwu $8,36($6)
+	dsrl $9,$8,16
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 013
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $11,16($6)
+	addu $24,$2,$2
+	sd $15,8($7)
+	srl $10,$24,16
+	sd $25,48($7)
+	sb $14,42($7)
+	sll $2,$11,15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 014
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	dmult $9,$3
+	mflo $9
+	srl $25,$2,1
+	srl $9,$9,1
+	andi $3,$24,2
+	bne $3,$0,2f
+	nop
+	daddu $14,$15,$9
+2:
+	sb $15,58($7)
+	daddu $13,$9,$25
+	dmult $12,$13
+	mflo $15
+	and $13,$13,$10
+	and $25,$13,$9
+	dmult $13,$2
+	mflo $8
+	lwu $14,24($5)
+	addu $11,$2,$10
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 015
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $13,48($5)
+	and $8,$3,$3
+	lw $24,36($6)
+	and $8,$13,$13
+	lhu $8,10($6)
+	movn $15,$8,$24
+	lw $10,52($5)
+	addu $14,$9,$15
+	xor $13,$15,$2
+	sd $14,0($7)
+	addu $13,$13,$11
+	lw $10,20($5)
+	addu $25,$10,$13
+	or $10,$13,$25
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 016
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $8,$2,1
+	srl $25,$8,15
+	dmult $8,$25
+	mflo $24
+	dsrl $2,$8,15
+	xor $13,$2,$24
+	addiu $5,$5,1
+	addiu $6,$6,1
+	addiu $7,$7,1
+@ walk 017
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	srl $2,$15,15
+	dsubu $13,$9,$2
+	lw $8,16($6)
+	dsrl $12,$2,8
+	daddu $24,$13,$3
+	andi $3,$25,12
+	beq $3,$0,2f
+	dsubu $11,$9,$3
+	or $15,$15,$12
+	lbu $25,43($5)
+2:
+	srl $12,$9,1
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 018
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	lh $9,50($5)
+	ld $10,56($6)
+	srl $9,$8,16
+	sll $10,$10,1
+	lwu $10,48($5)
+	dsubu $9,$8,$11
+	lbu $2,41($6)
+	sll $10,$12,1
+	xor $15,$13,$9
+	addu $8,$10,$14
+	lw $10,40($6)
+	lb $9,35($6)
+	dsrl $3,$11,15
+	dsll $2,$8,16
+	ld $25,32($5)
+	sh $11,14($7)
+	sw $25,32($7)
+	or $11,$12,$13
+	dsubu $13,$9,$25
+	lhu $24,30($5)
+	lh $8,60($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 019
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$12,7
+	bne $3,$0,2f
+	dsll $2,$3,15
+	dsrl $24,$24,16
+	dsubu $3,$11,$24
+2:
+	lw $14,52($6)
+	or $2,$3,$12
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 020
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $10,28($7)
+	or $2,$8,$8
+	xor $14,$2,$3
+	sw $8,0($7)
+	dsubu $8,$25,$8
+	and $12,$13,$10
+	dsubu $11,$14,$24
+	daddu $3,$11,$3
+	sw $11,60($7)
+	and $10,$12,$2
+	srl $10,$25,15
+	sll $9,$8,8
+	lh $24,16($6)
+	lb $9,48($6)
+	dsubu $10,$9,$9
+	lh $10,50($6)
+	sh $10,14($7)
+	sh $10,14($7)
+	srl $8,$14,15
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 021
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $12,$8,$2
+	lb $14,36($5)
+	or $12,$14,$10
+	dsubu $10,$12,$12
+	lhu $11,28($5)
+	dsll $8,$10,1
+	and $13,$8,$10
+	and $14,$8,$8
+	and $10,$14,$14
+	xor $25,$13,$13
+	daddu $10,$8,$25
+	daddu $9,$25,$25
+	addu $13,$9,$25
+	or $12,$24,$10
+	sd $12,0($7)
+	xor $24,$13,$13
+	and $10,$24,$12
+	dsubu $25,$10,$24
+	dsubu $8,$24,$25
+	daddu $2,$25,$25
+	dsubu $2,$25,$2
+	andi $3,$2,1
+	bne $3,$0,2f
+	daddu $24,$2,$10
+	dsubu $25,$2,$2
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 022
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	sd $8,8($7)
+	or $12,$25,$8
+	sh $12,4($7)
+	srl $13,$12,15
+	lw $2,40($5)
+	sll $9,$13,16
+	andi $3,$13,7
+	beq $3,$0,2f
+	daddu $8,$3,$2
+	lhu $14,44($6)
+2:
+	addu $9,$8,$8
+	or $2,$14,$3
+	sb $8,46($7)
+	and $3,$9,$9
+	srl $13,$9,1
+	dsubu $14,$14,$25
+	lh $12,0($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 023
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $10,$8,$2
+	dsubu $2,$15,$10
+	movz $9,$25,$10
+	or $10,$12,$9
+	sll $14,$2,16
+	daddu $24,$10,$10
+	lb $13,49($5)
+	lw $9,56($5)
+	and $24,$9,$13
+	lwu $15,28($5)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 024
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $14,$2,1
+	dsll $11,$8,1
+	lwu $25,44($5)
+	lb $13,9($6)
+	daddu $9,$25,$15
+	andi $3,$12,7
+	beq $3,$0,2f
+	nop
+	dsubu $14,$13,$24
+	addu $3,$13,$13
+	and $24,$25,$25
+2:
+	sd $3,48($7)
+	dsll $3,$3,15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 025
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$2,12
+	beq $3,$0,2f
+	dsubu $15,$3,$2
+	srl $8,$15,1
+	dsrl $8,$3,8
+2:
+	daddu $9,$8,$12
+	dsubu $10,$25,$8
+	lbu $12,14($6)
+	or $12,$24,$9
+	and $13,$12,$12
+	xor $3,$14,$15
+	and $3,$3,$12
+	srl $11,$3,16
+	or $14,$11,$11
+	daddu $11,$24,$11
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 026
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $2,$3,15
+	andi $3,$2,2
+	bne $3,$0,2f
+	daddu $3,$8,$8
+	or $3,$2,$11
+2:
+	and $11,$3,$2
+	and $2,$3,$24
+	andi $3,$11,12
+	beq $3,$0,2f
+	nop
+	lbu $15,27($5)
+	sd $15,8($7)
+2:
+	or $24,$15,$12
+	dsll $3,$15,15
+	lw $25,12($5)
+	dsll $9,$24,1
+	dsrl $10,$3,16
+	dsrl $24,$12,16
+	srl $3,$12,8
+	sw $24,20($7)
+	lh $15,48($6)
+	ld $13,40($5)
+	dsll $25,$11,16
+	and $3,$25,$15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 027
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	sb $3,58($7)
+	dsll $24,$2,15
+	sll $15,$24,8
+	lhu $13,18($6)
+	andi $3,$10,1
+	beq $3,$0,2f
+	nop
+	sw $24,20($7)
+2:
+	sw $15,12($7)
+	andi $3,$10,12
+	bne $3,$0,2f
+	sll $24,$13,15
+	and $10,$13,$15
+	daddu $14,$10,$15
+2:
+	sh $14,32($7)
+	dsubu $13,$10,$14
+	dsrl $24,$13,15
+	lhu $9,8($5)
+	lwu $25,8($6)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 028
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$2,1
+	beq $3,$0,2f
+	dsll $12,$8,8
+	dsrl $25,$8,1
+2:
+	xor $14,$8,$8
+	and $8,$25,$14
+	andi $3,$25,7
+	beq $3,$0,2f
+	nop
+	dsrl $3,$14,8
+	or $2,$8,$14
+	addu $3,$2,$2
+2:
+	addiu $5,$5,1
+	addiu $6,$6,1
+	addiu $7,$7,1
+@ walk 029
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $3,28($7)
+	and $14,$2,$8
+	lw $24,44($6)
+	dsrl $9,$14,8
+	dsubu $9,$14,$24
+	sll $15,$9,1
+	addu $9,$9,$15
+	dsll $3,$9,8
+	addu $11,$3,$11
+	addu $9,$3,$12
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 030
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $2,$3,16
+	daddu $9,$12,$8
+	dsubu $8,$8,$11
+	addu $24,$2,$2
+	addu $3,$24,$8
+	andi $3,$8,1
+	bne $3,$0,2f
+	nop
+	xor $15,$8,$3
+2:
+	addu $9,$3,$3
+	and $24,$24,$3
+	srl $11,$24,16
+	dsll $13,$24,16
+	dsrl $12,$24,8
+	andi $3,$13,7
+	beq $3,$0,2f
+	and $10,$11,$11
+	sll $8,$12,15
+	xor $13,$8,$8
+	addu $8,$13,$13
+2:
+	dsrl $25,$13,15
+	and $24,$13,$8
+	or $25,$25,$8
+	andi $3,$24,1
+	bne $3,$0,2f
+	srl $2,$25,1
+	dsrl $2,$2,15
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 031
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $3,$2,$24
+	dsubu $10,$3,$13
+	addu $9,$14,$9
+	dsrl $24,$10,8
+	lwu $10,36($5)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 032
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	sb $24,43($7)
+	srl $24,$8,1
+	sh $8,48($7)
+	addu $15,$24,$10
+	lwu $25,4($6)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 033
+%setup random
+%iter 512
+%align 10
+%init li $7,24576
+%init addu $7,$7,$6
+	lh $24,62($5)
+	dsubu $9,$3,$13
+	ld $3,16($6)
+	addu $3,$24,$9
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 034
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	srl $2,$3,15
+	addu $14,$8,$3
+	xor $11,$14,$8
+	and $14,$2,$14
+	ld $24,48($5)
+	daddu $12,$14,$3
+	xor $10,$12,$12
+	dsll $9,$24,8
+	lbu $15,19($5)
+	sll $10,$15,1
+	lh $2,54($5)
+	sh $2,8($7)
+	or $13,$2,$15
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 035
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $13,$8,$2
+	xor $3,$13,$8
+	and $24,$3,$3
+	xor $15,$13,$25
+	addu $10,$3,$3
+	dsrl $13,$15,16
+	daddu $13,$10,$15
+	sd $24,48($7)
+	sdl $10,6($7)
+	sdr $10,13($7)
+	sd $13,32($7)
+	and $15,$14,$13
+	sb $11,54($7)
+	dsubu $25,$13,$10
+	sdl $13,4($7)
+	sdr $13,11($7)
+	sdl $25,25($7)
+	sdr $25,32($7)
+	sw $15,60($7)
+	daddu $8,$14,$13
+	ldl $25,35($5)
+	ldr $25,42($5)
+	lbu $10,43($6)
+	or $24,$13,$10
+	or $15,$10,$24
+	daddu $10,$24,$3
+	lb $25,46($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 036
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	srl $8,$12,15
+	ld $15,24($5)
+	addu $9,$8,$2
+	and $11,$25,$24
+	or $25,$25,$15
+	and $9,$15,$25
+	lw $15,40($5)
+	lhu $13,54($5)
+	sh $15,44($7)
+	dsubu $13,$9,$2
+	lbu $25,8($5)
+	xor $14,$13,$13
+	sb $12,2($7)
+	sh $2,18($7)
+	lhu $2,58($6)
+	and $10,$25,$9
+	and $8,$2,$8
+	and $14,$13,$9
+	sd $14,24($7)
+	sll $13,$14,16
+	sll $2,$9,15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 037
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $14,$2,16
+	dsll $12,$13,8
+	lwu $9,8($5)
+	and $2,$14,$9
+	lw $11,8($5)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 038
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	ldl $12,29($5)
+	ldr $12,36($5)
+	lw $15,4($5)
+	or $24,$9,$9
+	lhu $15,2($5)
+	and $11,$9,$9
+	dsubu $10,$14,$11
+	and $2,$9,$2
+	sh $24,2($7)
+	sd $11,32($7)
+	sdl $11,42($7)
+	sdr $11,49($7)
+	lwu $2,36($6)
+	sdl $2,43($7)
+	sdr $2,50($7)
+	and $9,$2,$2
+	sb $9,30($7)
+	addu $24,$24,$24
+	lh $25,40($6)
+	and $2,$15,$25
+	or $8,$2,$25
+	andi $3,$15,1
+	beq $3,$0,2f
+	nop
+	lwu $15,28($6)
+	dsubu $9,$3,$2
+2:
+	dsubu $11,$15,$25
+	sb $15,18($7)
+	or $8,$2,$11
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 039
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$8,1
+	beq $3,$0,2f
+	xor $8,$3,$8
+	xor $25,$8,$8
+2:
+	sll $2,$8,1
+	or $10,$8,$2
+	lwu $8,20($6)
+	sw $3,4($7)
+	addu $25,$2,$2
+	andi $3,$8,2
+	bne $3,$0,2f
+	addu $15,$25,$25
+	sw $13,32($7)
+	daddu $12,$15,$15
+	lhu $9,40($6)
+2:
+	xor $25,$15,$12
+	lw $10,24($6)
+	lhu $25,0($5)
+	xor $24,$10,$10
+	addu $13,$10,$10
+	sd $13,48($7)
+	dsubu $24,$24,$13
+	andi $3,$24,12
+	beq $3,$0,2f
+	nop
+	dsrl $15,$24,15
+	and $24,$13,$15
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 040
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $8,$3,$2
+	sdl $3,13($7)
+	sdr $3,20($7)
+	ld $11,8($6)
+	sw $14,28($7)
+	sdl $10,45($7)
+	sdr $10,52($7)
+	srl $9,$8,1
+	dsrl $14,$13,15
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 041
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	sw $8,52($7)
+	lh $24,60($6)
+	ld $11,8($5)
+	or $8,$8,$8
+	lbu $15,29($5)
+	srl $9,$8,1
+	daddu $25,$8,$8
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 042
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $10,6($6)
+	lh $3,12($5)
+	andi $3,$10,1
+	beq $3,$0,2f
+	nop
+	dsrl $24,$10,1
+2:
+	dsrl $11,$3,1
+	ld $2,24($5)
+	sw $2,40($7)
+	sw $11,52($7)
+	sh $3,12($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 043
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	sd $3,8($7)
+	addu $14,$15,$2
+	lw $15,52($6)
+	addu $10,$12,$8
+	dsubu $10,$15,$10
+	srl $11,$10,1
+	andi $3,$10,12
+	bne $3,$0,2f
+	nop
+	or $9,$11,$10
+	and $12,$9,$10
+	sw $11,24($7)
+2:
+	ld $11,56($5)
+	xor $2,$9,$11
+	xor $12,$11,$12
+	sll $15,$11,1
+	daddu $14,$2,$15
+	xor $10,$12,$15
+	sb $10,4($7)
+	dsll $8,$10,16
+	sd $14,0($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 044
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $11,$24,$11
+	lbu $13,48($5)
+	lb $3,44($6)
+	dsrl $12,$24,15
+	dsll $10,$3,1
+	dsrl $15,$3,16
+	or $24,$24,$12
+	sh $13,26($7)
+	dsrl $3,$15,1
+	dsll $9,$24,15
+	srl $13,$11,1
+	sll $15,$9,8
+	xor $3,$15,$9
+	lwu $9,44($5)
+	daddu $15,$15,$15
+	dsrl $8,$11,1
+	dsubu $9,$9,$9
+	daddu $13,$3,$10
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 045
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	sb $15,43($7)
+	sb $3,25($7)
+	sh $3,56($7)
+	xor $2,$11,$3
+	daddu $15,$8,$12
+	lh $3,52($5)
+	daddu $10,$13,$2
+	and $11,$12,$14
+	daddu $10,$11,$12
+	dsrl $3,$11,8
+	and $2,$2,$2
+	xor $24,$2,$3
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 046
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $25,16($6)
+	dsll $15,$15,1
+	lb $12,0($5)
+	sw $15,12($7)
+	lhu $12,0($6)
+	daddu $12,$25,$10
+	lwu $2,8($5)
+	dsll $15,$12,16
+	sb $8,34($7)
+	lw $3,20($6)
+	srl $8,$14,15
+	sh $9,58($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 047
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $3,26($5)
+	lbu $9,15($5)
+	sw $3,32($7)
+	movz $14,$3,$3
+	lwu $11,16($5)
+	daddu $25,$9,$9
+	sw $14,4($7)
+	xor $24,$25,$14
+	sll $25,$24,16
+	addu $25,$25,$24
+	lh $9,18($6)
+	dsll $8,$9,1
+	movn $24,$25,$9
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 048
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $14,$3,$2
+	sd $3,56($7)
+	dsrl $15,$14,15
+	xor $9,$14,$13
+	sh $24,50($7)
+	lw $11,44($5)
+	movz $25,$10,$15
+	daddu $11,$25,$11
+	lwu $9,36($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 049
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	and $3,$15,$8
+	and $25,$25,$8
+	xor $8,$9,$14
+	sb $15,59($7)
+	or $12,$14,$2
+	sb $25,21($7)
+	dsubu $25,$11,$14
+	dmult $12,$25
+	mflo $3
+	dsrl $9,$25,1
+	sh $9,62($7)
+	dmult $13,$2
+	mflo $24
+	dsll $11,$24,8
+	lhu $25,16($6)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 050
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $3,$2,$2
+	ld $15,56($5)
+	sll $15,$25,16
+	movn $2,$3,$3
+	and $9,$15,$15
+	sll $15,$15,1
+	dsubu $9,$9,$15
+	xor $13,$15,$9
+	addu $2,$15,$9
+	dsubu $12,$3,$9
+	and $2,$13,$12
+	dsubu $15,$2,$2
+	xor $9,$12,$2
+	lb $25,62($5)
+	movz $12,$9,$15
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 051
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	lh $9,20($5)
+	lw $9,0($5)
+	daddu $24,$9,$9
+	xor $8,$9,$24
+	srl $14,$24,1
+	srl $8,$14,16
+	ld $9,40($6)
+	and $10,$8,$14
+	and $15,$9,$9
+	dsrl $14,$15,1
+	addu $3,$12,$10
+	lh $14,56($5)
+	sb $3,18($7)
+	dsll $14,$14,1
+	dsll $15,$3,1
+	lw $24,20($6)
+	lw $15,4($5)
+	daddu $10,$15,$15
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 052
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $2,2($7)
+	dsrl $24,$3,1
+	xor $10,$3,$25
+	lw $10,32($5)
+	and $8,$24,$10
+	andi $3,$10,1
+	bne $3,$0,2f
+	nop
+	lb $9,8($5)
+2:
+	daddu $24,$13,$8
+	sh $9,28($7)
+	lhu $3,48($6)
+	addu $2,$8,$9
+	and $14,$24,$14
+	sb $14,30($7)
+	daddu $15,$10,$10
+	dsrl $15,$13,1
+	lwu $10,24($5)
+	addu $24,$10,$15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 053
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	dsrl $10,$8,1
+	sll $14,$15,8
+	xor $8,$10,$14
+	xor $8,$8,$14
+	xor $9,$14,$8
+	sd $13,40($7)
+	lw $10,8($5)
+	xor $15,$13,$12
+	dsubu $8,$9,$15
+	dsll $24,$15,16
+	dsubu $11,$13,$8
+	xor $2,$8,$13
+	sd $2,32($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 054
+%setup random
+%iter 512
+%align 7
+%init li $7,24576
+%init addu $7,$7,$6
+	or $11,$2,$2
+	lhu $13,60($5)
+	and $12,$14,$11
+	lh $13,32($6)
+	dsubu $14,$12,$15
+	sd $8,24($7)
+	daddu $8,$2,$10
+	movz $2,$14,$13
+	lh $11,60($6)
+	lw $24,28($5)
+	sh $11,60($7)
+	lh $12,60($5)
+	daddu $3,$13,$15
+	lbu $8,42($6)
+	lb $2,33($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 055
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	lhu $3,12($5)
+	xor $13,$3,$8
+	addu $14,$14,$13
+	daddu $3,$12,$9
+	andi $3,$13,1
+	bne $3,$0,2f
+	srl $10,$3,1
+	daddu $14,$3,$11
+	sd $10,0($7)
+2:
+	sw $8,56($7)
+	lhu $12,2($5)
+	xor $11,$25,$12
+	sll $10,$12,16
+	andi $3,$25,2
+	beq $3,$0,2f
+	nop
+	and $11,$25,$10
+2:
+	ld $25,56($5)
+	xor $9,$3,$10
+	dsrl $14,$9,8
+	or $13,$10,$15
+	or $14,$15,$12
+	xor $14,$14,$25
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 056
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $12,$3,8
+	or $11,$2,$11
+	dsll $14,$11,16
+	and $12,$14,$12
+	and $24,$12,$11
+	dsll $3,$8,15
+	lwu $8,8($6)
+	xor $3,$8,$8
+	lb $13,42($6)
+	sll $2,$13,16
+	dsrl $14,$3,15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 057
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $11,59($5)
+	xor $10,$11,$11
+	xor $12,$11,$10
+	xor $13,$11,$12
+	lh $8,46($6)
+	dsubu $9,$11,$8
+	andi $3,$13,1
+	beq $3,$0,2f
+	sll $10,$13,15
+	and $25,$8,$9
+2:
+	or $10,$9,$25
+	dmult $12,$25
+	mflo $3
+	or $3,$10,$25
+	sb $10,10($7)
+	or $15,$10,$10
+	andi $3,$3,12
+	bne $3,$0,2f
+	nop
+	daddu $11,$15,$15
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 058
+%setup random
+%iter 512
+%align 10
+%init li $7,24576
+%init addu $7,$7,$6
+	and $2,$12,$3
+	ld $8,8($6)
+	xor $14,$13,$12
+	lhu $11,36($5)
+	lbu $12,24($5)
+	lw $14,16($5)
+	dsubu $25,$10,$14
+	or $13,$3,$24
+	andi $3,$2,2
+	beq $3,$0,2f
+	nop
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 059
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	lhu $11,50($6)
+	xor $2,$3,$10
+	lwu $3,52($6)
+	or $13,$13,$9
+	dsrl $25,$2,8
+	sw $14,48($7)
+	dsll $25,$13,16
+	xor $15,$25,$3
+	lbu $24,5($6)
+	xor $2,$25,$13
+	sd $8,56($7)
+	sh $8,58($7)
+	and $2,$13,$15
+	sb $10,54($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 060
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	sw $10,8($7)
+	lw $2,12($5)
+	lb $2,23($5)
+	sb $2,52($7)
+	or $25,$25,$8
+	lh $13,0($5)
+	sb $12,28($7)
+	lhu $8,8($6)
+	lhu $3,10($6)
+	srl $13,$13,8
+	srl $8,$15,15
+	xor $13,$13,$10
+	dsrl $8,$14,16
+	sw $25,36($7)
+	dsrl $3,$8,15
+	sb $13,1($7)
+	xor $15,$13,$3
+	srl $14,$13,1
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 061
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $9,$8,16
+	addu $12,$9,$14
+	sw $11,0($7)
+	addu $24,$8,$3
+	andi $3,$14,12
+	bne $3,$0,2f
+	dsll $12,$9,15
+	lh $10,48($5)
+	sll $13,$3,1
+2:
+	lbu $11,12($5)
+	lwu $3,56($5)
+	andi $3,$14,2
+	beq $3,$0,2f
+	dsubu $15,$13,$15
+	lh $12,50($6)
+2:
+	lw $2,48($5)
+	xor $15,$12,$2
+	daddu $15,$12,$11
+	srl $24,$3,15
+	dsubu $2,$13,$15
+	lhu $3,40($5)
+	dsrl $13,$15,15
+	srl $8,$13,8
+	dsll $24,$2,16
+	xor $8,$13,$8
+	dsrl $15,$10,8
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 062
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $10,24($6)
+	lw $15,32($5)
+	dsll $10,$10,16
+	xor $15,$10,$10
+	dsubu $13,$10,$15
+	or $9,$15,$13
+	sll $3,$11,15
+	daddu $10,$13,$12
+	lhu $13,62($5)
+	lbu $25,47($6)
+	lwu $13,56($6)
+	andi $3,$13,1
+	bne $3,$0,2f
+	sll $9,$2,8
+	sd $13,40($7)
+	or $15,$11,$9
+	sh $15,32($7)
+2:
+	andi $3,$12,2
+	bne $3,$0,2f
+	nop
+	xor $13,$15,$9
+2:
+	sh $15,10($7)
+	and $14,$9,$13
+	addu $10,$8,$3
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 063
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $3,$15,$8
+	dsll $14,$9,1
+	sw $14,8($7)
+	dsubu $13,$15,$11
+	sb $24,19($7)
+	lh $2,30($6)
+	lbu $15,25($5)
+	lwu $25,8($5)
+	daddu $2,$11,$15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 064
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $11,24($5)
+	andi $3,$8,1
+	beq $3,$0,2f
+	nop
+	dsubu $3,$24,$11
+2:
+	addu $3,$8,$3
+	andi $3,$11,12
+	beq $3,$0,2f
+	srl $11,$3,15
+	dsubu $11,$11,$3
+	dsrl $13,$13,8
+	lhu $12,56($6)
+2:
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 065
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $9,$3,$2
+	sh $8,0($7)
+	dsubu $3,$8,$12
+	daddu $11,$9,$9
+	daddu $8,$11,$3
+	lhu $3,38($6)
+	and $25,$3,$25
+	lbu $15,29($5)
+	dsrl $24,$25,8
+	addu $24,$25,$25
+	lwu $24,0($6)
+	addu $2,$13,$14
+	sll $25,$8,15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 066
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	sd $13,16($7)
+	or $15,$3,$12
+	lw $12,40($6)
+	dsll $10,$25,8
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 067
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	srl $25,$8,15
+	xor $8,$3,$3
+	lb $8,2($5)
+	sw $11,56($7)
+	andi $3,$3,7
+	bne $3,$0,2f
+	dsrl $8,$13,16
+	and $25,$15,$9
+2:
+	srl $2,$25,16
+	lb $11,12($5)
+	sb $11,45($7)
+	andi $3,$12,1
+	bne $3,$0,2f
+	dsrl $14,$13,8
+	and $3,$25,$11
+	sll $14,$11,1
+2:
+	lhu $24,30($6)
+	lw $3,28($6)
+	or $14,$3,$14
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 068
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$8,7
+	bne $3,$0,2f
+	nop
+	dmult $3,$3
+	mflo $15
+	lwu $11,8($6)
+	addu $2,$11,$15
+2:
+	addu $24,$15,$11
+	xor $24,$2,$2
+	and $14,$2,$12
+	andi $3,$14,1
+	bne $3,$0,2f
+	nop
+	and $3,$24,$25
+	dsrl $25,$13,16
+2:
+	daddu $13,$14,$2
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 069
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $8,$2,$2
+	lbu $9,1($5)
+	sll $3,$9,15
+	sb $3,56($7)
+	lbu $9,57($6)
+	dsll $13,$9,1
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 070
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $2,$9,$8
+	sdl $12,7($7)
+	sdr $12,14($7)
+	lwu $25,52($5)
+	sdl $14,36($7)
+	sdr $14,43($7)
+	sb $11,20($7)
+	andi $3,$25,1
+	beq $3,$0,2f
+	sll $15,$8,8
+	sdl $2,12($7)
+	sdr $2,19($7)
+2:
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 071
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	sd $9,8($7)
+	daddu $10,$2,$2
+	lbu $11,51($6)
+	sd $10,0($7)
+	dsrl $2,$8,15
+	dsubu $9,$11,$3
+	lw $11,52($6)
+	lbu $3,60($6)
+	lhu $14,58($6)
+	or $8,$11,$9
+	or $25,$14,$13
+	sh $14,22($7)
+	sh $25,26($7)
+	lbu $10,62($6)
+	dsrl $14,$9,15
+	or $13,$25,$25
+	addu $24,$10,$10
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 072
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $15,$3,8
+	sll $14,$24,8
+	xor $2,$9,$12
+	daddu $10,$14,$15
+	dsrl $24,$10,16
+	andi $3,$10,12
+	bne $3,$0,2f
+	nop
+	or $15,$24,$15
+2:
+	andi $3,$8,1
+	bne $3,$0,2f
+	sll $15,$14,16
+	sh $24,62($7)
+	xor $24,$12,$15
+2:
+	daddu $25,$15,$15
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2
+@ walk 073
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $10,$8,$3
+	xor $8,$11,$24
+	xor $2,$8,$8
+	dmult $2,$10
+	mflo $24
+	lhu $10,22($5)
+	dsrl $15,$14,16
+	sd $14,56($7)
+	daddu $24,$10,$10
+	or $14,$15,$15
+	andi $3,$24,12
+	bne $3,$0,2f
+	srl $10,$14,1
+	lhu $3,8($5)
+2:
+	dsll $9,$10,16
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 074
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	or $13,$12,$2
+	dsubu $25,$3,$15
+	or $10,$24,$3
+	sd $24,32($7)
+	andi $3,$8,1
+	bne $3,$0,2f
+	srl $2,$3,15
+	lh $13,38($6)
+	or $10,$25,$2
+2:
+	lh $8,14($6)
+	sb $9,30($7)
+	sb $10,49($7)
+	dsrl $24,$25,15
+	and $14,$25,$12
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 075
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $15,4($6)
+	lw $8,48($6)
+	sw $15,12($7)
+	and $8,$25,$8
+	and $14,$25,$24
+	sd $15,24($7)
+	sll $10,$8,15
+	ld $24,16($5)
+	lbu $3,17($5)
+	lb $14,36($6)
+	addu $13,$13,$25
+	sw $14,36($7)
+	dsubu $14,$24,$3
+	sb $10,15($7)
+	sd $9,32($7)
+	sll $12,$14,1
+	lw $11,60($6)
+	and $24,$10,$10
+	and $10,$3,$10
+	ld $10,32($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 076
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $10,46($7)
+	sll $24,$14,8
+	dmult $15,$9
+	mflo $3
+	srl $3,$14,16
+	lw $15,52($5)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 077
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	sb $8,13($7)
+	addu $24,$8,$8
+	xor $13,$9,$8
+	daddu $25,$8,$15
+	daddu $8,$25,$25
+	dsll $12,$13,15
+	dsubu $11,$12,$12
+	daddu $13,$13,$11
+	lb $3,43($5)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 078
+%setup random
+%iter 512
+%align 10
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $8,$8,$2
+	or $14,$12,$25
+	lhu $24,54($6)
+	dsrl $12,$8,1
+	ldl $24,25($5)
+	ldr $24,32($5)
+	and $11,$3,$2
+	dsubu $24,$24,$24
+	lwu $3,32($6)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 079
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$10,1
+	bne $3,$0,2f
+	sll $12,$8,8
+	ldl $3,12($5)
+	ldr $3,19($5)
+	lwu $10,60($6)
+	sb $8,54($7)
+2:
+	and $13,$25,$12
+	or $3,$10,$8
+	sdl $11,3($7)
+	sdr $11,10($7)
+	sdl $24,38($7)
+	sdr $24,45($7)
+	addu $25,$13,$2
+	dsubu $2,$3,$13
+	ldl $15,30($5)
+	ldr $15,37($5)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 080
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $15,34($5)
+	dsubu $11,$8,$3
+	sh $15,46($7)
+	or $8,$25,$3
+	ld $11,0($6)
+	daddu $2,$8,$12
+	lwu $10,0($6)
+	sh $2,40($7)
+	ld $14,0($5)
+	sll $13,$10,1
+	sh $14,46($7)
+	addu $25,$10,$14
+	sb $13,56($7)
+	lw $11,44($5)
+	lb $14,51($5)
+	ld $25,8($5)
+	and $11,$14,$14
+	dsrl $2,$14,15
+	dsubu $25,$11,$25
+	xor $2,$25,$8
+	dsll $13,$11,1
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 081
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $8,$3,8
+	andi $3,$3,2
+	beq $3,$0,2f
+	and $10,$3,$3
+	dsubu $8,$11,$8
+	lw $2,60($6)
+	dsubu $25,$2,$2
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 082
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $9,24($5)
+	and $8,$8,$9
+	xor $11,$8,$9
+	dsubu $9,$11,$11
+	lb $8,31($6)
+	and $9,$11,$11
+	movz $12,$9,$9
+	dsubu $10,$8,$8
+	lwu $10,40($6)
+	addu $12,$12,$10
+	daddu $12,$10,$10
+	sh $12,12($7)
+	lb $2,22($5)
+	sb $2,16($7)
+	addu $2,$2,$12
+	addu $25,$2,$2
+	lbu $3,1($6)
+	daddu $9,$25,$25
+	daddu $13,$9,$9
+	movz $24,$13,$3
+	lb $15,59($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 083
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $10,60($6)
+	lbu $24,51($5)
+	and $8,$24,$24
+	addu $8,$24,$24
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 084
+%setup random
+%iter 512
+%align 7
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $25,$24,1
+	sw $3,24($7)
+	lhu $25,28($5)
+	andi $3,$25,1
+	bne $3,$0,2f
+	nop
+	xor $9,$12,$2
+	dsubu $12,$3,$14
+	or $11,$14,$3
+2:
+	and $11,$3,$10
+	or $11,$13,$25
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 085
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $3,$3,$14
+	lw $2,0($5)
+	xor $9,$13,$9
+	sd $13,0($7)
+	addu $24,$24,$3
+	sb $24,40($7)
+	lw $24,4($5)
+	addu $2,$13,$24
+	ldl $11,47($5)
+	ldr $11,54($5)
+	sd $3,0($7)
+	sdl $9,18($7)
+	sdr $9,25($7)
+	andi $3,$3,2
+	bne $3,$0,2f
+	dsrl $8,$9,1
+	or $24,$2,$9
+	ldl $3,44($5)
+	ldr $3,51($5)
+2:
+	sdl $9,7($7)
+	sdr $9,14($7)
+	xor $9,$11,$8
+	sll $25,$11,8
+	xor $8,$10,$25
+	addu $9,$2,$15
+	xor $24,$10,$25
+	lwu $13,44($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 086
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $9,16($6)
+	andi $3,$14,2
+	bne $3,$0,2f
+	nop
+	lwu $8,8($5)
+	and $11,$2,$8
+2:
+	srl $2,$9,16
+	xor $8,$2,$13
+	addu $9,$13,$8
+	lh $10,4($6)
+	sb $10,11($7)
+	srl $25,$8,1
+	sll $12,$10,16
+	daddu $10,$12,$25
+	or $8,$9,$3
+	sb $12,45($7)
+	or $10,$13,$10
+	sd $10,56($7)
+	daddu $14,$10,$8
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 087
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	and $10,$2,$13
+	ldl $8,33($5)
+	ldr $8,40($5)
+	dsubu $11,$8,$8
+	sdl $13,46($7)
+	sdr $13,53($7)
+	and $8,$8,$15
+	lh $8,50($5)
+	addu $14,$8,$8
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 088
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $9,0($5)
+	and $10,$8,$11
+	lbu $11,3($6)
+	sd $10,48($7)
+	daddu $14,$10,$9
+	sb $25,46($7)
+	dsubu $14,$11,$14
+	dsrl $11,$11,15
+	lw $12,32($5)
+	dsubu $12,$12,$11
+	lbu $8,5($5)
+	dsubu $24,$9,$15
+	ld $10,8($5)
+	lbu $25,15($6)
+	lhu $8,0($5)
+	dsrl $14,$10,16
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 089
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $15,$8,$3
+	sdl $8,27($7)
+	sdr $8,34($7)
+	dsrl $24,$24,16
+	and $11,$15,$24
+	and $15,$24,$24
+	andi $3,$9,7
+	bne $3,$0,2f
+	dsrl $12,$10,16
+	xor $12,$10,$2
+2:
+	srl $25,$2,8
+	sb $12,0($7)
+	sd $24,48($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 090
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $25,$8,$3
+	lwu $12,40($6)
+	lb $15,2($6)
+	and $25,$25,$15
+	dsrl $25,$25,1
+	or $12,$8,$3
+	lh $8,48($6)
+	lh $10,52($5)
+	sll $10,$8,1
+	sh $10,0($7)
+	sw $8,0($7)
+	or $10,$12,$10
+	dsll $12,$11,15
+	dsrl $24,$12,16
+	dsubu $15,$8,$2
+	sll $11,$8,1
+	xor $13,$12,$24
+	dsll $3,$11,8
+	addu $9,$2,$3
+	sb $10,9($7)
+	xor $2,$9,$9
+	addu $10,$3,$9
+	addu $10,$9,$13
+	daddu $10,$2,$2
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 091
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $9,$15,$25
+	lw $3,4($5)
+	lw $14,60($6)
+	lw $13,52($5)
+	lh $9,4($5)
+	daddu $25,$10,$9
+	and $3,$25,$10
+	movn $10,$24,$25
+	ld $11,16($6)
+	lw $11,8($5)
+	daddu $3,$10,$10
+	movn $12,$8,$13
+	dsubu $12,$24,$3
+	addu $15,$25,$15
+	movz $24,$10,$2
+	srl $15,$15,1
+	xor $11,$14,$13
+	xor $9,$11,$11
+	lh $24,38($6)
+	sh $11,20($7)
+	dsll $12,$2,1
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 092
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	lw $14,60($6)
+	ld $3,0($5)
+	andi $3,$3,12
+	bne $3,$0,2f
+	nop
+	xor $10,$8,$11
+2:
+	sll $25,$10,15
+	lwu $13,52($6)
+	sw $10,48($7)
+	srl $15,$10,15
+	xor $24,$13,$13
+	srl $14,$24,15
+	addu $13,$14,$24
+	daddu $24,$2,$14
+	dsrl $12,$24,1
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 093
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	and $25,$14,$11
+	andi $3,$8,1
+	bne $3,$0,2f
+	and $13,$8,$11
+	and $9,$10,$8
+2:
+	and $3,$25,$13
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 094
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $14,8($5)
+	ld $10,32($5)
+	dsrl $3,$8,1
+	lh $3,28($6)
+	sll $13,$3,1
+	dsrl $2,$3,15
+	sll $10,$2,15
+	lb $8,54($6)
+	lb $2,7($5)
+	sd $2,16($7)
+	dsrl $13,$10,8
+	lw $15,4($5)
+	sll $24,$24,15
+	srl $14,$15,15
+	lb $8,43($6)
+	daddu $9,$14,$24
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 095
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	ldl $15,9($5)
+	ldr $15,16($5)
+	lwu $2,24($6)
+	dsll $15,$25,8
+	lhu $2,28($5)
+	daddu $14,$2,$12
+	ldl $8,22($5)
+	ldr $8,29($5)
+	lhu $10,58($6)
+	lwu $3,0($5)
+	sdl $15,28($7)
+	sdr $15,35($7)
+	lhu $9,26($5)
+	ld $13,24($6)
+	or $3,$10,$12
+	lh $3,4($6)
+	and $11,$13,$11
+	sdl $3,46($7)
+	sdr $3,53($7)
+	ldl $11,55($5)
+	ldr $11,62($5)
+	addu $24,$12,$3
+	dsubu $12,$13,$8
+	sdl $10,9($7)
+	sdr $10,16($7)
+	or $11,$10,$3
+	xor $24,$12,$13
+	andi $3,$2,12
+	bne $3,$0,2f
+	dsll $15,$24,8
+	or $13,$15,$24
+2:
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 096
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	srl $9,$2,8
+	sll $25,$8,15
+	or $11,$12,$9
+	srl $8,$25,16
+	addu $14,$25,$8
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 097
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$2,2
+	beq $3,$0,2f
+	nop
+	dsubu $12,$8,$10
+	and $13,$8,$8
+	or $13,$9,$10
+2:
+	or $10,$12,$2
+	addiu $5,$5,1
+	addiu $6,$6,1
+	addiu $7,$7,1
+@ walk 098
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	lhu $15,2($6)
+	sd $10,8($7)
+	xor $2,$15,$8
+	lb $2,41($6)
+	addu $8,$3,$8
+	dsubu $24,$13,$12
+	lb $2,39($6)
+	lhu $9,16($6)
+	lb $8,44($6)
+	sh $24,56($7)
+	ld $11,48($6)
+	sh $13,60($7)
+	or $12,$9,$8
+	addu $10,$12,$9
+	dsrl $11,$12,8
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 099
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $12,$3,$2
+	xor $9,$8,$8
+	daddu $14,$8,$9
+	dsubu $2,$2,$9
+	sh $9,16($7)
+	andi $3,$9,1
+	beq $3,$0,2f
+	nop
+	sw $14,24($7)
+2:
+	lb $2,19($5)
+	or $12,$2,$11
+	andi $3,$2,7
+	beq $3,$0,2f
+	nop
+	addu $13,$2,$14
+2:
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 100
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	and $10,$15,$2
+	lwu $11,20($6)
+	xor $15,$8,$10
+	dsrl $8,$11,8
+	lb $9,26($6)
+	addu $2,$9,$15
+	sll $10,$8,8
+	dsrl $3,$2,15
+	lwu $8,44($5)
+	lhu $11,34($6)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ walk 101
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $14,$3,$8
+	daddu $15,$8,$2
+	addu $11,$8,$14
+	daddu $10,$14,$14
+	addu $12,$15,$25
+	dsrl $2,$13,1
+	dsubu $25,$10,$12
+	sll $12,$14,16
+	sll $25,$25,8
+	xor $14,$8,$8
+	xor $15,$12,$9
+	sh $24,62($7)
+	sll $2,$25,16
+	xor $2,$9,$15
+	dsubu $11,$25,$2
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 102
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	sw $9,24($7)
+	sd $11,16($7)
+	dsll $10,$2,1
+	srl $8,$13,8
+	lh $14,58($5)
+	lb $2,10($5)
+	srl $25,$11,16
+	movz $2,$10,$9
+	daddu $24,$14,$3
+	lwu $10,40($5)
+	xor $15,$25,$12
+	dsrl $11,$14,15
+	dsubu $9,$25,$15
+	ld $8,32($6)
+	daddu $24,$3,$3
+	lh $3,46($5)
+	lhu $14,30($6)
+	addu $8,$14,$12
+	movz $25,$2,$8
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 103
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $8,12($7)
+	xor $2,$8,$2
+	sb $8,19($7)
+	xor $14,$3,$8
+	dsubu $2,$14,$14
+	addu $13,$2,$2
+	lw $24,44($6)
+	dsll $12,$2,16
+	addu $11,$13,$13
+	dsrl $2,$11,1
+	sll $12,$12,15
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 104
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	lhu $12,32($5)
+	sb $15,10($7)
+	dsubu $8,$8,$8
+	dsll $11,$24,8
+	dsrl $3,$12,16
+	sll $9,$12,1
+	xor $15,$12,$15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 105
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $2,8($5)
+	dsubu $11,$15,$9
+	and $8,$11,$2
+	daddu $8,$2,$2
+	srl $25,$8,8
+	addu $14,$8,$25
+	lbu $25,58($5)
+	sd $11,24($7)
+	and $24,$25,$3
+	dsubu $10,$25,$24
+	daddu $8,$24,$3
+	dsrl $12,$10,15
+	sll $8,$25,16
+	lw $13,8($6)
+	dsll $12,$8,16
+	and $9,$13,$15
+	and $10,$12,$12
+	sb $12,11($7)
+	sll $24,$13,15
+	xor $12,$24,$24
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 106
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	or $8,$9,$11
+	lhu $11,32($5)
+	lwu $13,56($5)
+	ld $11,48($6)
+	lw $14,4($5)
+	and $2,$14,$12
+	and $12,$8,$9
+	lbu $8,52($5)
+	daddu $24,$8,$8
+	dsrl $12,$8,16
+	or $9,$13,$3
+	or $3,$24,$11
+	sd $11,24($7)
+	movz $9,$3,$12
+	and $12,$2,$13
+	lwu $12,48($6)
+	lb $14,53($6)
+	sb $14,30($7)
+	and $14,$3,$14
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 107
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $15,$2,$8
+	dsll $13,$8,16
+	dsubu $8,$3,$15
+	or $12,$8,$8
+	daddu $11,$10,$12
+	ld $15,16($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 108
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	ldl $11,51($5)
+	ldr $11,58($5)
+	ldl $9,28($5)
+	ldr $9,35($5)
+	xor $24,$11,$25
+	addu $14,$24,$11
+	addu $10,$14,$12
+	sdl $10,4($7)
+	sdr $10,11($7)
+	and $9,$24,$12
+	sdl $10,43($7)
+	sdr $10,50($7)
+	andi $3,$14,2
+	beq $3,$0,2f
+	xor $13,$10,$13
+	ldl $3,34($5)
+	ldr $3,41($5)
+	ld $3,16($5)
+2:
+	addu $9,$13,$13
+	dsubu $24,$3,$3
+	ld $14,56($6)
+	andi $3,$14,2
+	beq $3,$0,2f
+	xor $10,$9,$14
+	xor $14,$9,$24
+	lbu $24,44($6)
+2:
+	lbu $11,24($6)
+	xor $25,$3,$14
+	ldl $9,34($5)
+	ldr $9,41($5)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 109
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $13,41($6)
+	dsubu $25,$8,$3
+	lbu $12,56($5)
+	dsubu $3,$12,$12
+	and $15,$3,$3
+	and $3,$12,$12
+	xor $2,$3,$15
+	addu $9,$10,$2
+	addu $14,$9,$2
+	and $14,$2,$9
+	sh $14,50($7)
+	and $12,$13,$9
+	sd $14,24($7)
+	xor $12,$14,$14
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 110
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$2,7
+	bne $3,$0,2f
+	or $25,$2,$2
+	addu $8,$12,$8
+	dmult $8,$25
+	mflo $12
+2:
+	and $9,$8,$24
+	addu $3,$9,$9
+	daddu $15,$10,$12
+	dmult $15,$9
+	mflo $24
+	dsll $3,$15,15
+	daddu $9,$3,$24
+	sw $24,12($7)
+	xor $9,$24,$8
+	sd $9,32($7)
+	dmult $9,$13
+	mflo $15
+	ld $13,16($6)
+	and $25,$9,$9
+	ld $3,24($5)
+	xor $13,$9,$25
+	lb $24,20($6)
+	daddu $25,$24,$25
+	dsrl $10,$25,8
+	lhu $13,8($6)
+	dsrl $24,$13,1
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 111
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	dmult $3,$2
+	mflo $14
+	andi $3,$25,12
+	beq $3,$0,2f
+	dsll $3,$24,1
+	or $25,$3,$3
+	sll $15,$3,1
+	lw $8,4($6)
+2:
+	xor $3,$8,$8
+	or $8,$25,$8
+	or $24,$3,$15
+	xor $24,$3,$8
+	addu $3,$8,$24
+	dsll $3,$24,16
+	xor $11,$3,$3
+	sb $11,46($7)
+	sh $3,30($7)
+	andi $3,$3,7
+	beq $3,$0,2f
+	nop
+	and $25,$11,$11
+	and $9,$3,$3
+	dsubu $25,$11,$11
+2:
+	sd $9,40($7)
+	lwu $14,24($6)
+	sh $24,46($7)
+	lw $15,24($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 112
+%setup random
+%iter 512
+%align 10
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $10,48($6)
+	sw $10,52($7)
+	lbu $24,0($5)
+	sh $12,32($7)
+	dsll $9,$3,1
+	lb $2,48($5)
+	sd $8,56($7)
+	lw $2,0($5)
+	and $8,$2,$2
+	sd $11,40($7)
+	ld $14,16($5)
+	sh $8,62($7)
+	lh $10,52($6)
+	sll $8,$2,1
+	lh $8,54($6)
+	lb $10,43($5)
+	ld $9,40($6)
+	sw $10,28($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 113
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	lhu $8,8($5)
+	dsll $10,$8,8
+	lh $3,12($5)
+	movn $2,$8,$8
+	sh $2,26($7)
+	or $10,$2,$10
+	dsubu $8,$15,$2
+	srl $11,$2,1
+	dsrl $2,$9,15
+	dsrl $3,$8,8
+	dsll $15,$2,15
+	lhu $9,50($6)
+	dsubu $13,$3,$3
+	ld $10,32($6)
+	or $12,$10,$10
+	lhu $11,36($5)
+	lhu $15,10($5)
+	lhu $13,6($5)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 114
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $11,$11,1
+	dmult $3,$8
+	mflo $10
+	sw $8,0($7)
+	and $8,$8,$12
+	srl $14,$25,1
+	sd $8,0($7)
+	dsubu $14,$14,$14
+	daddu $11,$8,$14
+	dsubu $24,$25,$14
+	lw $25,56($6)
+	lhu $2,58($5)
+	or $10,$24,$24
+	dmult $25,$10
+	mflo $2
+	or $11,$10,$10
+	andi $3,$2,1
+	beq $3,$0,2f
+	nop
+	lhu $11,56($6)
+2:
+	xor $24,$11,$15
+	andi $3,$12,7
+	beq $3,$0,2f
+	xor $14,$8,$13
+	addu $3,$24,$24
+	or $11,$14,$24
+	dsubu $13,$3,$14
+2:
+	addu $14,$13,$3
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 115
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $10,$12,$15
+	lb $3,45($6)
+	addu $15,$3,$2
+	lwu $11,20($6)
+	xor $9,$8,$13
+	sh $15,60($7)
+	dsrl $12,$25,8
+	sw $14,52($7)
+	srl $25,$2,8
+	lw $25,12($6)
+	ld $9,32($5)
+	lwu $10,16($6)
+	or $3,$9,$14
+	sb $3,53($7)
+	dsll $9,$3,1
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 116
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $10,$9,16
+	lw $12,32($5)
+	addu $3,$9,$24
+	lhu $11,50($6)
+	sw $8,44($7)
+	sb $3,48($7)
+	andi $3,$9,1
+	bne $3,$0,2f
+	nop
+	sll $14,$2,8
+	sb $13,44($7)
+	sll $3,$14,8
+2:
+	sd $14,0($7)
+	dsrl $9,$14,16
+	dsubu $13,$8,$10
+	lwu $11,52($5)
+	dsubu $12,$14,$2
+	lw $8,44($5)
+	or $2,$3,$11
+	lhu $25,38($5)
+	andi $3,$14,1
+	bne $3,$0,2f
+	daddu $10,$25,$11
+	sb $3,3($7)
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ walk 117
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	sd $8,48($7)
+	srl $8,$3,16
+	lw $13,44($6)
+	sll $13,$13,15
+	addu $8,$13,$13
+	xor $10,$13,$13
+	or $14,$10,$13
+	dsubu $13,$14,$14
+	sb $10,26($7)
+	or $11,$14,$10
+	lw $11,56($6)
+	ldl $11,12($5)
+	ldr $11,19($5)
+	srl $11,$11,15
+	sb $11,16($7)
+	xor $24,$11,$11
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ walk 118
+%setup random
+%iter 512
+%align 7
+%init li $7,24576
+%init addu $7,$7,$6
+	dsrl $9,$8,16
+	xor $12,$9,$25
+	daddu $3,$3,$24
+	xor $14,$8,$25
+	and $13,$25,$13
+	dsubu $10,$24,$13
+	or $10,$8,$14
+	lhu $3,30($5)
+	dsubu $25,$25,$15
+	and $24,$3,$12
+	xor $10,$14,$8
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2
+@ walk 119
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$8,1
+	bne $3,$0,2f
+	addu $14,$3,$2
+	lb $13,2($6)
+	sb $8,46($7)
+2:
+	and $11,$8,$14
+	daddu $3,$14,$14
+	xor $2,$3,$11
+	lh $2,44($6)
+	daddu $9,$3,$9
+	dsubu $8,$12,$2
+	or $15,$2,$13
+	sb $14,27($7)
+	lb $14,3($5)
+	or $3,$10,$2
+	sll $11,$14,16
+	dsrl $3,$14,8
+	dsubu $13,$3,$11
+	dsubu $2,$13,$3
+	dsubu $2,$2,$3
+	and $13,$2,$13
+	dsrl $14,$2,15
+	and $24,$2,$13
+	andi $3,$24,12
+	bne $3,$0,2f
+	addu $15,$13,$14
+2:
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2

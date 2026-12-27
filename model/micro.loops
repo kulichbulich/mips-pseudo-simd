@@ -1,0 +1,773 @@
+# micro.loops -- the loops the model is calibrated with.  Each one isolates one property.
+
+@ alu chain                     # latency of an addition
+%init li $8,1
+	.rept 16
+	daddu $8,$8,$8
+	.endr
+@ alu two chains                # two ALUs
+	.rept 8
+	daddu $8,$8,$9
+	daddu $10,$10,$9
+	.endr
+@ alu independent               # still two a cycle, not four
+	.rept 4
+	daddu $8,$9,$9
+	daddu $10,$9,$9
+	daddu $11,$9,$9
+	daddu $12,$9,$9
+	.endr
+@ shift independent             # only ALU1 shifts
+	.rept 4
+	dsll $8,$9,1
+	dsll $10,$9,2
+	dsll $11,$9,3
+	dsll $12,$9,4
+	.endr
+@ shift and add                 # one for each ALU
+	.rept 8
+	dsll $8,$9,1
+	daddu $10,$9,$9
+	.endr
+@ nops 13                       # decoding: four a cycle, one lost after the jump
+	.rept 13
+	nop
+	.endr
+@ loop of 3                     # the smallest loop
+@ loop of 4
+	daddu $8,$9,$9
+@ loop of 5
+	daddu $8,$9,$9
+	daddu $10,$9,$9
+@ loop of 6
+	daddu $8,$9,$9
+	daddu $10,$9,$9
+	daddu $11,$9,$9
+@ loop of 7
+	daddu $8,$9,$9
+	nop
+	daddu $10,$9,$9
+	nop
+@ dmult chain
+%init li $8,3
+	.rept 4
+	dmult $8,$8
+	mflo $8
+	.endr
+@ dmult independent
+%init li $8,3
+	.rept 4
+	dmult $8,$8
+	mflo $9
+	.endr
+@ dmult with 8 adds             # what fits beside a multiplication
+%init li $8,3
+	.rept 2
+	dmult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	daddu $14,$14,$8
+	daddu $15,$15,$8
+	daddu $24,$24,$8
+	daddu $25,$25,$8
+	mflo $9
+	.endr
+@ mult chain
+%init li $8,3
+	.rept 4
+	mult $8,$8
+	mflo $8
+	.endr
+@ mult independent
+%init li $8,3
+	.rept 4
+	mult $8,$8
+	mflo $9
+	.endr
+@ multu mfhi chain
+%init li $8,3
+	.rept 4
+	multu $8,$8
+	mfhi $8
+	.endr
+@ load chain                    # latency of a load
+%init sw $5,0($5)
+%init move $8,$5
+	.rept 8
+	lw $8,0($8)
+	.endr
+@ load independent              # one load a cycle
+	.rept 4
+	ld $8,0($5)
+	ld $9,8($5)
+	ld $10,16($5)
+	ld $11,24($5)
+	.endr
+@ store independent
+	.rept 4
+	sd $8,0($5)
+	sd $8,8($5)
+	sd $8,16($5)
+	sd $8,24($5)
+	.endr
+@ load and store, one bank      # do they get in each other's way?
+	.rept 4
+	ld $8,0($5)
+	sd $9,0($6)
+	ld $10,8($5)
+	sd $9,8($6)
+	.endr
+@ load and store, two banks
+	.rept 4
+	ld $8,0($5)
+	sd $9,32($6)
+	ld $10,8($5)
+	sd $9,40($6)
+	.endr
+@ store then load the same      # data on its way from a store to a load
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,0($5)
+	.endr
+@ store with a late address     # may a load go ahead of it?
+%init move $9,$5
+%init li $12,1
+	dmult $12,$0
+	mflo $10
+	daddu $10,$10,$5
+	sd $8,0($10)
+	ld $11,64($5)
+	dmult $11,$0
+	mflo $11
+	daddu $11,$11,$6
+	ld $11,0($11)
+@ ldl ldr                       # any address
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	ldl $9,9($5)
+	ldr $9,16($5)
+	.endr
+@ sdl sdr
+	.rept 4
+	sdl $8,1($5)
+	sdr $8,8($5)
+	sdl $9,9($5)
+	sdr $9,16($5)
+	.endr
+@ window 1                      # a long latency and 24 instructions behind it
+%init li $8,3
+	dmult $8,$8
+	mflo $8
+	.rept 24
+	nop
+	.endr
+@ window 2                      # 40 instructions: more than the active list holds
+%init li $8,3
+	dmult $8,$8
+	mflo $8
+	.rept 40
+	nop
+	.endr
+@ window ddiv                   # a very long latency: the active list fills up
+%init li $8,3
+%init li $9,3
+	ddiv $0,$8,$9
+	mflo $10
+	.rept 60
+	nop
+	.endr
+@ branch never taken
+	.rept 4
+	bne $0,$0,2f
+	nop
+	.endr
+2:
+@ branch always taken
+	.rept 4
+	b 2f
+	nop
+2:
+	.endr
+@ branch random                 # half of them are predicted wrong
+%setup random
+%iter 4096
+	lbu $8,0($5)
+	andi $8,$8,1
+	beq $8,$0,2f
+	addiu $5,$5,1
+	daddu $9,$9,$8
+2:
+@ branch random, late           # the condition is known only after a multiplication
+%setup random
+%iter 4096
+	lbu $8,0($5)
+	dmult $8,$8
+	mflo $8
+	andi $8,$8,1
+	beq $8,$0,2f
+	addiu $5,$5,1
+	daddu $9,$9,$8
+2:
+@ chase 16 KB                   # latencies of the memory, one load at a time
+%setup chase 16 8
+%iter 4096
+	lw $5,0($5)
+@ chase 64 KB
+%setup chase 64 8
+%iter 8192
+	lw $5,0($5)
+@ chase 192 KB
+%setup chase 192 8
+%iter 12288
+	lw $5,0($5)
+@ chase 384 KB, 128 bytes       # 96 pages: still within the TLB
+%setup chase 384 32
+%iter 6144
+	lw $5,0($5)
+@ chase 4 MB, 64 bytes
+%setup chase 4096 16
+%iter 65536
+	lw $5,0($5)
+@ chase 4 MB, 128 bytes         # memory and TLB together
+%setup chase 4096 32
+%iter 32768
+	lw $5,0($5)
+@ tlb 256 pages                 # L2 holds the lines, the TLB does not hold the pages
+%iter 2560
+%init li $7,256
+%init move $9,$5
+%init li $10,0
+	lw $8,0($9)
+	addu $9,$9,4096+32
+	addiu $10,$10,1
+	bne $10,$7,2f
+	nop
+	move $9,$5
+	li $10,0
+2:
+@ read 192 KB
+%iter 6144
+	ld $8,0($5)
+	ld $9,8($5)
+	ld $10,16($5)
+	ld $11,24($5)
+	addiu $5,$5,32
+@ write 192 KB
+%iter 6144
+	sd $8,0($5)
+	sd $9,8($5)
+	sd $10,16($5)
+	sd $11,24($5)
+	addiu $5,$5,32
+@ read 4 MB
+%iter 131072
+	ld $8,0($5)
+	ld $9,8($5)
+	ld $10,16($5)
+	ld $11,24($5)
+	addiu $5,$5,32
+@ write 4 MB
+%iter 131072
+	sd $8,0($5)
+	sd $9,8($5)
+	sd $10,16($5)
+	sd $11,24($5)
+	addiu $5,$5,32
+@ copy 4 MB
+%iter 131072
+	ld $8,0($5)
+	ld $9,8($5)
+	ld $10,16($5)
+	ld $11,24($5)
+	sd $8,0($6)
+	sd $9,8($6)
+	sd $10,16($6)
+	sd $11,24($6)
+	addiu $5,$5,32
+	addiu $6,$6,32
+@ read 4 MB, one word a line    # how many misses go on at the same time
+%iter 32768
+	lw $8,0($5)
+	addiu $5,$5,128
+
+# ---- second round: each of these decides one question the first round left open ----
+#
+# "alias N": does a load wait for a store whose address differs by N?  It does when N is a
+# multiple of 16384: then both belong to the same set of the L1.  rules.loops has the details.
+@ alias 8
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,8($5)
+	.endr
+@ alias 32
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,32($5)
+	.endr
+@ alias 1024
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,1024($5)
+	.endr
+@ alias 4096
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,4096($5)
+	.endr
+@ alias 8192
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,8192($5)
+	.endr
+@ alias 16384
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,16384($5)
+	.endr
+@ alias 32768
+%init li $8,1
+%init lui $7,0
+%init ori $7,$7,32768
+%init addu $7,$7,$5
+	.rept 4
+	sd $8,0($5)
+	ld $8,0($7)
+	.endr
+@ alias 65536
+%init li $8,1
+%init lui $7,1
+%init ori $7,$7,0
+%init addu $7,$7,$5
+	.rept 4
+	sd $8,0($5)
+	ld $8,0($7)
+	.endr
+@ alias 1048576
+%init li $8,1
+%init lui $7,16
+%init ori $7,$7,0
+%init addu $7,$7,$5
+	.rept 4
+	sd $8,0($5)
+	ld $8,0($7)
+	.endr
+@ part sb lbu next              # another byte of the same doubleword
+%init li $8,1
+	.rept 4
+	sb $8,0($5)
+	lbu $8,1($5)
+	.endr
+@ part sh lhu next
+%init li $8,1
+	.rept 4
+	sh $8,0($5)
+	lhu $8,2($5)
+	.endr
+@ part sw ld                    # a word goes into a doubleword that is loaded
+%init li $8,1
+	.rept 4
+	sw $8,0($5)
+	ld $8,0($5)
+	.endr
+@ part sdl sdr the same         # both write all eight bytes: the address was a multiple of 8
+	.rept 4
+	sdl $8,0($5)
+	sdr $8,7($5)
+	sdl $8,8($5)
+	sdr $8,15($5)
+	.endr
+@ part ldl ldr fresh            # the old value of the register is ready
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	daddu $8,$0,$0
+	ldl $9,9($5)
+	ldr $9,16($5)
+	daddu $9,$0,$0
+	.endr
+@ part ldl ldr the same
+	.rept 4
+	ldl $8,0($5)
+	ldr $8,7($5)
+	daddu $8,$0,$0
+	ldl $9,8($5)
+	ldr $9,15($5)
+	daddu $9,$0,$0
+	.endr
+@ part ldl chain                # one register only: the latency from old to new value
+	.rept 8
+	ldl $8,1($5)
+	.endr
+@ part ldr chain
+	.rept 8
+	ldr $8,8($5)
+	.endr
+@ part ldl, 4 chains            # the throughput
+	.rept 4
+	ldl $8,1($5)
+	ldl $9,1($5)
+	ldl $10,1($5)
+	ldl $11,1($5)
+	.endr
+@ part ldl after add
+	.rept 4
+	ldl $8,1($5)
+	daddu $8,$8,$8
+	.endr
+@ part copy ldl sdl             # read and write at any address, different arrays
+	.rept 2
+	ldl $8,1($5)
+	ldr $8,8($5)
+	sdl $8,1($6)
+	sdr $8,8($6)
+	ldl $8,9($5)
+	ldr $8,16($5)
+	sdl $8,9($6)
+	sdr $8,16($6)
+	.endr
+@ part copy ld sdl
+	.rept 2
+	ld $8,0($5)
+	sdl $8,1($6)
+	sdr $8,8($6)
+	ld $8,8($5)
+	sdl $8,9($6)
+	sdr $8,16($6)
+	.endr
+@ part copy ldl sd
+	.rept 2
+	ldl $8,1($5)
+	ldr $8,8($5)
+	sd $8,0($6)
+	ldl $8,9($5)
+	ldr $8,16($5)
+	sd $8,8($6)
+	.endr
+@ part copy ld sd
+	.rept 4
+	ld $8,0($5)
+	sd $8,0($6)
+	ld $9,8($5)
+	sd $9,8($6)
+	.endr
+@ part late sd                  # stores whose data come late, loads beside them
+%init li $8,3
+	dmult $8,$8
+	mflo $9
+	sd $9,0($6)
+	ld $10,0($5)
+	ld $11,8($5)
+	ld $12,16($5)
+	ld $13,24($5)
+@ part inplace ld sd            # a[i] = a[i] + 1, going forward
+%iter 1024
+	ld $8,0($5)
+	daddiu $8,$8,1
+	sd $8,0($5)
+	addiu $5,$5,8
+@ part inplace lhu sh
+%iter 4096
+	lhu $8,0($5)
+	addiu $8,$8,1
+	sh $8,0($5)
+	addiu $5,$5,2
+@ part inplace lbu sb
+%iter 4096
+	lbu $8,0($5)
+	addiu $8,$8,1
+	sb $8,0($5)
+	addiu $5,$5,1
+@ part inplace ldl sdl
+%iter 1024
+	ldl $8,0($5)
+	ldr $8,7($5)
+	daddiu $8,$8,1
+	sdl $8,0($5)
+	sdr $8,7($5)
+	addiu $5,$5,8
+
+@ beside mult 1 adds
+%init li $8,3
+	.rept 2
+	mult $8,$8
+	daddu $10,$10,$8
+	mflo $9
+	.endr
+@ beside mult 2 adds
+%init li $8,3
+	.rept 2
+	mult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	mflo $9
+	.endr
+@ beside mult 4 adds
+%init li $8,3
+	.rept 2
+	mult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	mflo $9
+	.endr
+@ beside mult 6 adds
+%init li $8,3
+	.rept 2
+	mult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	daddu $14,$14,$8
+	daddu $15,$15,$8
+	mflo $9
+	.endr
+@ beside mult 10 adds
+%init li $8,3
+	.rept 2
+	mult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	daddu $14,$14,$8
+	daddu $15,$15,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	mflo $9
+	.endr
+@ beside mult 2 shifts
+%init li $8,3
+	.rept 2
+	mult $8,$8
+	dsll $10,$8,1
+	dsll $11,$8,1
+	mflo $9
+	.endr
+@ beside mult 4 shifts
+%init li $8,3
+	.rept 2
+	mult $8,$8
+	dsll $10,$8,1
+	dsll $11,$8,1
+	dsll $12,$8,1
+	dsll $13,$8,1
+	mflo $9
+	.endr
+@ beside dmult 1 adds
+%init li $8,3
+	.rept 2
+	dmult $8,$8
+	daddu $10,$10,$8
+	mflo $9
+	.endr
+@ beside dmult 2 adds
+%init li $8,3
+	.rept 2
+	dmult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	mflo $9
+	.endr
+@ beside dmult 4 adds
+%init li $8,3
+	.rept 2
+	dmult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	mflo $9
+	.endr
+@ beside dmult 6 adds
+%init li $8,3
+	.rept 2
+	dmult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	daddu $14,$14,$8
+	daddu $15,$15,$8
+	mflo $9
+	.endr
+@ beside dmult 10 adds
+%init li $8,3
+	.rept 2
+	dmult $8,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	daddu $14,$14,$8
+	daddu $15,$15,$8
+	daddu $10,$10,$8
+	daddu $11,$11,$8
+	daddu $12,$12,$8
+	daddu $13,$13,$8
+	mflo $9
+	.endr
+@ beside dmult 2 shifts
+%init li $8,3
+	.rept 2
+	dmult $8,$8
+	dsll $10,$8,1
+	dsll $11,$8,1
+	mflo $9
+	.endr
+@ beside dmult 4 shifts
+%init li $8,3
+	.rept 2
+	dmult $8,$8
+	dsll $10,$8,1
+	dsll $11,$8,1
+	dsll $12,$8,1
+	dsll $13,$8,1
+	mflo $9
+	.endr
+@ late address
+%init li $8,0
+	dmult $8,$0
+	mflo $9
+	addu $9,$9,$6
+	sd $0,0($9)
+	lw $8,64($5)
+@ chase 4 MB by pages           # the memory without the TLB: random within a page, page by page
+%setup pages
+%iter 65536
+	lw $5,0($5)
+@ L2, one word a line           # how fast L2 delivers
+%iter 6144
+	lw $8,0($5)
+	addiu $5,$5,32
+@ L2, one store a line
+%iter 6144
+	sw $8,0($5)
+	addiu $5,$5,32
+@ code of 48 KB                 # misses of the instruction cache
+%iter 20
+%reps 1
+%units 1500
+	.rept 12000
+	nop
+	.endr
+# ---- third round: ldl and ldr whose old register value comes from another load ----
+@ merge ldl ldr, 1 register
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	.endr
+@ merge ldl, 2 registers
+	.rept 4
+	ldl $8,1($5)
+	ldl $9,1($5)
+	.endr
+@ merge ldl, 3 registers
+	.rept 4
+	ldl $8,1($5)
+	ldl $9,1($5)
+	ldl $10,1($5)
+	.endr
+@ merge ld ldr add              # the chain goes through ld's address, ldr's old value and an addition
+%init daddu $8,$0,$0
+%init sd $0,0($5)
+%init sd $0,8($5)
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	ldr $8,8($5)
+	.endr
+@ merge ld ldr far              # the same with two additions between ld and ldr
+%init daddu $8,$0,$0
+%init sd $0,0($5)
+%init sd $0,8($5)
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	daddu $8,$8,$0
+	ldr $8,8($5)
+	.endr
+@ merge ldl ldr then add        # as compilers write it: ldl, ldr, then an addition into the same register
+%init daddu $8,$0,$0
+	.rept 4
+	ldl $8,0($5)
+	ldr $8,7($5)
+	daddu $8,$8,$8
+	.endr
+@ merge ldl ldr sdl sdr, 1 register, other array
+	.rept 4
+	ldl $8,0($5)
+	ldr $8,7($5)
+	sdl $8,0($6)
+	sdr $8,7($6)
+	.endr
+@ merge ldl ldr nops
+	.rept 4
+	ldl $8,0($5)
+	ldr $8,7($5)
+	nop
+	nop
+	nop
+	nop
+	.endr
+@ mult alone in a loop          # one multiplication a round, as in a simple loop over an array
+	mult $8,$9
+	mflo $10
+	addiu $11,$11,1
+@ mult lbu sb                   # the ordinary fade
+%iter 4096
+	lbu $2,0($5)
+	addiu $5,$5,1
+	mult $2,$7
+	mflo $2
+	sra $2,$2,8
+	sb $2,-1($5)
+@ two arrays at 12288
+%iter 4096
+%init addiu $6,$5,12288
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	sh $2,-2($5)
+	addiu $6,$6,2
+@ two arrays at 8256
+%iter 4096
+%init addiu $6,$5,8256
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	sh $2,-2($5)
+	addiu $6,$6,2
+@ two arrays at 4096
+%iter 4096
+%init addiu $6,$5,4096
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	sh $2,-2($5)
+	addiu $6,$6,2
+@ two arrays at 64
+%iter 4096
+%init addiu $6,$5,64
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	sh $2,-2($5)
+	addiu $6,$6,2

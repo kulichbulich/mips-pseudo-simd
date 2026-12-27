@@ -1,0 +1,4897 @@
+@ bank: sw, 0 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 1 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 2 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 3 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 4 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 5 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 6 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 7 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+@ bank: sw, 8 add, lbu, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+@ bank: sw, 0 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$5,$8
+	lbu $8,160($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 1 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,160($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 2 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,160($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 3 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,160($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 4 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,160($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 5 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,160($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 6 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,160($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, 7 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,160($10)
+	addu $8,$8,$8
+@ bank: sw, 8 add, lbu, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,160($10)
+@ bank: sw, lw of it, lbu 0, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 1, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 2, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 3, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 4, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 5, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 6, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 7, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 8, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,128($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 0, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 1, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 2, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 3, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 4, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 5, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 6, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 7, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: sw, lw of it, lbu 8, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$5,$10
+	lbu $11,160($10)
+	lw $8,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 1, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 2, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 3, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 4, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 5, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 6, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 7, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 8, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 9, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: older load 3, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$5,$8
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: older load 4, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$5,$8
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: older load 5, same
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$5,$8
+	lbu $11,192($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 1, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 2, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 3, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 4, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 5, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 6, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 7, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 8, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: second load 9, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $9,$5,$8
+	addu $10,$5,$8
+	lbu $8,128($9)
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: older load 3, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$5,$8
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: older load 4, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$5,$8
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: older load 5, other
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$5,$8
+	lbu $11,224($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: store beside the second try 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	sw $10,72($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: store beside the second try 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	sw $10,72($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: store beside the second try 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	sw $10,72($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: store beside the second try 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	sw $10,72($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: store beside the second try 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	sw $10,72($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: store beside the second try 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	sw $10,72($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: store beside the second try 6
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	sw $10,72($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: store beside the second try 7
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sw $8,64($5)
+	addu $10,$8,$8
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	addu $10,$10,$10
+	sw $10,72($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its address, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	sb $0,64($9)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its address, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	sb $0,64($9)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its address, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	sb $0,64($9)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its address, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	sb $0,64($9)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its address, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	sb $0,64($9)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its address, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	sb $0,64($9)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its address, 6
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	sb $0,64($9)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its address, 7
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	sb $0,64($9)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+@ bank: after a load, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after a load, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after a load, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after a load, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after a load, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after a load, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after a load, 6
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after a load, 7
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+@ bank: after its data, a load, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $11,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its data, a load, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $11,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its data, a load, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $11,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its data, a load, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $11,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its data, a load, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $11,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its data, a load, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $11,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its data, a load, 6
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $11,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after its data, a load, 7
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	sb $11,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+@ bank: after load and add, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	addu $11,$11,$13
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after load and add, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	addu $11,$11,$13
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after load and add, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	addu $11,$11,$13
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after load and add, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	addu $11,$11,$13
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after load and add, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	addu $11,$11,$13
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after load and add, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	addu $11,$11,$13
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after load and add, 6
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	addu $11,$11,$13
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after load and add, 7
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	lbu $11,160($9)
+	addu $11,$11,$13
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+@ bank: after an add, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $11,$8,$8
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after an add, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $11,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after an add, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $11,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after an add, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $11,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after an add, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $11,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after an add, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $11,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after an add, 6
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $11,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after an add, 7
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $11,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+@ bank: after another store, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $8,96($5)
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after another store, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $8,96($5)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after another store, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $8,96($5)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after another store, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $8,96($5)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after another store, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $8,96($5)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after another store, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $8,96($5)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after another store, 6
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $8,96($5)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after another store, 7
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $8,96($5)
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+@ bank: after mult, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	mult $8,$8
+	mflo $11
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after mult, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	mult $8,$8
+	mflo $11
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after mult, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	mult $8,$8
+	mflo $11
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after mult, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	mult $8,$8
+	mflo $11
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after mult, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	mult $8,$8
+	mflo $11
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after mult, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	mult $8,$8
+	mflo $11
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after mult, 6
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	mult $8,$8
+	mflo $11
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: after mult, 7
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	mult $8,$8
+	mflo $11
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+@ bank: 0 nop, sb, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 0 nop, sb, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 0 nop, sb, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 0 nop, sb, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 1 nop, sb, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 1 nop, sb, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 1 nop, sb, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 1 nop, sb, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 2 nop, sb, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 2 nop, sb, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 2 nop, sb, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 2 nop, sb, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 3 nop, sb, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 3 nop, sb, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 3 nop, sb, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 3 nop, sb, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 4 nop, sb, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 4 nop, sb, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 4 nop, sb, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 4 nop, sb, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 5 nop, sb, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 5 nop, sb, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 5 nop, sb, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 5 nop, sb, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 6 nop, sb, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 6 nop, sb, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 6 nop, sb, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 6 nop, sb, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 7 nop, sb, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 7 nop, sb, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 7 nop, sb, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: 7 nop, sb, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sb $13,64($5)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $10,$5,$8
+	lbu $8,128($10)
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value 0 late
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value 1 late
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value 2 late
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value 3 late
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value 4 late
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value 5 late
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value 6 late
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value 7 late
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value a load, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $9,$9,$0
+	addu $9,$9,$0
+	lbu $11,40($10)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	sd $13,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, other bank, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	sd $13,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl ldr, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	ldl $11,1($9)
+	ldr $11,8($10)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, sd, ld, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	ldl $11,1($9)
+	sd $11,64($5)
+	ld $11,64($5)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	sd $12,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, other, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	sd $12,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	sd $11,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, other bank, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	sd $11,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sdl, 0
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	sdl $12,97($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value a load, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $9,$9,$0
+	addu $9,$9,$0
+	addu $10,$10,$0
+	lbu $11,40($10)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	sd $13,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, other bank, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	sd $13,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl ldr, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $10,$10,$0
+	ldl $11,1($9)
+	ldr $11,8($10)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, sd, ld, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	ldl $11,1($9)
+	sd $11,64($5)
+	ld $11,64($5)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	sd $12,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, other, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	sd $12,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	sd $11,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, other bank, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	sd $11,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sdl, 1
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	addu $11,$11,$0
+	sdl $12,97($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value a load, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $9,$9,$0
+	addu $9,$9,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,40($10)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $13,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, other bank, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $13,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl ldr, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $10,$10,$0
+	addu $10,$10,$0
+	ldl $11,1($9)
+	ldr $11,8($10)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, sd, ld, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	sd $11,64($5)
+	ld $11,64($5)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	sd $12,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, other, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	sd $12,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $11,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, other bank, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $11,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sdl, 2
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sdl $12,97($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value a load, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $9,$9,$0
+	addu $9,$9,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,40($10)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $13,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, other bank, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $13,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl ldr, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	ldl $11,1($9)
+	ldr $11,8($10)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, sd, ld, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	sd $11,64($5)
+	ld $11,64($5)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	sd $12,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, other, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	sd $12,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $11,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, other bank, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $11,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sdl, 3
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sdl $12,97($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value a load, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $9,$9,$0
+	addu $9,$9,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,40($10)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $13,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, other bank, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $13,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl ldr, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	ldl $11,1($9)
+	ldr $11,8($10)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, sd, ld, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	sd $11,64($5)
+	ld $11,64($5)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	sd $12,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, other, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	sd $12,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $11,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, other bank, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $11,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sdl, 4
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sdl $12,97($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, old value a load, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $9,$9,$0
+	addu $9,$9,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	lbu $11,40($10)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $13,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind sd, other bank, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $13,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl ldr, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $10,$5,$8
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	addu $10,$10,$0
+	ldl $11,1($9)
+	ldr $11,8($10)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl, sd, ld, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	ldl $11,1($9)
+	sd $11,64($5)
+	ld $11,64($5)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	sd $12,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sd, other, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	sd $12,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $11,64($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: copy: sd ldl, other bank, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sd $11,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl behind a late sdl, 5
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	addu $11,$11,$0
+	sdl $12,97($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl 0 nop behind a late sd
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	sd $12,96($5)
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl 2 nop behind a late sd
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	sd $12,96($5)
+	nop
+	nop
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl 4 nop behind a late sd
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	sd $12,96($5)
+	nop
+	nop
+	nop
+	nop
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl 6 nop behind a late sd
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	sd $12,96($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl 8 nop behind a late sd
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	sd $12,96($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl 10 nop behind a late sd
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	sd $12,96($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+@ bank: ldl 12 nop behind a late sd
+%iter 512
+%init move $8,$0
+%init move $13,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $9,$5,$8
+	addu $12,$8,$8
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $12,$12,$0
+	addu $11,$8,$8
+	sd $12,96($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	ldl $11,1($9)
+	and $8,$11,$0
+	addu $8,$8,$8
+	addu $8,$8,$8
+	addu $8,$8,$8

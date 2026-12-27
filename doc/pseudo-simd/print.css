@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Milan Malich */
+/* print.css -- the look of pseudo-simd.pdf (see make-pdf.sh) */
+@page { size: A4; margin: 17mm 15mm 18mm 15mm; @bottom-center { content: counter(page) " / " counter(pages); font: 8pt "DejaVu Sans", sans-serif; color: #666; } }
+html { font-size: 9.4pt; }
+body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; line-height: 1.38; color: #191919; margin: 0; max-width: none; padding: 0; }
+h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 8pt; }
+h2 { font-size: 13.5pt; margin: 16pt 0 5pt; border-bottom: .6pt solid #c2c2c2; padding-bottom: 2pt; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+hr { display: none; }
+p { margin: 5pt 0; orphans: 3; widows: 3; }
+li { margin: 2.5pt 0; }
+ul, ol { margin: 5pt 0; padding-left: 16pt; }
+a { color: #1a5fb4; text-decoration: none; }
+blockquote { margin: 6pt 0; padding: 3pt 9pt; border-left: 2.5pt solid #257de0; background: #f1f6fd; color: inherit; break-inside: avoid; }
+blockquote p { margin: 2pt 0; }
+
+/* code */
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 84%; background: #f3f3f3; border-radius: 2pt; padding: 0 1.5pt; }
+pre { background: #f6f6f6; border-radius: 3pt; padding: 5pt 7pt; margin: 6pt 0; break-inside: avoid; white-space: pre-wrap; line-height: 1.35; }
+pre code, div.sourceCode pre code { font-size: 7.1pt; background: none; padding: 0; white-space: pre-wrap; }
+div.sourceCode { margin: 0; overflow: visible; }
+pre > code.sourceCode > span { display: inline; text-indent: 0; padding-left: 0; }
+pre > code.sourceCode > span > a { display: none; }
+/* register pictures: the lines of the boxes have to touch */
+pre:not(.sourceCode) { line-height: 1.16; }
+pre:not(.sourceCode) code { white-space: pre; }
+/* the highlighter for "asm" does not know comments with # */
+pre.asm code, pre.asm code span { color: inherit !important; font-weight: normal !important; font-style: normal !important; }
+
+/* tables; only the one of all operations may be split */
+table { border-collapse: collapse; margin: 6pt 0 6pt .5pt; font-size: 8.7pt; width: auto; max-width: calc(100% - 2pt); display: table; break-inside: avoid; }
+table.long { break-inside: auto; font-size: 8.2pt; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { border: .5pt solid #c8c8c8; padding: 2.5pt 5pt; text-align: left; vertical-align: top; }
+th { background: #f3f3f3; }
+
+/* what belongs together stays on one page */
+h1, h2, h3 { break-after: avoid; }
+p:has(+ div.sourceCode), p:has(+ pre), p:has(+ table), p:has(+ ul), p:has(+ ol) { break-after: avoid; }
+h2#what-to-remember + ol { break-inside: avoid; }

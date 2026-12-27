@@ -1,0 +1,5784 @@
+# rules.loops -- the second part of the calibration: loops that decide between two explanations.
+
+# Two lines of one cache set, 16 KB apart: every access to the second line has to wait.
+@ set, fixed: sd ld 16K+0
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,16384($5)
+	.endr
+@ set, fixed: sd ld 16K+8
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,16392($5)
+	.endr
+@ set, fixed: sd ld 16K+24
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,16408($5)
+	.endr
+@ set, fixed: sd ld 16K+32
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,16416($5)
+	.endr
+@ set, fixed: sd ld 16K+64
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $8,16448($5)
+	.endr
+@ set, fixed: sd ld 16K+0 free
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $9,16384($5)
+	.endr
+@ set, fixed: sd ld 16K+8 free
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $9,16392($5)
+	.endr
+@ set, fixed: sd ld 16K+32 free
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	ld $9,16416($5)
+	.endr
+@ set, fixed: ld ld 16K+0
+%iter 256
+%init li $8,1
+	.rept 4
+	ld $8,0($5)
+	ld $9,16384($5)
+	.endr
+@ set, fixed: ld ld 16K+8
+%iter 256
+%init li $8,1
+	.rept 4
+	ld $8,0($5)
+	ld $9,16392($5)
+	.endr
+@ set, fixed: ld ld 16K+32
+%iter 256
+%init li $8,1
+	.rept 4
+	ld $8,0($5)
+	ld $9,16416($5)
+	.endr
+@ set, fixed: sd sd 16K+0
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	sd $8,16384($5)
+	.endr
+@ set, fixed: sd sd 16K+8
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	sd $8,16392($5)
+	.endr
+@ set, fixed: sd sd 16K+32
+%iter 256
+%init li $8,1
+	.rept 4
+	sd $8,0($5)
+	sd $8,16416($5)
+	.endr
+@ set, fixed: ld chain two ways
+%iter 256
+%init sw $0,0($5)
+%init sw $0,16384($5)
+%init move $9,$0
+%init move $10,$0
+	.rept 4
+	addu $9,$5,$9
+	lw $9,0($9)
+	addu $10,$5,$9
+	lw $9,16384($10)
+	.endr
+@ set, moving: ld add sd, 16K-32
+%iter 256
+%init addiu $6,$5,16352
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 16K-16
+%iter 256
+%init addiu $6,$5,16368
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 16K-8
+%iter 256
+%init addiu $6,$5,16376
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 16K+0
+%iter 256
+%init addiu $6,$5,16384
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 16K+16
+%iter 256
+%init addiu $6,$5,16400
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 16K+32
+%iter 256
+%init addiu $6,$5,16416
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 16K+48
+%iter 256
+%init addiu $6,$5,16432
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 16K+64
+%iter 256
+%init addiu $6,$5,16448
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 4096-16
+%iter 256
+%init addiu $6,$5,4080
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 8192-16
+%iter 256
+%init addiu $6,$5,8176
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 12288-16
+%iter 256
+%init addiu $6,$5,12272
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: ld add sd, 20480-16
+%iter 256
+%init addiu $6,$5,20464
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $9,0($6)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: 2ld add sd, 16K-16
+%iter 256
+%init addiu $6,$5,16368
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $10,0($5)
+	ld $9,0($6)
+	daddu $9,$9,$10
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: 2ld add sd, 16K-8
+%iter 256
+%init addiu $6,$5,16376
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $10,0($5)
+	ld $9,0($6)
+	daddu $9,$9,$10
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: 2ld add sd, 16K+0
+%iter 256
+%init addiu $6,$5,16384
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $10,0($5)
+	ld $9,0($6)
+	daddu $9,$9,$10
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: 2ld add sd, 16K+16
+%iter 256
+%init addiu $6,$5,16400
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $10,0($5)
+	ld $9,0($6)
+	daddu $9,$9,$10
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ set, moving: 2ld 4op sd, 16K-16
+%iter 256
+%init addiu $6,$5,16368
+%init addiu $5,$5,64
+%init addiu $6,$6,64
+	ld $10,0($5)
+	ld $9,0($6)
+	daddu $9,$9,$10
+	xor $9,$9,$8
+	xor $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+
+# The same: until when?  A dmult keeps everything behind it from graduating.
+@ set, held: ld 0adds ld 8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	ld $11,8($7)
+	daddu $9,$9,$11
+@ set, held: ld 1adds ld 8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	ld $11,8($12)
+	daddu $9,$9,$11
+@ set, held: ld 2adds ld 8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	ld $11,8($12)
+	daddu $9,$9,$11
+@ set, held: ld 3adds ld 8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	ld $11,8($12)
+	daddu $9,$9,$11
+@ set, held: ld 4adds ld 8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	ld $11,8($12)
+	daddu $9,$9,$11
+@ set, held: ld 5adds ld 8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	ld $11,8($12)
+	daddu $9,$9,$11
+@ set, held: ld 0adds ld 32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	ld $11,32($7)
+	daddu $9,$9,$11
+@ set, held: ld 1adds ld 32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	ld $11,32($12)
+	daddu $9,$9,$11
+@ set, held: ld 2adds ld 32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	ld $11,32($12)
+	daddu $9,$9,$11
+@ set, held: ld 3adds ld 32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	ld $11,32($12)
+	daddu $9,$9,$11
+@ set, held: ld 4adds ld 32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	ld $11,32($12)
+	daddu $9,$9,$11
+@ set, held: ld 5adds ld 32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	daddu $12,$12,$0
+	ld $11,32($12)
+	daddu $9,$9,$11
+@ set, held: sd ld 8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	sd $0,0($5)
+	ld $11,8($7)
+	daddu $9,$9,$11
+@ set, held: ld sd ld 8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	sd $0,8($7)
+	ld $11,8($7)
+	daddu $9,$9,$11
+@ set, held: sd ld 32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	sd $0,0($5)
+	ld $11,32($7)
+	daddu $9,$9,$11
+@ set, held: ld sd ld 32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	sd $0,32($7)
+	ld $11,32($7)
+	daddu $9,$9,$11
+@ set, pair: ld sd 16K+8
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	.rept 4
+	ld $10,0($5)
+	sd $0,8($7)
+	.endr
+@ set, pair: ld sd 16K+32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	.rept 4
+	ld $10,0($5)
+	sd $0,32($7)
+	.endr
+@ set: A A B B
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	.rept 2
+	ld $10,0($5)
+	ld $11,8($5)
+	ld $12,0($7)
+	ld $13,8($7)
+	.endr
+@ set: A A A A B B B B
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	ld $11,8($5)
+	ld $10,0($5)
+	ld $11,8($5)
+	ld $12,0($7)
+	ld $13,8($7)
+	ld $12,0($7)
+	ld $13,8($7)
+@ set: A, 1 other, B, 1 other
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	ld $11,64($5)
+	ld $12,0($7)
+	ld $11,64($5)
+@ set: A, 2 other, B, 2 other
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $12,0($7)
+	ld $11,64($5)
+	ld $11,96($5)
+@ set: A, 3 other, B, 3 other
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $11,128($5)
+	ld $12,0($7)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $11,128($5)
+@ set: A, 4 other, B, 4 other
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $11,128($5)
+	ld $11,160($5)
+	ld $12,0($7)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $11,128($5)
+	ld $11,160($5)
+@ set: A, 6 other, B, 6 other
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $11,128($5)
+	ld $11,160($5)
+	ld $11,192($5)
+	ld $11,224($5)
+	ld $12,0($7)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $11,128($5)
+	ld $11,160($5)
+	ld $11,192($5)
+	ld $11,224($5)
+@ set: A, 8 other, B, 8 other
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $11,128($5)
+	ld $11,160($5)
+	ld $11,192($5)
+	ld $11,224($5)
+	ld $11,256($5)
+	ld $11,288($5)
+	ld $12,0($7)
+	ld $11,64($5)
+	ld $11,96($5)
+	ld $11,128($5)
+	ld $11,160($5)
+	ld $11,192($5)
+	ld $11,224($5)
+	ld $11,256($5)
+	ld $11,288($5)
+@ set: A, 2 nop, B, 2 nop
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	nop
+	nop
+	ld $12,0($7)
+	nop
+	nop
+@ set: A, 4 nop, B, 4 nop
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	nop
+	nop
+	nop
+	nop
+	ld $12,0($7)
+	nop
+	nop
+	nop
+	nop
+@ set: A, 8 nop, B, 8 nop
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	ld $12,0($7)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set: A, 16 nop, B, 16 nop
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,32($7)
+%init move $9,$0
+	ld $10,0($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	ld $12,0($7)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+
+# The same with one round in the processor at a time (26 nops).  * marks the load the next round waits for; late: its address is known late.
+@ set, one round: A*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $9,$9,$10
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: A B*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	ld $11,8($7)
+	daddu $9,$9,$11
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: A adds B*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	daddu $12,$10,$7
+	daddu $12,$12,$0
+	ld $11,8($12)
+	daddu $9,$9,$11
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: A B A*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	ld $11,8($7)
+	ld $14,8($5)
+	daddu $9,$9,$14
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: A B B*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	ld $11,8($7)
+	ld $15,16($7)
+	daddu $9,$9,$15
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: Blate A, B*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	daddu $13,$7,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	ld $11,8($13)
+	ld $10,0($5)
+	daddu $9,$9,$11
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: Blate A, A*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	daddu $13,$7,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	ld $11,8($13)
+	ld $10,0($5)
+	daddu $9,$9,$10
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: Blate A A, A*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	daddu $13,$7,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	ld $11,8($13)
+	ld $10,0($5)
+	ld $14,8($5)
+	daddu $9,$9,$14
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: Blate A B, B*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	daddu $13,$7,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	ld $11,8($13)
+	ld $10,0($5)
+	ld $15,16($7)
+	daddu $9,$9,$15
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: sd A, B*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	sd $0,0($5)
+	ld $11,8($7)
+	daddu $9,$9,$11
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: A sdB B*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	sd $0,8($7)
+	ld $15,16($7)
+	daddu $9,$9,$15
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: A sdB A*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	sd $0,8($7)
+	ld $14,8($5)
+	daddu $9,$9,$14
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: sd A, A*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	sd $0,0($5)
+	ld $14,8($5)
+	daddu $9,$9,$14
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: A B*, +32
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	ld $10,0($5)
+	ld $11,32($7)
+	daddu $9,$9,$11
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: sd A, B* same bytes
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	sd $0,0($5)
+	ld $11,0($7)
+	daddu $9,$9,$11
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: Blate A Alate, Alate*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	daddu $13,$7,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	ld $11,8($13)
+	ld $10,0($5)
+	daddu $12,$13,$5
+	dsubu $12,$12,$7
+	ld $14,8($12)
+	daddu $9,$9,$14
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ set, one round: A Blate B, B*
+%iter 256
+%init sd $0,0($5)
+%init sd $0,64($5)
+%init addiu $7,$5,16384
+%init sd $0,0($7)
+%init sd $0,8($7)
+%init sd $0,16($7)
+%init sd $0,24($7)
+%init sd $0,32($7)
+%init move $9,$0
+%init move $13,$0
+	dmult $9,$0
+	mflo $9
+	daddu $13,$7,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	daddu $13,$13,$0
+	ld $10,0($5)
+	ld $11,8($13)
+	nop
+	nop
+	ld $15,16($7)
+	daddu $9,$9,$15
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+
+# What happens when the active list is full: a long latency and N instructions behind it.
+@ full list: dmult 18 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 19 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 20 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 21 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 22 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 23 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 24 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 25 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 26 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 27 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 28 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 29 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 30 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 31 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 32 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 33 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 34 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 35 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 36 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 37 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 38 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 39 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 40 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 41 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 42 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 43 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 44 nops
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 18 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 20 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 22 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 24 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 26 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 28 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 30 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 32 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 34 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 36 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 38 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 40 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 42 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: ddiv 44 nops
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	mflo $9
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ full list: dmult 18 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ full list: dmult 21 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ full list: dmult 24 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ full list: dmult 27 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ full list: dmult 30 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ full list: dmult 33 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ full list: dmult 36 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ full list: dmult 39 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $9
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+
+# What runs beside a multiplication.
+@ beside: mult 4 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult 8 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult 12 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult 16 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult 20 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult 24 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult 28 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult 32 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult 40 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult mflo 8 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	mflo $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult mflo 16 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	mflo $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult mflo 24 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	mflo $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult mflo 32 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	mflo $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult mfhi 8 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	mfhi $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult mfhi 16 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	mfhi $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult mfhi 24 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	mfhi $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: mult mfhi 32 adds
+%iter 256
+%init move $9,$0
+	mult $9,$0
+	mfhi $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 4 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 8 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 12 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 16 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 20 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 24 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 28 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 32 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult 40 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult mflo 8 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult mflo 16 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult mflo 24 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult mflo 32 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mflo $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult mfhi 8 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mfhi $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult mfhi 16 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mfhi $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult mfhi 24 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mfhi $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: dmult mfhi 32 adds
+%iter 256
+%init move $9,$0
+	dmult $9,$0
+	mfhi $13
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: none 8 adds
+%iter 256
+%init move $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: none 16 adds
+%iter 256
+%init move $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: none 24 adds
+%iter 256
+%init move $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: none 32 adds
+%iter 256
+%init move $9,$0
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: ddiv 8x adds
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: ddiv 16x adds
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: ddiv 24x adds
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+@ beside: ddiv 32x adds
+%iter 256
+%init li $9,9
+%init li $8,1
+	ddiv $0,$9,$8
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+	daddu $10,$11,$12
+
+# From a store to a load of the same bytes with work in between, and a simple array loop with one thing changed at a time.
+@ store to load: ld 0add sd x1
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 1
+	ld $9,0($5)
+	sd $9,0($5)
+	.endr
+@ store to load: ld 1add sd x1
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 1
+	ld $9,0($5)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 2add sd x1
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 1
+	ld $9,0($5)
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 3add sd x1
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 1
+	ld $9,0($5)
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 4add sd x1
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 1
+	ld $9,0($5)
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 5add sd x1
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 1
+	ld $9,0($5)
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 0add sd x4
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 4
+	ld $9,0($5)
+	sd $9,0($5)
+	.endr
+@ store to load: ld 1add sd x4
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 4
+	ld $9,0($5)
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 2add sd x4
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 4
+	ld $9,0($5)
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 3add sd x4
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 4
+	ld $9,0($5)
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 4add sd x4
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 4
+	ld $9,0($5)
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 5add sd x4
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	.rept 4
+	ld $9,0($5)
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	sd $9,0($5)
+	.endr
+@ store to load: ld 0nop sd nodep
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	sd $8,0($5)
+@ store to load: ld 2nop sd nodep
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	nop
+	nop
+	sd $8,0($5)
+@ store to load: ld 4nop sd nodep
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	nop
+	nop
+	nop
+	nop
+	sd $8,0($5)
+@ store to load: ld 6nop sd nodep
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sd $8,0($5)
+@ store to load: ld 8nop sd nodep
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+	sd $8,0($5)
+@ store to load: 1ld add sd, moved
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	daddu $9,$9,$8
+	sd $9,0($5)
+@ store to load: 2ld add sd, moved
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	ld $10,64($5)
+	daddu $9,$9,$8
+	sd $9,0($5)
+@ store to load: 3ld add sd, moved
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	ld $10,64($5)
+	ld $10,64($5)
+	daddu $9,$9,$8
+	sd $9,0($5)
+@ store to load: 4ld add sd, moved
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	ld $9,0($5)
+	ld $10,64($5)
+	ld $10,64($5)
+	ld $10,64($5)
+	daddu $9,$9,$8
+	sd $9,0($5)
+@ store to load: lhu 0addiu addu sh
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	lhu $9,0($5)
+	addu $9,$9,$8
+	sh $9,0($5)
+@ store to load: lhu 1addiu addu sh
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	lhu $9,0($5)
+	addiu $10,$10,1
+	addu $9,$9,$8
+	sh $9,0($5)
+@ store to load: lhu 2addiu addu sh
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	lhu $9,0($5)
+	addiu $10,$10,1
+	addiu $10,$10,1
+	addu $9,$9,$8
+	sh $9,0($5)
+@ store to load: lhu 3addiu addu sh
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	lhu $9,0($5)
+	addiu $10,$10,1
+	addiu $10,$10,1
+	addiu $10,$10,1
+	addu $9,$9,$8
+	sh $9,0($5)
+@ store to load: lhu 4addiu addu sh
+%iter 256
+%init sd $0,0($5)
+%init move $8,$0
+	lhu $9,0($5)
+	addiu $10,$10,1
+	addiu $10,$10,1
+	addiu $10,$10,1
+	addiu $10,$10,1
+	addu $9,$9,$8
+	sh $9,0($5)
+@ array loop: lhu lhu addu sh
+%iter 1024
+%init addiu $6,$5,4096
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	sh $2,-2($5)
+	addiu $6,$6,2
+@ array loop: no sh
+%iter 1024
+%init addiu $6,$5,4096
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	nop
+	addiu $6,$6,2
+@ array loop: one lhu
+%iter 1024
+%init addiu $6,$5,4096
+	nop
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	sh $2,-2($5)
+	addiu $6,$6,2
+@ array loop: sh no dep
+%iter 1024
+%init addiu $6,$5,4096
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $10,$2,$3
+	sh $8,-2($5)
+	addiu $6,$6,2
+@ array loop: sh elsewhere
+%iter 1024
+%init addiu $6,$5,4096
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	sh $2,8192($5)
+	addiu $6,$6,2
+@ array loop: sh first pointer
+%iter 1024
+%init addiu $6,$5,4096
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addu $2,$2,$3
+	sh $2,0($5)
+	addiu $5,$5,2
+	addiu $6,$6,2
+@ array loop: step 8 ld
+%iter 512
+%init addiu $6,$5,4096
+	ld $2,0($5)
+	ld $3,0($6)
+	addiu $5,$5,8
+	addu $2,$2,$3
+	sd $2,-8($5)
+	addiu $6,$6,8
+@ array loop: sh -2 fixed
+%iter 1024
+%init addiu $6,$5,4096
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+@ array loop: step 0
+%iter 1024
+%init addiu $6,$5,4096
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,0
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $6,$6,0
+@ array loop: lh lh
+%iter 1024
+%init addiu $6,$5,4096
+	lh $2,0($5)
+	lh $3,0($6)
+	addiu $5,$5,2
+	addu $2,$2,$3
+	sh $2,-2($5)
+	addiu $6,$6,2
+@ array loop: step 32
+%iter 120
+%init addiu $6,$5,4128
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $5,$5,32
+	addu $2,$2,$3
+	sh $2,-32($5)
+	addiu $6,$6,32
+
+# ldl and ldr: when is the old value of the register there?
+@ merge: chain + 0 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	.endr
+@ merge: chain + 1 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	.endr
+@ merge: chain + 2 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	.endr
+@ merge: chain + 3 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	.endr
+@ merge: chain + 4 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	.endr
+@ merge: chain + 5 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	.endr
+@ merge: chain + 0 alu
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	.endr
+@ merge: chain + 1 alu
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $10,$11,$11
+	.endr
+@ merge: chain + 2 alu
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	.endr
+@ merge: chain + 3 alu
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	.endr
+@ merge: chain + 4 alu
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	.endr
+@ merge: chain + 5 alu
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	daddu $10,$11,$11
+	.endr
+@ merge: chain + 0 nop
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	.endr
+@ merge: chain + 1 nop
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	nop
+	.endr
+@ merge: chain + 2 nop
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	nop
+	nop
+	.endr
+@ merge: chain + 3 nop
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	nop
+	nop
+	nop
+	.endr
+@ merge: chain + 4 nop
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	nop
+	nop
+	nop
+	nop
+	.endr
+@ merge: chain + 5 nop
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	nop
+	nop
+	nop
+	nop
+	nop
+	.endr
+@ merge: ldl ldr 0 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	.endr
+@ merge: ldl ldr 1 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	ld $10,32($5)
+	.endr
+@ merge: ldl ldr 2 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	.endr
+@ merge: ldl ldr 3 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	.endr
+@ merge: ldl ldr 4 ld
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	.endr
+@ merge: ldl 0 ld ldr add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl 1 ld ldr add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl 2 ld ldr add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl 3 ld ldr add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl 4 ld ldr add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ld $10,32($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl ldr 1 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl ldr 2 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl ldr 3 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl ldr 4 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl ldr 5 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl 1 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl 2 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl 3 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	.endr
+@ merge: ldl 4 add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	daddu $8,$8,$9
+	.endr
+@ merge: ld ldr 0 add addr
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	ldr $8,8($5)
+	.endr
+@ merge: ld ldr 1 add addr
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	ldr $8,8($5)
+	daddu $8,$8,$0
+	.endr
+@ merge: ld ldr 2 add addr
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	ldr $8,8($5)
+	daddu $8,$8,$0
+	daddu $8,$8,$0
+	.endr
+@ merge: ld ldr 3 add addr
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	ldr $8,8($5)
+	daddu $8,$8,$0
+	daddu $8,$8,$0
+	daddu $8,$8,$0
+	.endr
+@ merge: ld 0 add ldr addr
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	ldr $8,8($5)
+	.endr
+@ merge: ld 1 add ldr addr
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	daddu $8,$8,$0
+	ldr $8,8($5)
+	.endr
+@ merge: ld 2 add ldr addr
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	daddu $8,$8,$0
+	daddu $8,$8,$0
+	ldr $8,8($5)
+	.endr
+@ merge: ld 3 add ldr addr
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ld $8,0($9)
+	daddu $8,$8,$0
+	daddu $8,$8,$0
+	daddu $8,$8,$0
+	ldr $8,8($5)
+	.endr
+@ merge: 2 chains of ldl ldr
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	ldl $9,1($5)
+	ldr $9,8($5)
+	.endr
+@ merge: 3 chains of ldl ldr
+%iter 256
+%init move $8,$0
+%init move $9,$0
+%init move $10,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	ldl $9,1($5)
+	ldr $9,8($5)
+	ldl $10,1($5)
+	ldr $10,8($5)
+	.endr
+@ merge: 4 chains of ldl ldr
+%iter 256
+%init move $8,$0
+%init move $9,$0
+%init move $10,$0
+%init move $11,$0
+	.rept 4
+	ldl $8,1($5)
+	ldr $8,8($5)
+	ldl $9,1($5)
+	ldr $9,8($5)
+	ldl $10,1($5)
+	ldr $10,8($5)
+	ldl $11,1($5)
+	ldr $11,8($5)
+	.endr
+@ merge: 2 chains ldl ldl ldr ldr
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	ldl $8,1($5)
+	ldl $9,1($5)
+	ldr $8,8($5)
+	ldr $9,8($5)
+	.endr
+@ merge: ldl ldr, addu into address
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	ldl $8,0($9)
+	ldr $8,7($9)
+	.endr
+@ merge: move ldl ldr, address
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	move $8,$0
+	ldl $8,0($9)
+	ldr $8,7($9)
+	.endr
+@ merge: move ldl ld ldr, address
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	move $8,$0
+	ldl $8,0($9)
+	ld $10,32($5)
+	ldr $8,7($9)
+	.endr
+@ merge: move ldl alone, address
+%iter 256
+%init sd $0,0($5)
+%init sd $0,8($5)
+%init move $8,$0
+	.rept 4
+	addu $9,$5,$8
+	move $8,$0
+	ldl $8,0($9)
+	.endr
+@ merge: sd 0nop ldl
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	sd $0,64($5)
+	ldl $8,1($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: sd 1nop ldl
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	sd $0,64($5)
+	nop
+	ldl $8,1($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: sd 2nop ldl
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	sd $0,64($5)
+	nop
+	nop
+	ldl $8,1($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: sd 4nop ldl
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	sd $0,64($5)
+	nop
+	nop
+	nop
+	nop
+	ldl $8,1($5)
+	daddu $8,$8,$9
+	.endr
+@ merge: lwl lwr chain
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	lwl $8,0($5)
+	lwr $8,3($5)
+	.endr
+@ merge: lwl lwr add
+%iter 256
+%init move $8,$0
+%init move $9,$0
+	.rept 4
+	lwl $8,0($5)
+	lwr $8,3($5)
+	addu $8,$8,$9
+	.endr
+
+# Loads and stores in the two banks of the cache.
+@ bank: w8 + 0 nop
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+@ bank: w8 + 1 nop
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+	nop
+@ bank: w8 + 2 nop
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+	nop
+	nop
+@ bank: w8 + 3 nop
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+	nop
+	nop
+	nop
+@ bank: w8 + 4 nop
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+	nop
+	nop
+	nop
+	nop
+@ bank: w8 + 5 nop
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+	nop
+	nop
+	nop
+	nop
+	nop
+@ bank: w8 + 6 nop
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+	nop
+	nop
+	nop
+	nop
+	nop
+	nop
+@ bank: banks 0 0 0
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,64($5)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,128($5)
+	addiu $11,$11,2
+@ bank: banks 0 0 1
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,64($5)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,32($5)
+	addiu $11,$11,2
+@ bank: banks 0 1 0
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,32($5)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,64($5)
+	addiu $11,$11,2
+@ bank: banks 0 1 1
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,32($5)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,96($5)
+	addiu $11,$11,2
+@ bank: banks 1 1 0
+%iter 1024
+	lhu $2,32($5)
+	lhu $3,96($5)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,0($5)
+	addiu $11,$11,2
+@ bank: banks 1 1 1
+%iter 1024
+	lhu $2,32($5)
+	lhu $3,96($5)
+	addiu $10,$10,2
+	addu $2,$2,$3
+	sh $2,160($5)
+	addiu $11,$11,2
+@ bank: no dep at all
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $12,$13,$13
+	sh $13,64($5)
+	addiu $11,$11,2
+@ bank: loads only alu
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	sh $13,64($5)
+	nop
+	nop
+	nop
+@ bank: fewer alu
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	nop
+	addu $12,$13,$13
+	sh $13,64($5)
+	nop
+@ bank: store first
+%iter 1024
+	sh $13,64($5)
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $12,$13,$13
+	addiu $11,$11,2
+@ bank: store last
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $12,$13,$13
+	addiu $11,$11,2
+	sh $13,64($5)
+@ bank: 3 loads
+%iter 1024
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addiu $10,$10,2
+	addu $12,$13,$13
+	lhu $13,64($5)
+	addiu $11,$11,2
+@ bank: 1 load 2 stores
+%iter 1024
+	lhu $2,0($5)
+	sh $13,0($6)
+	addiu $10,$10,2
+	addu $12,$13,$13
+	sh $13,64($5)
+	addiu $11,$11,2
+@ bank: 3 stores
+%iter 1024
+	sh $13,0($5)
+	sh $13,0($6)
+	addiu $10,$10,2
+	addu $12,$13,$13
+	sh $13,64($5)
+	addiu $11,$11,2
+@ bank: LLS x4
+%iter 256
+	.rept 4
+	lhu $2,0($5)
+	lhu $3,0($6)
+	sh $13,64($5)
+	.endr
+@ bank: LLS add x4
+%iter 256
+	.rept 4
+	lhu $2,0($5)
+	lhu $3,0($6)
+	addu $2,$2,$3
+	sh $2,64($5)
+	.endr
+@ bank: LLSnop x4
+%iter 256
+	.rept 4
+	lhu $2,0($5)
+	lhu $3,0($6)
+	nop
+	sh $13,64($5)
+	.endr
+@ bank: LLLS x4
+%iter 256
+	.rept 4
+	lhu $2,0($5)
+	lhu $3,0($6)
+	lhu $7,0($6)
+	sh $13,64($5)
+	.endr
+@ bank: LS x4
+%iter 256
+	.rept 4
+	lhu $2,0($5)
+	sh $13,64($5)
+	.endr
+@ bank: LSS x4
+%iter 256
+	.rept 4
+	lhu $2,0($5)
+	sh $13,64($5)
+	sh $13,64($5)
+	.endr
+@ bank: LLS 5alu x4
+%iter 256
+	.rept 4
+	lhu $2,0($5)
+	lhu $3,0($6)
+	sh $13,64($5)
+	addu $12,$13,$13
+	addu $12,$13,$13
+	addu $12,$13,$13
+	addu $12,$13,$13
+	addu $12,$13,$13
+	.endr
+@ bank: LLS 4alu x4
+%iter 256
+	.rept 4
+	lhu $2,0($5)
+	lhu $3,0($6)
+	sh $13,64($5)
+	addu $12,$13,$13
+	addu $12,$13,$13
+	addu $12,$13,$13
+	addu $12,$13,$13
+	.endr

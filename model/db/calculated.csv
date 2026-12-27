@@ -1,0 +1,3416 @@
+machine,program,loop,error
+R10000-195-IP32-L2.1M,kern-gcc3,alu chain,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,alu two chains,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,alu independent,-0.49
+R10000-195-IP32-L2.1M,kern-gcc3,shift independent,2.81
+R10000-195-IP32-L2.1M,kern-gcc3,shift and add,-4.48
+R10000-195-IP32-L2.1M,kern-gcc3,nops 13,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,loop of 3,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,loop of 4,-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,loop of 5,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,loop of 6,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,loop of 7,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,dmult chain,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,dmult independent,-0.90
+R10000-195-IP32-L2.1M,kern-gcc3,dmult with 8 adds,-4.33
+R10000-195-IP32-L2.1M,kern-gcc3,mult chain,4.16
+R10000-195-IP32-L2.1M,kern-gcc3,mult independent,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,multu mfhi chain,-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,load chain,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,load independent,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,store independent,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"load and store, one bank",4.14
+R10000-195-IP32-L2.1M,kern-gcc3,"load and store, two banks",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,store then load the same,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,store with a late address,-7.21
+R10000-195-IP32-L2.1M,kern-gcc3,ldl ldr,-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,sdl sdr,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,window 1,-3.52
+R10000-195-IP32-L2.1M,kern-gcc3,window 2,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,window ddiv,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,branch never taken,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,branch always taken,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,branch random,-0.47
+R10000-195-IP32-L2.1M,kern-gcc3,"branch random, late",-5.46
+R10000-195-IP32-L2.1M,kern-gcc3,chase 16 KB,-0.50
+R10000-195-IP32-L2.1M,kern-gcc3,chase 64 KB,-0.62
+R10000-195-IP32-L2.1M,kern-gcc3,chase 192 KB,-1.33
+R10000-195-IP32-L2.1M,kern-gcc3,"chase 384 KB, 128 bytes",-1.80
+R10000-195-IP32-L2.1M,kern-gcc3,"chase 4 MB, 64 bytes",-4.31
+R10000-195-IP32-L2.1M,kern-gcc3,"chase 4 MB, 128 bytes",-4.19
+R10000-195-IP32-L2.1M,kern-gcc3,tlb 256 pages,4.74
+R10000-195-IP32-L2.1M,kern-gcc3,read 192 KB,-6.26
+R10000-195-IP32-L2.1M,kern-gcc3,write 192 KB,-6.57
+R10000-195-IP32-L2.1M,kern-gcc3,read 4 MB,-5.07
+R10000-195-IP32-L2.1M,kern-gcc3,write 4 MB,-5.24
+R10000-195-IP32-L2.1M,kern-gcc3,copy 4 MB,-5.62
+R10000-195-IP32-L2.1M,kern-gcc3,"read 4 MB, one word a line",-4.47
+R10000-195-IP32-L2.1M,kern-gcc3,alias 8,4.12
+R10000-195-IP32-L2.1M,kern-gcc3,alias 32,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,alias 1024,4.11
+R10000-195-IP32-L2.1M,kern-gcc3,alias 4096,4.12
+R10000-195-IP32-L2.1M,kern-gcc3,alias 8192,4.12
+R10000-195-IP32-L2.1M,kern-gcc3,alias 32768,-14.28
+R10000-195-IP32-L2.1M,kern-gcc3,part sb lbu next,4.14
+R10000-195-IP32-L2.1M,kern-gcc3,part sh lhu next,4.13
+R10000-195-IP32-L2.1M,kern-gcc3,part sw ld,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,part sdl sdr the same,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,part ldl ldr the same,23.48
+R10000-195-IP32-L2.1M,kern-gcc3,"part ldl, 4 chains",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,part ldl after add,13.37
+R10000-195-IP32-L2.1M,kern-gcc3,part copy ld sdl,-16.60
+R10000-195-IP32-L2.1M,kern-gcc3,part copy ld sd,4.14
+R10000-195-IP32-L2.1M,kern-gcc3,part late sd,-1.12
+R10000-195-IP32-L2.1M,kern-gcc3,part inplace ld sd,-0.23
+R10000-195-IP32-L2.1M,kern-gcc3,part inplace lhu sh,-0.22
+R10000-195-IP32-L2.1M,kern-gcc3,part inplace lbu sb,-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,part inplace ldl sdl,21.10
+R10000-195-IP32-L2.1M,kern-gcc3,beside mult 1 adds,-2.68
+R10000-195-IP32-L2.1M,kern-gcc3,beside mult 2 adds,-3.45
+R10000-195-IP32-L2.1M,kern-gcc3,beside mult 4 adds,-7.48
+R10000-195-IP32-L2.1M,kern-gcc3,beside mult 6 adds,-6.11
+R10000-195-IP32-L2.1M,kern-gcc3,beside mult 10 adds,4.74
+R10000-195-IP32-L2.1M,kern-gcc3,beside mult 2 shifts,-4.54
+R10000-195-IP32-L2.1M,kern-gcc3,beside mult 4 shifts,0.94
+R10000-195-IP32-L2.1M,kern-gcc3,beside dmult 1 adds,-1.65
+R10000-195-IP32-L2.1M,kern-gcc3,beside dmult 2 adds,-2.67
+R10000-195-IP32-L2.1M,kern-gcc3,beside dmult 4 adds,-2.94
+R10000-195-IP32-L2.1M,kern-gcc3,beside dmult 6 adds,6.52
+R10000-195-IP32-L2.1M,kern-gcc3,beside dmult 10 adds,-0.31
+R10000-195-IP32-L2.1M,kern-gcc3,beside dmult 2 shifts,2.88
+R10000-195-IP32-L2.1M,kern-gcc3,beside dmult 4 shifts,2.44
+R10000-195-IP32-L2.1M,kern-gcc3,late address,-6.68
+R10000-195-IP32-L2.1M,kern-gcc3,chase 4 MB by pages,-3.21
+R10000-195-IP32-L2.1M,kern-gcc3,"L2, one word a line",2.57
+R10000-195-IP32-L2.1M,kern-gcc3,"L2, one store a line",1.20
+R10000-195-IP32-L2.1M,kern-gcc3,code of 48 KB,1.07
+R10000-195-IP32-L2.1M,kern-gcc3,"merge ldl, 3 registers",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,merge ld ldr add,-49.95
+R10000-195-IP32-L2.1M,kern-gcc3,merge ld ldr far,-49.96
+R10000-195-IP32-L2.1M,kern-gcc3,merge ldl ldr then add,6.75
+R10000-195-IP32-L2.1M,kern-gcc3,merge ldl ldr nops,-31.66
+R10000-195-IP32-L2.1M,kern-gcc3,mult alone in a loop,-2.29
+R10000-195-IP32-L2.1M,kern-gcc3,mult lbu sb,18.44
+R10000-195-IP32-L2.1M,kern-gcc3,two arrays at 12288,-0.36
+R10000-195-IP32-L2.1M,kern-gcc3,two arrays at 8256,-0.24
+R10000-195-IP32-L2.1M,kern-gcc3,two arrays at 4096,-0.17
+R10000-195-IP32-L2.1M,kern-gcc3,two arrays at 64,-0.15
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+0",-14.29
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+32",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+64",4.15
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+8 free",-4.88
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+32 free",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: ld ld 16K+0",-1.09
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: ld ld 16K+8",-1.17
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: ld ld 16K+32",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: sd sd 16K+0",-28.53
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: sd sd 16K+8",-28.54
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: sd sd 16K+32",-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,"set, fixed: ld chain two ways",-0.15
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K-32",-53.12
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K-16",-14.71
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K-8",-14.72
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+0",-28.79
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+16",-23.40
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+32",-9.43
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+48",-0.66
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+64",-0.66
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 4096-16",-0.32
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 8192-16",-0.33
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 12288-16",-0.27
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 20480-16",-0.29
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: 2ld add sd, 16K-16",-13.58
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: 2ld add sd, 16K-8",-13.58
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: 2ld add sd, 16K+0",-12.74
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: 2ld add sd, 16K+16",-6.04
+R10000-195-IP32-L2.1M,kern-gcc3,"set, moving: 2ld 4op sd, 16K-16",-14.53
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 1adds ld 8",-6.00
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 2adds ld 8",-11.13
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 3adds ld 8",-5.96
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 4adds ld 8",-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 5adds ld 8",-8.67
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 0adds ld 32",-0.18
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 1adds ld 32",-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 2adds ld 32",-0.19
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 3adds ld 32",-5.99
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 4adds ld 32",-6.69
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld 5adds ld 32",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld sd ld 8",5.99
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: sd ld 32",-0.17
+R10000-195-IP32-L2.1M,kern-gcc3,"set, held: ld sd ld 32",-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,"set, pair: ld sd 16K+8",-20.29
+R10000-195-IP32-L2.1M,kern-gcc3,"set, pair: ld sd 16K+32",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,set: A A B B,-0.81
+R10000-195-IP32-L2.1M,kern-gcc3,set: A A A A B B B B,-4.01
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 1 other, B, 1 other",-11.74
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 2 other, B, 2 other",-14.16
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 3 other, B, 3 other",-0.17
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 4 other, B, 4 other",-10.63
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 6 other, B, 6 other",-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 8 other, B, 8 other",-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 2 nop, B, 2 nop",-10.91
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 4 nop, B, 4 nop",-9.60
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 8 nop, B, 8 nop",-0.86
+R10000-195-IP32-L2.1M,kern-gcc3,"set: A, 16 nop, B, 16 nop",-0.19
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A*",-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A B*",-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A adds B*",-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A B A*",-9.14
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A B B*",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: Blate A, B*",-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: Blate A, A*",-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: Blate A A, A*",5.53
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: Blate A B, B*",-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: sd A, B*",-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A sdB B*",-3.87
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A sdB A*",-23.92
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: sd A, A*",-0.16
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A B*, +32",-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: sd A, B* same bytes",-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: Blate A Alate, Alate*",-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,"set, one round: A Blate B, B*",-3.74
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 18 nops,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 19 nops,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 20 nops,-4.57
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 21 nops,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 22 nops,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 23 nops,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 24 nops,-4.12
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 25 nops,7.59
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 26 nops,-6.76
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 27 nops,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 28 nops,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 29 nops,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 30 nops,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 31 nops,6.19
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 32 nops,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 33 nops,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 34 nops,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 35 nops,5.81
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 36 nops,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 37 nops,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 38 nops,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 39 nops,5.50
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 40 nops,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 41 nops,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 42 nops,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 43 nops,5.21
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 44 nops,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 18 nops,-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 20 nops,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 22 nops,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 24 nops,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 26 nops,-1.42
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 28 nops,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 30 nops,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 32 nops,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 34 nops,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 36 nops,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 38 nops,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 40 nops,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 42 nops,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,full list: ddiv 44 nops,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 18 adds,-0.55
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 21 adds,-7.40
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 24 adds,6.16
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 27 adds,9.43
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 30 adds,2.30
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 33 adds,-3.01
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 36 adds,-8.47
+R10000-195-IP32-L2.1M,kern-gcc3,full list: dmult 39 adds,-9.41
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 4 adds,5.75
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 8 adds,-1.67
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 12 adds,-2.06
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 16 adds,2.06
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 20 adds,-7.07
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 24 adds,-2.05
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 28 adds,2.37
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 32 adds,-0.53
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult 40 adds,-1.38
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult mflo 8 adds,-4.34
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult mflo 16 adds,-11.24
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult mflo 24 adds,1.50
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult mflo 32 adds,-2.59
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult mfhi 8 adds,14.31
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult mfhi 16 adds,-11.37
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult mfhi 24 adds,0.59
+R10000-195-IP32-L2.1M,kern-gcc3,beside: mult mfhi 32 adds,-2.59
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 4 adds,0.09
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 8 adds,3.68
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 12 adds,-0.18
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 16 adds,15.86
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 20 adds,2.72
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 24 adds,7.24
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 28 adds,7.16
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 32 adds,2.79
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult 40 adds,-7.32
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult mflo 8 adds,-2.47
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult mflo 16 adds,11.49
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult mflo 24 adds,4.48
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult mflo 32 adds,-0.89
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult mfhi 8 adds,-7.84
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult mfhi 16 adds,13.59
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult mfhi 24 adds,1.68
+R10000-195-IP32-L2.1M,kern-gcc3,beside: dmult mfhi 32 adds,2.75
+R10000-195-IP32-L2.1M,kern-gcc3,beside: none 8 adds,-1.35
+R10000-195-IP32-L2.1M,kern-gcc3,beside: none 16 adds,-0.61
+R10000-195-IP32-L2.1M,kern-gcc3,beside: none 24 adds,-0.48
+R10000-195-IP32-L2.1M,kern-gcc3,beside: none 32 adds,-1.57
+R10000-195-IP32-L2.1M,kern-gcc3,beside: ddiv 8x adds,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,beside: ddiv 16x adds,-0.16
+R10000-195-IP32-L2.1M,kern-gcc3,beside: ddiv 24x adds,-2.68
+R10000-195-IP32-L2.1M,kern-gcc3,beside: ddiv 32x adds,-3.02
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 0add sd x1,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 1add sd x1,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 2add sd x1,-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 3add sd x1,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 4add sd x1,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 5add sd x1,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 0add sd x4,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 1add sd x4,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 2add sd x4,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 3add sd x4,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 4add sd x4,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 5add sd x4,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 0nop sd nodep,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 2nop sd nodep,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 4nop sd nodep,-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 6nop sd nodep,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: ld 8nop sd nodep,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"store to load: 1ld add sd, moved",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"store to load: 2ld add sd, moved",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"store to load: 3ld add sd, moved",-0.15
+R10000-195-IP32-L2.1M,kern-gcc3,"store to load: 4ld add sd, moved",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: lhu 0addiu addu sh,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: lhu 1addiu addu sh,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: lhu 2addiu addu sh,6.51
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: lhu 3addiu addu sh,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,store to load: lhu 4addiu addu sh,11.58
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: lhu lhu addu sh,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: no sh,-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: one lhu,4.54
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: sh no dep,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: sh elsewhere,0.32
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: sh first pointer,-0.79
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: step 8 ld,-1.92
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: sh -2 fixed,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: step 0,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: lh lh,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,array loop: step 32,-4.95
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 1 ld,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 2 ld,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 3 ld,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 4 ld,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 5 ld,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 1 alu,1.59
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 2 alu,3.73
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 3 alu,1.59
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 4 alu,0.44
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 5 alu,-28.12
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 0 nop,-19.54
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 1 nop,1.64
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 2 nop,3.29
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 3 nop,3.06
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 4 nop,0.27
+R10000-195-IP32-L2.1M,kern-gcc3,merge: chain + 5 nop,2.78
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl ldr 1 ld,1.54
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl ldr 2 ld,0.08
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl ldr 4 ld,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 0 ld ldr add,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 1 ld ldr add,4.86
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 2 ld ldr add,0.05
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 3 ld ldr add,2.63
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 4 ld ldr add,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl ldr 1 add,0.71
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl ldr 2 add,2.91
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl ldr 3 add,0.79
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl ldr 4 add,0.81
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl ldr 5 add,3.58
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 1 add,2.86
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 2 add,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 3 add,19.87
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ldl 4 add,-3.69
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ld ldr 0 add addr,-49.89
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ld ldr 1 add addr,0.91
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ld ldr 2 add addr,-9.96
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ld ldr 3 add addr,-9.94
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ld 0 add ldr addr,-49.89
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ld 1 add ldr addr,-49.89
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ld 2 add ldr addr,-27.73
+R10000-195-IP32-L2.1M,kern-gcc3,merge: ld 3 add ldr addr,-34.39
+R10000-195-IP32-L2.1M,kern-gcc3,merge: 2 chains of ldl ldr,-0.39
+R10000-195-IP32-L2.1M,kern-gcc3,merge: 3 chains of ldl ldr,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,merge: 4 chains of ldl ldr,10.29
+R10000-195-IP32-L2.1M,kern-gcc3,merge: 2 chains ldl ldl ldr ldr,-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,"merge: ldl ldr, addu into address",0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"merge: move ldl ldr, address",0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"merge: move ldl ld ldr, address",0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"merge: move ldl alone, address",0.09
+R10000-195-IP32-L2.1M,kern-gcc3,merge: sd 0nop ldl,38.35
+R10000-195-IP32-L2.1M,kern-gcc3,merge: sd 1nop ldl,59.91
+R10000-195-IP32-L2.1M,kern-gcc3,merge: sd 2nop ldl,46.54
+R10000-195-IP32-L2.1M,kern-gcc3,merge: sd 4nop ldl,16.68
+R10000-195-IP32-L2.1M,kern-gcc3,merge: lwl lwr add,0.26
+R10000-195-IP32-L2.1M,kern-gcc3,bank: w8 + 0 nop,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,bank: w8 + 1 nop,1.23
+R10000-195-IP32-L2.1M,kern-gcc3,bank: w8 + 2 nop,-1.61
+R10000-195-IP32-L2.1M,kern-gcc3,bank: w8 + 3 nop,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,bank: w8 + 4 nop,-5.71
+R10000-195-IP32-L2.1M,kern-gcc3,bank: w8 + 5 nop,4.25
+R10000-195-IP32-L2.1M,kern-gcc3,bank: w8 + 6 nop,6.55
+R10000-195-IP32-L2.1M,kern-gcc3,bank: banks 0 0 0,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,bank: banks 0 0 1,-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,bank: banks 0 1 0,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,bank: banks 0 1 1,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,bank: banks 1 1 0,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,bank: banks 1 1 1,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,bank: no dep at all,8.20
+R10000-195-IP32-L2.1M,kern-gcc3,bank: loads only alu,8.20
+R10000-195-IP32-L2.1M,kern-gcc3,bank: fewer alu,8.21
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store first,-2.14
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store last,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,bank: 3 loads,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,bank: 1 load 2 stores,-1.96
+R10000-195-IP32-L2.1M,kern-gcc3,bank: 3 stores,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,bank: LLS x4,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,bank: LLS add x4,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,bank: LLSnop x4,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,bank: LLLS x4,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,bank: LS x4,4.25
+R10000-195-IP32-L2.1M,kern-gcc3,bank: LSS x4,4.45
+R10000-195-IP32-L2.1M,kern-gcc3,bank: LLS 5alu x4,31.84
+R10000-195-IP32-L2.1M,kern-gcc3,bank: LLS 4alu x4,14.65
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 00,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 01,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 02,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 03,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 04,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 05,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 06,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 07,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 08,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 09,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 10,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 11,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 12,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 13,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 14,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: nops at 15,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,align: 13 instructions at 00,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: 13 instructions at 02,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: 13 instructions at 05,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: 14 instructions at 00,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: 14 instructions at 02,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: 14 instructions at 05,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,align: 15 instructions at 00,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,align: 15 instructions at 02,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,align: 15 instructions at 05,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,align: 16 instructions at 00,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,align: 16 instructions at 02,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,align: 16 instructions at 05,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 00,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 01,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 02,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 03,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 04,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 05,-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 06,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 07,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 08,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 09,-12.69
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 10,-12.59
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 11,-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 12,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 13,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 14,-11.67
+R10000-195-IP32-L2.1M,kern-gcc3,align: mix at 15,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,slot: nop,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,slot: store,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,slot: shift,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,slot: load,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,slot: counter,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,slot: branch likely,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, jr $31",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,call: the same with jumps,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, jr $31, 20 adds",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"call: the same with jumps, 20 adds",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, sd ld $31, jr $31",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,call: sd ld with jumps,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, ld $31, jr $31",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, ld $25, jr $25",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, jr $31, 2 adds behind",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, jr $31, 6 adds behind",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, ld $31, jr $31, 6 adds behind",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, move $25, jr $25",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, move $25, jr $31",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, 1 adds to $31, jr $31",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, 1 adds to $25, jr $25",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, 2 adds to $31, jr $31",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, 2 adds to $25, jr $25",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, 4 adds to $31, jr $31",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, 4 adds to $25, jr $25",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, 8 adds to $31, jr $31",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, 8 adds to $25, jr $25",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"call: bal, move $25, jr $25, 12 adds",-6.68
+R10000-195-IP32-L2.1M,kern-gcc3,"call: the same with jumps, 12 adds",-3.07
+R10000-195-IP32-L2.1M,kern-gcc3,call: two levels,-6.68
+R10000-195-IP32-L2.1M,kern-gcc3,call: two levels with jumps,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,movn: chain,-0.35
+R10000-195-IP32-L2.1M,kern-gcc3,movn: 8 registers,-1.47
+R10000-195-IP32-L2.1M,kern-gcc3,movn: beside shifts,-2.90
+R10000-195-IP32-L2.1M,kern-gcc3,movn: beside adds,-2.90
+R10000-195-IP32-L2.1M,kern-gcc3,movz: chain through the condition,-0.28
+R10000-195-IP32-L2.1M,kern-gcc3,"movn: chain, an add between",12.46
+R10000-195-IP32-L2.1M,kern-gcc3,fp: add chain,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: mul chain,0.04
+R10000-195-IP32-L2.1M,kern-gcc3,fp: add mul chain,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: madd chain, addend",0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: madd chain, factor",0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: add madd chain, addend",0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: mul madd chain, addend",0.04
+R10000-195-IP32-L2.1M,kern-gcc3,fp: madd add chain,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: madd 4 registers,20.96
+R10000-195-IP32-L2.1M,kern-gcc3,fp: add 8 registers,-5.81
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: add and mul, 4 registers each",-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,fp: load add store,-1.51
+R10000-195-IP32-L2.1M,kern-gcc3,fp: load chain,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,fp: dmfc1 dmtc1 chain,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,fp: dmfc1 add dmtc1 add chain,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,fp: cvt.s.d cvt.d.s chain,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,fp: trunc cvt chain,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,fp: round cvt chain,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: floor.l cvt.d.l chain,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: trunc cvt.s.w chain,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,fp: cvt.s.w 4 registers,3.49
+R10000-195-IP32-L2.1M,kern-gcc3,fp: div chain,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,fp: div.s chain,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,fp: sqrt chain,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,fp: recip chain,-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,fp: rsqrt chain,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,fp: div alone,-0.66
+R10000-195-IP32-L2.1M,kern-gcc3,fp: div beside 7 adds,-1.83
+R10000-195-IP32-L2.1M,kern-gcc3,fp: div beside 7 muls,-1.82
+R10000-195-IP32-L2.1M,kern-gcc3,fp: compare and branch,-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: compare and branch, random",-0.40
+R10000-195-IP32-L2.1M,kern-gcc3,fp: neg abs mov chain,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: movn.d chain,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: movt.d chain,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: movt chain,-0.22
+R10000-195-IP32-L2.1M,kern-gcc3,fp: compare movt chain,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,fp: 0 / 4,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: 0 / 4, chain",0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: 0 / 4, then 3 adds",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,fp: 0 / 4 beside 7 adds,-3.06
+R10000-195-IP32-L2.1M,kern-gcc3,fp: 0 / 4 beside 7 muls,-4.55
+R10000-195-IP32-L2.1M,kern-gcc3,fp: 0 / 4 beside 1 / 3,-0.25
+R10000-195-IP32-L2.1M,kern-gcc3,fp: 1 / 0,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: infinity / 4,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,fp: single 0 / 4,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: sqrt of 0,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: single sqrt of 0,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,fp: recip of infinity,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,fp: rsqrt of infinity,-14.84
+R10000-195-IP32-L2.1M,kern-gcc3,fp: div beside sqrt,-1.60
+R10000-195-IP32-L2.1M,kern-gcc3,fp: 0 / 4 beside sqrt of 0,-3.53
+R10000-195-IP32-L2.1M,kern-gcc3,fp: single div beside sqrt,-1.36
+R10000-195-IP32-L2.1M,kern-gcc3,fp: rsqrt,-0.47
+R10000-195-IP32-L2.1M,kern-gcc3,fp: single rsqrt,5.79
+R10000-195-IP32-L2.1M,kern-gcc3,fp: rsqrt beside div,-1.64
+R10000-195-IP32-L2.1M,kern-gcc3,fp: rsqrt beside 2 div,-3.41
+R10000-195-IP32-L2.1M,kern-gcc3,fp: rsqrt beside sqrt,1.16
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: 3 muls ready, the last one needed",-6.22
+R10000-195-IP32-L2.1M,kern-gcc3,"fp: 3 muls ready, the first one needed",5.02
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, a word a line",-4.45
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, pref 512 ahead",-4.45
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 40 adds",-3.07
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 40 adds, pref 256 ahead",-4.29
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 10 adds",-4.56
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 20 adds",-3.02
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 30 adds",-2.99
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 50 adds",-3.09
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 60 adds",-1.18
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 80 adds",6.67
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L2, a word a line",1.33
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L2, pref 64 ahead",9.18
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L2, pref 256 ahead",20.93
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L2, a store a line",1.20
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L2, a store a line, pref 64 ahead",-7.09
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L2, 12 adds",-12.18
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L2, 12 adds, pref 64 ahead",-0.82
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L1, none",-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,"pref: L1, of the line in use",-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 0 adds between",-2.06
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 1 adds between",-2.40
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 2 adds between",-1.82
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 3 adds between",-1.80
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 4 adds between",-2.04
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 5 adds between",-1.50
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 6 adds between",-1.55
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 7 adds between",-1.79
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: load to address, 8 adds between",-1.34
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: a word a line, 2 adds beside",5.99
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: a word a line, 4 adds beside",-7.63
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: a word a line, 6 adds beside",-3.58
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: a word a line, 8 adds beside",-1.31
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: a word a line, 12 adds beside",-0.80
+R10000-195-IP32-L2.1M,kern-gcc3,L2: a word every 64 bytes,-11.61
+R10000-195-IP32-L2.1M,kern-gcc3,L2: a word every 128 bytes,-10.89
+R10000-195-IP32-L2.1M,kern-gcc3,L2: two words a line,17.23
+R10000-195-IP32-L2.1M,kern-gcc3,L2: write a line,6.51
+R10000-195-IP32-L2.1M,kern-gcc3,L2: read and write a line,-6.00
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: read a line, write another array",0.21
+R10000-195-IP32-L2.1M,kern-gcc3,"L2: read two arrays, the second 4096 further",-1.06
+R10000-195-IP32-L2.1M,kern-gcc3,memory: read and write a line,-5.37
+R10000-195-IP32-L2.1M,kern-gcc3,memory: read a line,-4.56
+R10000-195-IP32-L2.1M,kern-gcc3,memory: write a line,-5.32
+R10000-195-IP32-L2.1M,kern-gcc3,width: add bytes,-0.85
+R10000-195-IP32-L2.1M,kern-gcc3,"width: add bytes, in place",-0.47
+R10000-195-IP32-L2.1M,kern-gcc3,width: add halves,-0.81
+R10000-195-IP32-L2.1M,kern-gcc3,"width: add halves, in place",-0.80
+R10000-195-IP32-L2.1M,kern-gcc3,width: add words,-2.79
+R10000-195-IP32-L2.1M,kern-gcc3,"width: add words, in place",-0.30
+R10000-195-IP32-L2.1M,kern-gcc3,width: add doubles,0.27
+R10000-195-IP32-L2.1M,kern-gcc3,"width: add doubles, in place",-0.49
+R10000-195-IP32-L2.1M,kern-gcc3,"branch: likely, random",-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,"branch: plain, random",-0.48
+R10000-195-IP32-L2.1M,kern-gcc3,pattern: TN,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TN, 6 adds first",3.26
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TN, after dmult",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,pattern: TTNN,-3.65
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TTNN, 6 adds first",4.68
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TTNN, after dmult",32.37
+R10000-195-IP32-L2.1M,kern-gcc3,pattern: TNNN,-4.65
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TNNN, 6 adds first",-3.06
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TNNN, after dmult",6.29
+R10000-195-IP32-L2.1M,kern-gcc3,pattern: NTTT,-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: NTTT, 6 adds first",-3.05
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: NTTT, after dmult",-43.47
+R10000-195-IP32-L2.1M,kern-gcc3,pattern: TTTTNNNN,1.76
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TTTTNNNN, 6 adds first",-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TTTTNNNN, after dmult",-0.38
+R10000-195-IP32-L2.1M,kern-gcc3,pattern: TTNNNNNN,-2.22
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TTNNNNNN, 6 adds first",9.10
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: TTNNNNNN, after dmult",16.29
+R10000-195-IP32-L2.1M,kern-gcc3,pattern: NNTTTTTT,-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: NNTTTTTT, 6 adds first",-1.40
+R10000-195-IP32-L2.1M,kern-gcc3,"pattern: NNTTTTTT, after dmult",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,table: two branches 1024 apart,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,table: two branches 2048 apart,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,table: two branches 4096 apart,-17.67
+R10000-195-IP32-L2.1M,kern-gcc3,table: two branches 8192 apart,-17.67
+R10000-195-IP32-L2.1M,kern-gcc3,table: two branches 16384 apart,-17.66
+R10000-195-IP32-L2.1M,kern-gcc3,table: two branches 32768 apart,-17.67
+R10000-195-IP32-L2.1M,kern-gcc3,table: two branches 4104 apart,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,table: b and a branch 4096 apart,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,wrong path: nothing behind the branch,-1.81
+R10000-195-IP32-L2.1M,kern-gcc3,wrong path: a load of a new line,-4.10
+R10000-195-IP32-L2.1M,kern-gcc3,wrong path: the load without the branch,-8.50
+R10000-195-IP32-L2.1M,kern-gcc3,wrong path: a store to a new line,-13.84
+R10000-195-IP32-L2.1M,kern-gcc3,wrong path: a dmult,-4.68
+R10000-195-IP32-L2.1M,kern-gcc3,"wrong path: a dmult before, a dmult behind",7.91
+R10000-195-IP32-L2.1M,kern-gcc3,wrong path: a div.d,-2.60
+R10000-195-IP32-L2.1M,kern-gcc3,wrong path: 12 adds,-2.89
+R10000-195-IP32-L2.1M,kern-gcc3,"wrong path: 12 adds, the branch after dmult",2.82
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 0 add, lbu, same",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 1 add, lbu, same",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 2 add, lbu, same",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 3 add, lbu, same",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 4 add, lbu, same",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 5 add, lbu, same",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 6 add, lbu, same",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 7 add, lbu, same",0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 8 add, lbu, same",0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 0 add, lbu, other",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 1 add, lbu, other",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 2 add, lbu, other",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 3 add, lbu, other",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 4 add, lbu, other",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 5 add, lbu, other",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 6 add, lbu, other",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 7 add, lbu, other",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, 8 add, lbu, other",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 0, same",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 1, same",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 2, same",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 3, same",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 4, same",0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 5, same",0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 6, same",-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 7, same",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 8, same",0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 0, other",0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 1, other",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 2, other",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 3, other",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 4, other",0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 5, other",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 6, other",-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 7, other",0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 8, other",0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 1, same",8.14
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 2, same",-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 3, same",6.52
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 4, same",-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 5, same",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 6, same",-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 7, same",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 8, same",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 9, same",-7.88
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: older load 3, same",0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: older load 4, same",0.16
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: older load 5, same",-0.23
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 1, other",8.15
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 2, other",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 3, other",6.50
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 4, other",-2.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 5, other",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 6, other",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 7, other",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 8, other",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: second load 9, other",-8.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: older load 3, other",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: older load 4, other",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: older load 5, other",-0.26
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store beside the second try 0,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store beside the second try 1,8.34
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store beside the second try 2,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store beside the second try 3,14.08
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store beside the second try 4,-15.56
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store beside the second try 5,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store beside the second try 6,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,bank: store beside the second try 7,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its address, 0",-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its address, 1",-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its address, 2",-0.16
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its address, 3",-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its address, 4",-0.28
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its address, 5",-0.44
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its address, 6",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its address, 7",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after a load, 0",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after a load, 1",-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after a load, 2",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after a load, 3",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after a load, 4",0.30
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after a load, 5",-3.69
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after a load, 6",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after a load, 7",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 0",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 1",-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 2",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 3",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 4",0.45
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 5",-3.58
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 6",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 7",-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after load and add, 0",3.15
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after load and add, 1",-6.27
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after load and add, 2",-3.31
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after load and add, 3",-23.45
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after load and add, 4",21.11
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after load and add, 5",-6.92
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after load and add, 6",-3.34
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after load and add, 7",-3.79
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after an add, 0",-0.63
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after an add, 1",0.28
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after an add, 2",-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after an add, 3",-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after an add, 4",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after an add, 5",-0.42
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after an add, 6",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after an add, 7",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after another store, 0",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after another store, 1",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after another store, 2",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after another store, 3",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after another store, 4",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after another store, 5",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after another store, 6",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after another store, 7",0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after mult, 0",-6.21
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after mult, 1",-6.28
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after mult, 2",-6.21
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after mult, 3",-6.24
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after mult, 4",-6.37
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after mult, 5",-6.14
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after mult, 6",-24.83
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: after mult, 7",18.55
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 0 nop, sb, 0",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 0 nop, sb, 1",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 0 nop, sb, 2",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 0 nop, sb, 3",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 1 nop, sb, 0",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 1 nop, sb, 1",-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 1 nop, sb, 2",-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 1 nop, sb, 3",-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 2 nop, sb, 0",-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 2 nop, sb, 1",-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 2 nop, sb, 2",-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 2 nop, sb, 3",-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 3 nop, sb, 0",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 3 nop, sb, 1",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 3 nop, sb, 2",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 3 nop, sb, 3",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 4 nop, sb, 0",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 4 nop, sb, 1",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 4 nop, sb, 2",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 4 nop, sb, 3",0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 5 nop, sb, 0",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 5 nop, sb, 1",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 5 nop, sb, 2",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 5 nop, sb, 3",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 6 nop, sb, 0",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 6 nop, sb, 1",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 6 nop, sb, 2",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 6 nop, sb, 3",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 7 nop, sb, 0",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 7 nop, sb, 1",-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 7 nop, sb, 2",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: 7 nop, sb, 3",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 0 late",-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 1 late",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 2 late",-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 3 late",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 4 late",-0.31
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 5 late",-13.71
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 6 late",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 7 late",-1.84
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 0",0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 0",0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 0",-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 0",0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 0",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 0",-2.29
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 0",-2.29
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 0",-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 0",-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 0",-11.77
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 1",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 1",0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 1",0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 1",0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 1",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 1",-1.71
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 1",-1.74
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 1",0.11
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 1",0.11
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 1",1.08
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 2",1.09
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 2",0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 2",-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 2",0.01
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 2",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 2",13.56
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 2",-2.27
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 2",0.12
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 2",0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 2",-5.88
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 3",-4.69
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 3",0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 3",0.07
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 3",-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 3",-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 3",3.17
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 3",-9.61
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 3",0.06
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 3",0.11
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 3",-1.57
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 4",-12.15
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 4",-0.57
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 4",1.98
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 4",-0.18
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 4",-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 4",-2.24
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 4",-0.98
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 4",-1.17
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 4",3.94
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 4",-4.18
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 5",-1.82
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 5",-2.72
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 5",-2.77
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 5",-2.82
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 5",-10.20
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 5",-1.60
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 5",-1.13
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 5",-2.75
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 5",-2.78
+R10000-195-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 5",-0.22
+R10000-195-IP32-L2.1M,kern-gcc3,bank: ldl 0 nop behind a late sd,-11.80
+R10000-195-IP32-L2.1M,kern-gcc3,bank: ldl 2 nop behind a late sd,-11.76
+R10000-195-IP32-L2.1M,kern-gcc3,bank: ldl 4 nop behind a late sd,-1.59
+R10000-195-IP32-L2.1M,kern-gcc3,bank: ldl 6 nop behind a late sd,-14.73
+R10000-195-IP32-L2.1M,kern-gcc3,bank: ldl 8 nop behind a late sd,1.46
+R10000-195-IP32-L2.1M,kern-gcc3,bank: ldl 10 nop behind a late sd,0.90
+R10000-195-IP32-L2.1M,kern-gcc3,bank: ldl 12 nop behind a late sd,5.20
+R10000-195-IP32-L2.1M,kern-gcc3,combo 000,-4.10
+R10000-195-IP32-L2.1M,kern-gcc3,combo 001,7.43
+R10000-195-IP32-L2.1M,kern-gcc3,combo 002,-1.52
+R10000-195-IP32-L2.1M,kern-gcc3,combo 003,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,combo 004,-1.38
+R10000-195-IP32-L2.1M,kern-gcc3,combo 005,-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,combo 006,-11.93
+R10000-195-IP32-L2.1M,kern-gcc3,combo 007,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,combo 008,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,combo 009,-8.74
+R10000-195-IP32-L2.1M,kern-gcc3,combo 010,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,combo 011,13.22
+R10000-195-IP32-L2.1M,kern-gcc3,combo 012,-0.91
+R10000-195-IP32-L2.1M,kern-gcc3,combo 013,9.30
+R10000-195-IP32-L2.1M,kern-gcc3,combo 014,-13.88
+R10000-195-IP32-L2.1M,kern-gcc3,combo 015,-11.41
+R10000-195-IP32-L2.1M,kern-gcc3,combo 016,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,combo 017,-2.13
+R10000-195-IP32-L2.1M,kern-gcc3,combo 018,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,combo 019,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,combo 020,5.17
+R10000-195-IP32-L2.1M,kern-gcc3,combo 021,3.92
+R10000-195-IP32-L2.1M,kern-gcc3,combo 022,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,combo 023,-21.39
+R10000-195-IP32-L2.1M,kern-gcc3,combo 024,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,combo 025,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,combo 026,5.05
+R10000-195-IP32-L2.1M,kern-gcc3,combo 027,-0.63
+R10000-195-IP32-L2.1M,kern-gcc3,combo 028,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,combo 029,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,combo 030,-3.74
+R10000-195-IP32-L2.1M,kern-gcc3,combo 031,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,combo 032,-3.65
+R10000-195-IP32-L2.1M,kern-gcc3,combo 033,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,combo 034,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,combo 035,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,combo 036,-2.56
+R10000-195-IP32-L2.1M,kern-gcc3,combo 037,-1.85
+R10000-195-IP32-L2.1M,kern-gcc3,combo 038,-11.82
+R10000-195-IP32-L2.1M,kern-gcc3,combo 039,-3.11
+R10000-195-IP32-L2.1M,kern-gcc3,combo 040,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,combo 041,3.19
+R10000-195-IP32-L2.1M,kern-gcc3,combo 042,-1.59
+R10000-195-IP32-L2.1M,kern-gcc3,combo 043,2.11
+R10000-195-IP32-L2.1M,kern-gcc3,combo 044,-9.02
+R10000-195-IP32-L2.1M,kern-gcc3,combo 045,7.64
+R10000-195-IP32-L2.1M,kern-gcc3,combo 046,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,combo 047,-1.90
+R10000-195-IP32-L2.1M,kern-gcc3,combo 048,5.02
+R10000-195-IP32-L2.1M,kern-gcc3,combo 049,7.63
+R10000-195-IP32-L2.1M,kern-gcc3,combo 050,-11.47
+R10000-195-IP32-L2.1M,kern-gcc3,combo 051,7.64
+R10000-195-IP32-L2.1M,kern-gcc3,combo 052,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,combo 053,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,combo 054,-0.53
+R10000-195-IP32-L2.1M,kern-gcc3,combo 055,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,combo 056,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,combo 057,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,combo 058,-0.71
+R10000-195-IP32-L2.1M,kern-gcc3,combo 059,-8.92
+R10000-195-IP32-L2.1M,kern-gcc3,combo 060,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,combo 061,-6.25
+R10000-195-IP32-L2.1M,kern-gcc3,combo 062,-3.13
+R10000-195-IP32-L2.1M,kern-gcc3,combo 063,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,combo 064,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,combo 065,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,combo 066,2.61
+R10000-195-IP32-L2.1M,kern-gcc3,combo 067,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,combo 068,-3.06
+R10000-195-IP32-L2.1M,kern-gcc3,combo 069,0.72
+R10000-195-IP32-L2.1M,kern-gcc3,combo 070,-2.87
+R10000-195-IP32-L2.1M,kern-gcc3,combo 071,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,combo 072,-3.95
+R10000-195-IP32-L2.1M,kern-gcc3,combo 073,1.00
+R10000-195-IP32-L2.1M,kern-gcc3,combo 074,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,combo 075,-0.20
+R10000-195-IP32-L2.1M,kern-gcc3,combo 076,-5.88
+R10000-195-IP32-L2.1M,kern-gcc3,combo 077,-1.10
+R10000-195-IP32-L2.1M,kern-gcc3,combo 078,19.94
+R10000-195-IP32-L2.1M,kern-gcc3,combo 079,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,combo 080,2.27
+R10000-195-IP32-L2.1M,kern-gcc3,combo 081,23.44
+R10000-195-IP32-L2.1M,kern-gcc3,combo 082,-0.19
+R10000-195-IP32-L2.1M,kern-gcc3,combo 083,11.24
+R10000-195-IP32-L2.1M,kern-gcc3,combo 084,8.67
+R10000-195-IP32-L2.1M,kern-gcc3,combo 085,-7.07
+R10000-195-IP32-L2.1M,kern-gcc3,combo 086,-1.45
+R10000-195-IP32-L2.1M,kern-gcc3,combo 087,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,combo 088,-3.86
+R10000-195-IP32-L2.1M,kern-gcc3,combo 089,3.51
+R10000-195-IP32-L2.1M,kern-gcc3,combo 090,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,combo 091,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,combo 092,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,combo 093,3.85
+R10000-195-IP32-L2.1M,kern-gcc3,combo 094,-2.09
+R10000-195-IP32-L2.1M,kern-gcc3,combo 095,5.40
+R10000-195-IP32-L2.1M,kern-gcc3,combo 096,1.14
+R10000-195-IP32-L2.1M,kern-gcc3,combo 097,-1.19
+R10000-195-IP32-L2.1M,kern-gcc3,combo 098,1.33
+R10000-195-IP32-L2.1M,kern-gcc3,combo 099,-5.65
+R10000-195-IP32-L2.1M,kern-gcc3,combo 100,2.43
+R10000-195-IP32-L2.1M,kern-gcc3,combo 101,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,combo 102,2.86
+R10000-195-IP32-L2.1M,kern-gcc3,combo 103,-1.58
+R10000-195-IP32-L2.1M,kern-gcc3,combo 104,-1.60
+R10000-195-IP32-L2.1M,kern-gcc3,combo 105,2.39
+R10000-195-IP32-L2.1M,kern-gcc3,combo 106,1.76
+R10000-195-IP32-L2.1M,kern-gcc3,combo 107,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,combo 108,-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,combo 109,-3.75
+R10000-195-IP32-L2.1M,kern-gcc3,combo 110,-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,combo 111,3.68
+R10000-195-IP32-L2.1M,kern-gcc3,combo 112,-4.51
+R10000-195-IP32-L2.1M,kern-gcc3,combo 113,-0.65
+R10000-195-IP32-L2.1M,kern-gcc3,combo 114,0.98
+R10000-195-IP32-L2.1M,kern-gcc3,combo 115,-3.41
+R10000-195-IP32-L2.1M,kern-gcc3,combo 116,3.85
+R10000-195-IP32-L2.1M,kern-gcc3,combo 117,1.57
+R10000-195-IP32-L2.1M,kern-gcc3,combo 118,0.97
+R10000-195-IP32-L2.1M,kern-gcc3,combo 119,4.06
+R10000-195-IP32-L2.1M,kern-gcc3,check 000,-4.38
+R10000-195-IP32-L2.1M,kern-gcc3,check 001,-0.00
+R10000-195-IP32-L2.1M,kern-gcc3,check 002,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,check 003,-1.61
+R10000-195-IP32-L2.1M,kern-gcc3,check 004,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,check 005,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,check 006,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,check 007,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,check 008,4.77
+R10000-195-IP32-L2.1M,kern-gcc3,check 009,-2.05
+R10000-195-IP32-L2.1M,kern-gcc3,check 010,1.23
+R10000-195-IP32-L2.1M,kern-gcc3,check 011,1.21
+R10000-195-IP32-L2.1M,kern-gcc3,check 012,-0.16
+R10000-195-IP32-L2.1M,kern-gcc3,check 013,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,check 014,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,check 015,1.61
+R10000-195-IP32-L2.1M,kern-gcc3,check 016,-0.23
+R10000-195-IP32-L2.1M,kern-gcc3,check 017,-0.56
+R10000-195-IP32-L2.1M,kern-gcc3,check 018,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 019,-1.91
+R10000-195-IP32-L2.1M,kern-gcc3,check 020,8.49
+R10000-195-IP32-L2.1M,kern-gcc3,check 021,-5.47
+R10000-195-IP32-L2.1M,kern-gcc3,check 022,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,check 023,-8.84
+R10000-195-IP32-L2.1M,kern-gcc3,check 024,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 025,2.77
+R10000-195-IP32-L2.1M,kern-gcc3,check 026,23.66
+R10000-195-IP32-L2.1M,kern-gcc3,check 027,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,check 028,29.54
+R10000-195-IP32-L2.1M,kern-gcc3,check 029,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 030,-5.30
+R10000-195-IP32-L2.1M,kern-gcc3,check 031,-14.98
+R10000-195-IP32-L2.1M,kern-gcc3,check 032,-6.06
+R10000-195-IP32-L2.1M,kern-gcc3,check 033,2.06
+R10000-195-IP32-L2.1M,kern-gcc3,check 034,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,check 035,0.96
+R10000-195-IP32-L2.1M,kern-gcc3,check 036,-6.48
+R10000-195-IP32-L2.1M,kern-gcc3,check 037,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,check 038,-0.93
+R10000-195-IP32-L2.1M,kern-gcc3,check 039,-4.73
+R10000-195-IP32-L2.1M,kern-gcc3,check 040,-0.88
+R10000-195-IP32-L2.1M,kern-gcc3,check 041,10.40
+R10000-195-IP32-L2.1M,kern-gcc3,check 042,13.66
+R10000-195-IP32-L2.1M,kern-gcc3,check 043,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,check 044,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,check 045,3.31
+R10000-195-IP32-L2.1M,kern-gcc3,check 046,0.51
+R10000-195-IP32-L2.1M,kern-gcc3,check 047,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,check 048,-4.05
+R10000-195-IP32-L2.1M,kern-gcc3,check 049,0.17
+R10000-195-IP32-L2.1M,kern-gcc3,check 050,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 051,-1.72
+R10000-195-IP32-L2.1M,kern-gcc3,check 052,-9.95
+R10000-195-IP32-L2.1M,kern-gcc3,check 053,-0.34
+R10000-195-IP32-L2.1M,kern-gcc3,check 054,-0.87
+R10000-195-IP32-L2.1M,kern-gcc3,check 055,28.41
+R10000-195-IP32-L2.1M,kern-gcc3,check 056,-6.24
+R10000-195-IP32-L2.1M,kern-gcc3,check 057,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 058,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 059,4.75
+R10000-195-IP32-L2.1M,kern-gcc3,check 060,0.05
+R10000-195-IP32-L2.1M,kern-gcc3,check 061,1.41
+R10000-195-IP32-L2.1M,kern-gcc3,check 062,0.82
+R10000-195-IP32-L2.1M,kern-gcc3,check 063,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,check 064,-0.15
+R10000-195-IP32-L2.1M,kern-gcc3,check 065,25.29
+R10000-195-IP32-L2.1M,kern-gcc3,check 066,-12.30
+R10000-195-IP32-L2.1M,kern-gcc3,check 067,-4.80
+R10000-195-IP32-L2.1M,kern-gcc3,check 068,10.10
+R10000-195-IP32-L2.1M,kern-gcc3,check 069,29.83
+R10000-195-IP32-L2.1M,kern-gcc3,check 070,-1.35
+R10000-195-IP32-L2.1M,kern-gcc3,check 071,-0.90
+R10000-195-IP32-L2.1M,kern-gcc3,check 072,9.95
+R10000-195-IP32-L2.1M,kern-gcc3,check 073,-9.06
+R10000-195-IP32-L2.1M,kern-gcc3,check 074,5.62
+R10000-195-IP32-L2.1M,kern-gcc3,check 075,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,check 076,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,check 077,2.68
+R10000-195-IP32-L2.1M,kern-gcc3,check 078,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,check 079,-6.27
+R10000-195-IP32-L2.1M,kern-gcc3,check 080,-6.75
+R10000-195-IP32-L2.1M,kern-gcc3,check 081,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,check 082,5.29
+R10000-195-IP32-L2.1M,kern-gcc3,check 083,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,check 084,14.23
+R10000-195-IP32-L2.1M,kern-gcc3,check 085,-0.27
+R10000-195-IP32-L2.1M,kern-gcc3,check 086,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,check 087,-4.19
+R10000-195-IP32-L2.1M,kern-gcc3,check 088,-19.13
+R10000-195-IP32-L2.1M,kern-gcc3,check 089,9.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 090,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,check 091,1.29
+R10000-195-IP32-L2.1M,kern-gcc3,check 092,-1.97
+R10000-195-IP32-L2.1M,kern-gcc3,check 093,0.03
+R10000-195-IP32-L2.1M,kern-gcc3,check 094,-1.36
+R10000-195-IP32-L2.1M,kern-gcc3,check 095,0.00
+R10000-195-IP32-L2.1M,kern-gcc3,check 096,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,check 097,-1.96
+R10000-195-IP32-L2.1M,kern-gcc3,check 098,-2.89
+R10000-195-IP32-L2.1M,kern-gcc3,check 099,5.00
+R10000-195-IP32-L2.1M,kern-gcc3,check 100,-5.28
+R10000-195-IP32-L2.1M,kern-gcc3,check 101,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 102,-1.50
+R10000-195-IP32-L2.1M,kern-gcc3,check 103,-0.41
+R10000-195-IP32-L2.1M,kern-gcc3,check 104,-3.89
+R10000-195-IP32-L2.1M,kern-gcc3,check 105,-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,check 106,-2.36
+R10000-195-IP32-L2.1M,kern-gcc3,check 107,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,check 108,0.07
+R10000-195-IP32-L2.1M,kern-gcc3,check 109,0.11
+R10000-195-IP32-L2.1M,kern-gcc3,check 110,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 111,0.10
+R10000-195-IP32-L2.1M,kern-gcc3,check 112,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,check 113,-6.63
+R10000-195-IP32-L2.1M,kern-gcc3,check 114,-0.75
+R10000-195-IP32-L2.1M,kern-gcc3,check 115,-3.35
+R10000-195-IP32-L2.1M,kern-gcc3,check 116,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,check 117,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,check 118,-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,check 119,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,walk 000,-7.73
+R10000-195-IP32-L2.1M,kern-gcc3,walk 001,-4.08
+R10000-195-IP32-L2.1M,kern-gcc3,walk 002,8.85
+R10000-195-IP32-L2.1M,kern-gcc3,walk 003,2.38
+R10000-195-IP32-L2.1M,kern-gcc3,walk 004,4.47
+R10000-195-IP32-L2.1M,kern-gcc3,walk 005,9.91
+R10000-195-IP32-L2.1M,kern-gcc3,walk 006,8.22
+R10000-195-IP32-L2.1M,kern-gcc3,walk 007,-0.23
+R10000-195-IP32-L2.1M,kern-gcc3,walk 008,0.38
+R10000-195-IP32-L2.1M,kern-gcc3,walk 009,-0.26
+R10000-195-IP32-L2.1M,kern-gcc3,walk 010,-3.24
+R10000-195-IP32-L2.1M,kern-gcc3,walk 011,-0.38
+R10000-195-IP32-L2.1M,kern-gcc3,walk 012,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,walk 013,-0.24
+R10000-195-IP32-L2.1M,kern-gcc3,walk 014,-3.97
+R10000-195-IP32-L2.1M,kern-gcc3,walk 015,-5.32
+R10000-195-IP32-L2.1M,kern-gcc3,walk 016,-1.21
+R10000-195-IP32-L2.1M,kern-gcc3,walk 017,-0.17
+R10000-195-IP32-L2.1M,kern-gcc3,walk 018,0.34
+R10000-195-IP32-L2.1M,kern-gcc3,walk 019,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,walk 020,-6.09
+R10000-195-IP32-L2.1M,kern-gcc3,walk 021,-2.11
+R10000-195-IP32-L2.1M,kern-gcc3,walk 022,-4.07
+R10000-195-IP32-L2.1M,kern-gcc3,walk 023,-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,walk 024,-8.04
+R10000-195-IP32-L2.1M,kern-gcc3,walk 025,0.10
+R10000-195-IP32-L2.1M,kern-gcc3,walk 026,-1.70
+R10000-195-IP32-L2.1M,kern-gcc3,walk 027,6.90
+R10000-195-IP32-L2.1M,kern-gcc3,walk 028,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,walk 029,-1.58
+R10000-195-IP32-L2.1M,kern-gcc3,walk 030,-0.44
+R10000-195-IP32-L2.1M,kern-gcc3,walk 031,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,walk 032,-0.18
+R10000-195-IP32-L2.1M,kern-gcc3,walk 033,-0.61
+R10000-195-IP32-L2.1M,kern-gcc3,walk 034,0.60
+R10000-195-IP32-L2.1M,kern-gcc3,walk 035,10.91
+R10000-195-IP32-L2.1M,kern-gcc3,walk 036,-10.24
+R10000-195-IP32-L2.1M,kern-gcc3,walk 037,-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,walk 038,3.61
+R10000-195-IP32-L2.1M,kern-gcc3,walk 039,-0.85
+R10000-195-IP32-L2.1M,kern-gcc3,walk 040,-0.18
+R10000-195-IP32-L2.1M,kern-gcc3,walk 041,-0.17
+R10000-195-IP32-L2.1M,kern-gcc3,walk 042,0.23
+R10000-195-IP32-L2.1M,kern-gcc3,walk 043,3.69
+R10000-195-IP32-L2.1M,kern-gcc3,walk 044,-4.56
+R10000-195-IP32-L2.1M,kern-gcc3,walk 045,8.71
+R10000-195-IP32-L2.1M,kern-gcc3,walk 046,3.49
+R10000-195-IP32-L2.1M,kern-gcc3,walk 047,-2.49
+R10000-195-IP32-L2.1M,kern-gcc3,walk 048,-14.53
+R10000-195-IP32-L2.1M,kern-gcc3,walk 049,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,walk 050,-1.89
+R10000-195-IP32-L2.1M,kern-gcc3,walk 051,4.44
+R10000-195-IP32-L2.1M,kern-gcc3,walk 052,-3.01
+R10000-195-IP32-L2.1M,kern-gcc3,walk 053,-4.96
+R10000-195-IP32-L2.1M,kern-gcc3,walk 054,3.87
+R10000-195-IP32-L2.1M,kern-gcc3,walk 055,-4.81
+R10000-195-IP32-L2.1M,kern-gcc3,walk 056,-2.75
+R10000-195-IP32-L2.1M,kern-gcc3,walk 057,-0.71
+R10000-195-IP32-L2.1M,kern-gcc3,walk 058,-0.53
+R10000-195-IP32-L2.1M,kern-gcc3,walk 059,6.68
+R10000-195-IP32-L2.1M,kern-gcc3,walk 060,6.34
+R10000-195-IP32-L2.1M,kern-gcc3,walk 061,-4.01
+R10000-195-IP32-L2.1M,kern-gcc3,walk 062,-5.54
+R10000-195-IP32-L2.1M,kern-gcc3,walk 063,9.53
+R10000-195-IP32-L2.1M,kern-gcc3,walk 064,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,walk 065,-7.45
+R10000-195-IP32-L2.1M,kern-gcc3,walk 066,-0.15
+R10000-195-IP32-L2.1M,kern-gcc3,walk 067,-6.13
+R10000-195-IP32-L2.1M,kern-gcc3,walk 068,-1.96
+R10000-195-IP32-L2.1M,kern-gcc3,walk 069,-8.24
+R10000-195-IP32-L2.1M,kern-gcc3,walk 070,-1.73
+R10000-195-IP32-L2.1M,kern-gcc3,walk 071,14.65
+R10000-195-IP32-L2.1M,kern-gcc3,walk 072,-0.39
+R10000-195-IP32-L2.1M,kern-gcc3,walk 073,6.10
+R10000-195-IP32-L2.1M,kern-gcc3,walk 074,-12.53
+R10000-195-IP32-L2.1M,kern-gcc3,walk 075,-4.81
+R10000-195-IP32-L2.1M,kern-gcc3,walk 076,-9.05
+R10000-195-IP32-L2.1M,kern-gcc3,walk 077,-0.43
+R10000-195-IP32-L2.1M,kern-gcc3,walk 078,21.64
+R10000-195-IP32-L2.1M,kern-gcc3,walk 079,29.63
+R10000-195-IP32-L2.1M,kern-gcc3,walk 080,-2.10
+R10000-195-IP32-L2.1M,kern-gcc3,walk 081,-2.33
+R10000-195-IP32-L2.1M,kern-gcc3,walk 082,-17.26
+R10000-195-IP32-L2.1M,kern-gcc3,walk 083,-0.19
+R10000-195-IP32-L2.1M,kern-gcc3,walk 084,-5.25
+R10000-195-IP32-L2.1M,kern-gcc3,walk 085,7.71
+R10000-195-IP32-L2.1M,kern-gcc3,walk 086,-1.28
+R10000-195-IP32-L2.1M,kern-gcc3,walk 087,3.98
+R10000-195-IP32-L2.1M,kern-gcc3,walk 088,-0.14
+R10000-195-IP32-L2.1M,kern-gcc3,walk 089,-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,walk 090,5.18
+R10000-195-IP32-L2.1M,kern-gcc3,walk 091,-2.71
+R10000-195-IP32-L2.1M,kern-gcc3,walk 092,-1.45
+R10000-195-IP32-L2.1M,kern-gcc3,walk 093,0.44
+R10000-195-IP32-L2.1M,kern-gcc3,walk 094,1.29
+R10000-195-IP32-L2.1M,kern-gcc3,walk 095,5.96
+R10000-195-IP32-L2.1M,kern-gcc3,walk 096,-1.54
+R10000-195-IP32-L2.1M,kern-gcc3,walk 097,-1.18
+R10000-195-IP32-L2.1M,kern-gcc3,walk 098,16.37
+R10000-195-IP32-L2.1M,kern-gcc3,walk 099,1.17
+R10000-195-IP32-L2.1M,kern-gcc3,walk 100,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,walk 101,-1.17
+R10000-195-IP32-L2.1M,kern-gcc3,walk 102,-3.06
+R10000-195-IP32-L2.1M,kern-gcc3,walk 103,-1.89
+R10000-195-IP32-L2.1M,kern-gcc3,walk 104,-3.66
+R10000-195-IP32-L2.1M,kern-gcc3,walk 105,-6.41
+R10000-195-IP32-L2.1M,kern-gcc3,walk 106,3.70
+R10000-195-IP32-L2.1M,kern-gcc3,walk 107,-3.88
+R10000-195-IP32-L2.1M,kern-gcc3,walk 108,-0.41
+R10000-195-IP32-L2.1M,kern-gcc3,walk 109,2.82
+R10000-195-IP32-L2.1M,kern-gcc3,walk 110,4.98
+R10000-195-IP32-L2.1M,kern-gcc3,walk 111,-4.02
+R10000-195-IP32-L2.1M,kern-gcc3,walk 112,-1.39
+R10000-195-IP32-L2.1M,kern-gcc3,walk 113,5.03
+R10000-195-IP32-L2.1M,kern-gcc3,walk 114,-1.72
+R10000-195-IP32-L2.1M,kern-gcc3,walk 115,-2.78
+R10000-195-IP32-L2.1M,kern-gcc3,walk 116,3.67
+R10000-195-IP32-L2.1M,kern-gcc3,walk 117,-11.30
+R10000-195-IP32-L2.1M,kern-gcc3,walk 118,-2.91
+R10000-195-IP32-L2.1M,kern-gcc3,walk 119,-4.92
+R10000-195-IP32-L2.1M,kern-gcc3,proof 000,-0.92
+R10000-195-IP32-L2.1M,kern-gcc3,proof 001,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,proof 002,-0.29
+R10000-195-IP32-L2.1M,kern-gcc3,proof 003,-0.58
+R10000-195-IP32-L2.1M,kern-gcc3,proof 004,37.75
+R10000-195-IP32-L2.1M,kern-gcc3,proof 005,-5.22
+R10000-195-IP32-L2.1M,kern-gcc3,proof 006,-2.14
+R10000-195-IP32-L2.1M,kern-gcc3,proof 007,-2.23
+R10000-195-IP32-L2.1M,kern-gcc3,proof 008,1.00
+R10000-195-IP32-L2.1M,kern-gcc3,proof 009,-1.34
+R10000-195-IP32-L2.1M,kern-gcc3,proof 010,-0.03
+R10000-195-IP32-L2.1M,kern-gcc3,proof 011,15.92
+R10000-195-IP32-L2.1M,kern-gcc3,proof 012,-0.06
+R10000-195-IP32-L2.1M,kern-gcc3,proof 013,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,proof 014,-4.92
+R10000-195-IP32-L2.1M,kern-gcc3,proof 015,-1.56
+R10000-195-IP32-L2.1M,kern-gcc3,proof 016,2.32
+R10000-195-IP32-L2.1M,kern-gcc3,proof 017,3.94
+R10000-195-IP32-L2.1M,kern-gcc3,proof 018,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,proof 019,-0.09
+R10000-195-IP32-L2.1M,kern-gcc3,proof 020,39.07
+R10000-195-IP32-L2.1M,kern-gcc3,proof 021,-7.17
+R10000-195-IP32-L2.1M,kern-gcc3,proof 022,-3.90
+R10000-195-IP32-L2.1M,kern-gcc3,proof 023,0.20
+R10000-195-IP32-L2.1M,kern-gcc3,proof 024,-4.12
+R10000-195-IP32-L2.1M,kern-gcc3,proof 025,-0.16
+R10000-195-IP32-L2.1M,kern-gcc3,proof 026,-5.03
+R10000-195-IP32-L2.1M,kern-gcc3,proof 027,33.78
+R10000-195-IP32-L2.1M,kern-gcc3,proof 028,-0.76
+R10000-195-IP32-L2.1M,kern-gcc3,proof 029,-0.23
+R10000-195-IP32-L2.1M,kern-gcc3,proof 030,-0.24
+R10000-195-IP32-L2.1M,kern-gcc3,proof 031,-14.29
+R10000-195-IP32-L2.1M,kern-gcc3,proof 032,-0.15
+R10000-195-IP32-L2.1M,kern-gcc3,proof 033,0.95
+R10000-195-IP32-L2.1M,kern-gcc3,proof 034,-0.84
+R10000-195-IP32-L2.1M,kern-gcc3,proof 035,-1.03
+R10000-195-IP32-L2.1M,kern-gcc3,proof 036,6.20
+R10000-195-IP32-L2.1M,kern-gcc3,proof 037,4.36
+R10000-195-IP32-L2.1M,kern-gcc3,proof 038,-0.93
+R10000-195-IP32-L2.1M,kern-gcc3,proof 039,-1.00
+R10000-195-IP32-L2.1M,kern-gcc3,proof 040,-1.09
+R10000-195-IP32-L2.1M,kern-gcc3,proof 041,9.60
+R10000-195-IP32-L2.1M,kern-gcc3,proof 042,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,proof 043,2.75
+R10000-195-IP32-L2.1M,kern-gcc3,proof 044,-0.33
+R10000-195-IP32-L2.1M,kern-gcc3,proof 045,10.69
+R10000-195-IP32-L2.1M,kern-gcc3,proof 046,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,proof 047,-3.07
+R10000-195-IP32-L2.1M,kern-gcc3,proof 048,-1.13
+R10000-195-IP32-L2.1M,kern-gcc3,proof 049,-0.15
+R10000-195-IP32-L2.1M,kern-gcc3,proof 050,-1.69
+R10000-195-IP32-L2.1M,kern-gcc3,proof 051,0.78
+R10000-195-IP32-L2.1M,kern-gcc3,proof 052,1.96
+R10000-195-IP32-L2.1M,kern-gcc3,proof 053,-1.68
+R10000-195-IP32-L2.1M,kern-gcc3,proof 054,-5.03
+R10000-195-IP32-L2.1M,kern-gcc3,proof 055,4.14
+R10000-195-IP32-L2.1M,kern-gcc3,proof 056,2.66
+R10000-195-IP32-L2.1M,kern-gcc3,proof 057,-2.62
+R10000-195-IP32-L2.1M,kern-gcc3,proof 058,-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,proof 059,13.86
+R10000-195-IP32-L2.1M,kern-gcc3,proof 060,-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,proof 061,-1.91
+R10000-195-IP32-L2.1M,kern-gcc3,proof 062,3.41
+R10000-195-IP32-L2.1M,kern-gcc3,proof 063,0.72
+R10000-195-IP32-L2.1M,kern-gcc3,proof 064,1.97
+R10000-195-IP32-L2.1M,kern-gcc3,proof 065,-0.79
+R10000-195-IP32-L2.1M,kern-gcc3,proof 066,-3.82
+R10000-195-IP32-L2.1M,kern-gcc3,proof 067,-6.11
+R10000-195-IP32-L2.1M,kern-gcc3,proof 068,-17.56
+R10000-195-IP32-L2.1M,kern-gcc3,proof 069,4.27
+R10000-195-IP32-L2.1M,kern-gcc3,proof 070,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,proof 071,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,proof 072,-0.02
+R10000-195-IP32-L2.1M,kern-gcc3,proof 073,-1.64
+R10000-195-IP32-L2.1M,kern-gcc3,proof 074,7.87
+R10000-195-IP32-L2.1M,kern-gcc3,proof 075,-4.00
+R10000-195-IP32-L2.1M,kern-gcc3,proof 076,-0.76
+R10000-195-IP32-L2.1M,kern-gcc3,proof 077,10.41
+R10000-195-IP32-L2.1M,kern-gcc3,proof 078,-3.19
+R10000-195-IP32-L2.1M,kern-gcc3,proof 079,-2.98
+R10000-195-IP32-L2.1M,kern-gcc3,proof 080,-2.14
+R10000-195-IP32-L2.1M,kern-gcc3,proof 081,-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,proof 082,49.54
+R10000-195-IP32-L2.1M,kern-gcc3,proof 083,4.88
+R10000-195-IP32-L2.1M,kern-gcc3,proof 084,-2.41
+R10000-195-IP32-L2.1M,kern-gcc3,proof 085,9.69
+R10000-195-IP32-L2.1M,kern-gcc3,proof 086,1.30
+R10000-195-IP32-L2.1M,kern-gcc3,proof 087,-6.44
+R10000-195-IP32-L2.1M,kern-gcc3,proof 088,4.80
+R10000-195-IP32-L2.1M,kern-gcc3,proof 089,-3.44
+R10000-195-IP32-L2.1M,kern-gcc3,proof 090,-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,proof 091,12.36
+R10000-195-IP32-L2.1M,kern-gcc3,proof 092,-1.71
+R10000-195-IP32-L2.1M,kern-gcc3,proof 093,-4.20
+R10000-195-IP32-L2.1M,kern-gcc3,proof 094,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,proof 095,-0.54
+R10000-195-IP32-L2.1M,kern-gcc3,proof 096,-10.33
+R10000-195-IP32-L2.1M,kern-gcc3,proof 097,-2.93
+R10000-195-IP32-L2.1M,kern-gcc3,proof 098,-5.20
+R10000-195-IP32-L2.1M,kern-gcc3,proof 099,-2.74
+R10000-195-IP32-L2.1M,kern-gcc3,proof 100,-0.12
+R10000-195-IP32-L2.1M,kern-gcc3,proof 101,-4.68
+R10000-195-IP32-L2.1M,kern-gcc3,proof 102,-1.12
+R10000-195-IP32-L2.1M,kern-gcc3,proof 103,-1.04
+R10000-195-IP32-L2.1M,kern-gcc3,proof 104,4.06
+R10000-195-IP32-L2.1M,kern-gcc3,proof 105,9.00
+R10000-195-IP32-L2.1M,kern-gcc3,proof 106,3.69
+R10000-195-IP32-L2.1M,kern-gcc3,proof 107,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,proof 108,0.17
+R10000-195-IP32-L2.1M,kern-gcc3,proof 109,-1.93
+R10000-195-IP32-L2.1M,kern-gcc3,proof 110,4.80
+R10000-195-IP32-L2.1M,kern-gcc3,proof 111,-4.41
+R10000-195-IP32-L2.1M,kern-gcc3,proof 112,-1.43
+R10000-195-IP32-L2.1M,kern-gcc3,proof 113,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,proof 114,-3.16
+R10000-195-IP32-L2.1M,kern-gcc3,proof 115,-0.98
+R10000-195-IP32-L2.1M,kern-gcc3,proof 116,-8.34
+R10000-195-IP32-L2.1M,kern-gcc3,proof 117,18.23
+R10000-195-IP32-L2.1M,kern-gcc3,proof 118,-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,proof 119,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,float 000,12.02
+R10000-195-IP32-L2.1M,kern-gcc3,float 001,-0.30
+R10000-195-IP32-L2.1M,kern-gcc3,float 002,-0.16
+R10000-195-IP32-L2.1M,kern-gcc3,float 003,-0.90
+R10000-195-IP32-L2.1M,kern-gcc3,float 004,14.86
+R10000-195-IP32-L2.1M,kern-gcc3,float 005,-0.78
+R10000-195-IP32-L2.1M,kern-gcc3,float 006,-0.39
+R10000-195-IP32-L2.1M,kern-gcc3,float 007,-4.76
+R10000-195-IP32-L2.1M,kern-gcc3,float 008,-0.49
+R10000-195-IP32-L2.1M,kern-gcc3,float 009,-8.56
+R10000-195-IP32-L2.1M,kern-gcc3,float 010,5.36
+R10000-195-IP32-L2.1M,kern-gcc3,float 011,-7.92
+R10000-195-IP32-L2.1M,kern-gcc3,float 012,-2.51
+R10000-195-IP32-L2.1M,kern-gcc3,float 013,11.57
+R10000-195-IP32-L2.1M,kern-gcc3,float 014,-8.76
+R10000-195-IP32-L2.1M,kern-gcc3,float 015,8.53
+R10000-195-IP32-L2.1M,kern-gcc3,float 016,-0.55
+R10000-195-IP32-L2.1M,kern-gcc3,float 017,-0.28
+R10000-195-IP32-L2.1M,kern-gcc3,float 018,-0.37
+R10000-195-IP32-L2.1M,kern-gcc3,float 019,-6.49
+R10000-195-IP32-L2.1M,kern-gcc3,float 020,-0.39
+R10000-195-IP32-L2.1M,kern-gcc3,float 021,-3.99
+R10000-195-IP32-L2.1M,kern-gcc3,float 022,-0.27
+R10000-195-IP32-L2.1M,kern-gcc3,float 023,-13.86
+R10000-195-IP32-L2.1M,kern-gcc3,float 024,-0.53
+R10000-195-IP32-L2.1M,kern-gcc3,float 025,-11.83
+R10000-195-IP32-L2.1M,kern-gcc3,float 026,13.02
+R10000-195-IP32-L2.1M,kern-gcc3,float 027,-5.72
+R10000-195-IP32-L2.1M,kern-gcc3,float 028,-5.75
+R10000-195-IP32-L2.1M,kern-gcc3,float 029,-0.42
+R10000-195-IP32-L2.1M,kern-gcc3,float 030,-1.84
+R10000-195-IP32-L2.1M,kern-gcc3,float 031,-0.25
+R10000-195-IP32-L2.1M,kern-gcc3,float 032,-1.70
+R10000-195-IP32-L2.1M,kern-gcc3,float 033,-5.23
+R10000-195-IP32-L2.1M,kern-gcc3,float 034,-9.18
+R10000-195-IP32-L2.1M,kern-gcc3,float 035,-5.80
+R10000-195-IP32-L2.1M,kern-gcc3,float 036,15.36
+R10000-195-IP32-L2.1M,kern-gcc3,float 037,-7.62
+R10000-195-IP32-L2.1M,kern-gcc3,float 038,-7.58
+R10000-195-IP32-L2.1M,kern-gcc3,float 039,-1.65
+R10000-195-IP32-L2.1M,kern-gcc3,float 040,-0.45
+R10000-195-IP32-L2.1M,kern-gcc3,float 041,-4.87
+R10000-195-IP32-L2.1M,kern-gcc3,float 042,-11.01
+R10000-195-IP32-L2.1M,kern-gcc3,float 043,-1.82
+R10000-195-IP32-L2.1M,kern-gcc3,float 044,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,float 045,-0.25
+R10000-195-IP32-L2.1M,kern-gcc3,float 046,-0.31
+R10000-195-IP32-L2.1M,kern-gcc3,float 047,-2.76
+R10000-195-IP32-L2.1M,kern-gcc3,float 048,-9.21
+R10000-195-IP32-L2.1M,kern-gcc3,float 049,10.59
+R10000-195-IP32-L2.1M,kern-gcc3,float 050,-9.98
+R10000-195-IP32-L2.1M,kern-gcc3,float 051,-10.61
+R10000-195-IP32-L2.1M,kern-gcc3,float 052,-10.23
+R10000-195-IP32-L2.1M,kern-gcc3,float 053,-4.44
+R10000-195-IP32-L2.1M,kern-gcc3,float 054,-0.37
+R10000-195-IP32-L2.1M,kern-gcc3,float 055,1.60
+R10000-195-IP32-L2.1M,kern-gcc3,float 056,-7.51
+R10000-195-IP32-L2.1M,kern-gcc3,float 057,-0.33
+R10000-195-IP32-L2.1M,kern-gcc3,float 058,4.89
+R10000-195-IP32-L2.1M,kern-gcc3,float 059,-0.35
+R10000-195-IP32-L2.1M,kern-gcc3,float 060,-5.46
+R10000-195-IP32-L2.1M,kern-gcc3,float 061,-6.78
+R10000-195-IP32-L2.1M,kern-gcc3,float 062,18.90
+R10000-195-IP32-L2.1M,kern-gcc3,float 063,1.74
+R10000-195-IP32-L2.1M,kern-gcc3,float 064,-8.90
+R10000-195-IP32-L2.1M,kern-gcc3,float 065,3.36
+R10000-195-IP32-L2.1M,kern-gcc3,float 066,-2.93
+R10000-195-IP32-L2.1M,kern-gcc3,float 067,-0.04
+R10000-195-IP32-L2.1M,kern-gcc3,float 068,-2.08
+R10000-195-IP32-L2.1M,kern-gcc3,float 069,-2.17
+R10000-195-IP32-L2.1M,kern-gcc3,float 070,-3.10
+R10000-195-IP32-L2.1M,kern-gcc3,float 071,-9.43
+R10000-195-IP32-L2.1M,kern-gcc3,float 072,-0.47
+R10000-195-IP32-L2.1M,kern-gcc3,float 073,-0.85
+R10000-195-IP32-L2.1M,kern-gcc3,float 074,23.71
+R10000-195-IP32-L2.1M,kern-gcc3,float 075,-6.21
+R10000-195-IP32-L2.1M,kern-gcc3,float 076,-13.41
+R10000-195-IP32-L2.1M,kern-gcc3,float 077,-2.54
+R10000-195-IP32-L2.1M,kern-gcc3,float 078,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,float 079,-7.86
+R10000-195-IP32-L2.1M,kern-gcc3,float 080,-0.32
+R10000-195-IP32-L2.1M,kern-gcc3,float 081,-0.30
+R10000-195-IP32-L2.1M,kern-gcc3,float 082,-3.23
+R10000-195-IP32-L2.1M,kern-gcc3,float 083,-3.81
+R10000-195-IP32-L2.1M,kern-gcc3,float 084,-8.77
+R10000-195-IP32-L2.1M,kern-gcc3,float 085,7.48
+R10000-195-IP32-L2.1M,kern-gcc3,float 086,-13.86
+R10000-195-IP32-L2.1M,kern-gcc3,float 087,-6.47
+R10000-195-IP32-L2.1M,kern-gcc3,float 088,-0.07
+R10000-195-IP32-L2.1M,kern-gcc3,float 089,-0.43
+R10000-195-IP32-L2.1M,kern-gcc3,float 090,-0.13
+R10000-195-IP32-L2.1M,kern-gcc3,float 091,-4.13
+R10000-195-IP32-L2.1M,kern-gcc3,float 092,-0.54
+R10000-195-IP32-L2.1M,kern-gcc3,float 093,-0.39
+R10000-195-IP32-L2.1M,kern-gcc3,float 094,-1.97
+R10000-195-IP32-L2.1M,kern-gcc3,float 095,-21.08
+R10000-195-IP32-L2.1M,kern-gcc3,float 096,-4.69
+R10000-195-IP32-L2.1M,kern-gcc3,float 097,-1.84
+R10000-195-IP32-L2.1M,kern-gcc3,float 098,-0.24
+R10000-195-IP32-L2.1M,kern-gcc3,float 099,1.29
+R10000-195-IP32-L2.1M,kern-gcc3,float 100,-0.38
+R10000-195-IP32-L2.1M,kern-gcc3,float 101,-0.48
+R10000-195-IP32-L2.1M,kern-gcc3,float 102,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,float 103,-17.19
+R10000-195-IP32-L2.1M,kern-gcc3,float 104,-1.03
+R10000-195-IP32-L2.1M,kern-gcc3,float 105,-6.89
+R10000-195-IP32-L2.1M,kern-gcc3,float 106,-5.23
+R10000-195-IP32-L2.1M,kern-gcc3,float 107,-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,float 108,-0.53
+R10000-195-IP32-L2.1M,kern-gcc3,float 109,2.74
+R10000-195-IP32-L2.1M,kern-gcc3,float 110,17.46
+R10000-195-IP32-L2.1M,kern-gcc3,float 111,-0.34
+R10000-195-IP32-L2.1M,kern-gcc3,float 112,-17.93
+R10000-195-IP32-L2.1M,kern-gcc3,float 113,-0.17
+R10000-195-IP32-L2.1M,kern-gcc3,float 114,-1.38
+R10000-195-IP32-L2.1M,kern-gcc3,float 115,-4.21
+R10000-195-IP32-L2.1M,kern-gcc3,float 116,-0.31
+R10000-195-IP32-L2.1M,kern-gcc3,float 117,-5.23
+R10000-195-IP32-L2.1M,kern-gcc3,float 118,-0.28
+R10000-195-IP32-L2.1M,kern-gcc3,float 119,-2.37
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 000,23.18
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 001,1.40
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 002,-1.49
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 003,-0.17
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 004,2.36
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 005,0.66
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 006,-0.22
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 007,-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 008,-7.58
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 009,-0.36
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 010,4.22
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 011,-1.32
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 012,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 013,-6.77
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 014,-5.01
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 015,-1.86
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 016,0.84
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 017,-2.29
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 018,-4.53
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 019,-3.09
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 020,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 021,-0.28
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 022,-0.23
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 023,-1.63
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 024,2.94
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 025,-0.45
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 026,-4.15
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 027,-3.27
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 028,6.70
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 029,-10.78
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 030,-0.44
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 031,-3.00
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 032,0.02
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 033,18.29
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 034,-5.01
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 035,-0.43
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 036,-10.27
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 037,-0.40
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 038,-6.93
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 039,-0.83
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 040,-0.32
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 041,-10.23
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 042,0.29
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 043,-4.58
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 044,26.88
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 045,-6.96
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 046,-6.80
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 047,-9.45
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 048,-10.40
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 049,5.69
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 050,0.07
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 051,-6.97
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 052,10.16
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 053,-0.51
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 054,1.61
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 055,20.40
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 056,4.95
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 057,8.87
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 058,-0.23
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 059,-0.77
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 060,-0.37
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 061,-0.42
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 062,-8.01
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 063,-5.05
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 064,-3.20
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 065,3.41
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 066,-0.69
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 067,-0.31
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 068,0.01
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 069,5.91
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 070,-0.01
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 071,-5.73
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 072,-0.19
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 073,-5.56
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 074,4.82
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 075,-0.48
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 076,-0.32
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 077,-1.04
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 078,-9.84
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 079,-5.73
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 080,-3.64
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 081,-1.59
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 082,-22.49
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 083,-0.39
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 084,-0.08
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 085,20.51
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 086,-12.35
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 087,-0.33
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 088,-0.19
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 089,3.21
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 090,-8.47
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 091,8.43
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 092,-0.48
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 093,-0.24
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 094,-5.94
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 095,-7.22
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 096,-5.69
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 097,-0.75
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 098,-16.83
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 099,5.94
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 100,4.87
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 101,-3.11
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 102,11.22
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 103,-3.50
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 104,-4.27
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 105,-1.84
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 106,9.40
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 107,0.94
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 108,-7.16
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 109,-0.48
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 110,6.64
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 111,-1.93
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 112,-0.22
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 113,1.84
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 114,-0.10
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 115,-4.40
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 116,3.90
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 117,-3.51
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 118,3.84
+R10000-195-IP32-L2.1M,kern-gcc3,fresh 119,-11.40
+R10000-195-IP32-L2.1M,kern-gcc3,"fade, plain",-5.88
+R10000-195-IP32-L2.1M,kern-gcc3,"fade, lanes",-3.12
+R10000-195-IP32-L2.1M,kern-gcc3,"mix, plain",-14.01
+R10000-195-IP32-L2.1M,kern-gcc3,"mix, lanes",-6.90
+R10000-195-IP32-L2.1M,kern-gcc3,"average, plain",-0.41
+R10000-195-IP32-L2.1M,kern-gcc3,"average, lanes",-24.53
+R10000-195-IP32-L2.1M,kern-gcc3,"blit_key 2/3, plain",-0.44
+R10000-195-IP32-L2.1M,kern-gcc3,"blit_key 2/3, lanes",-4.35
+R10000-195-IP32-L2.1M,kern-gcc3,"blit_key 0, plain",-0.28
+R10000-195-IP32-L2.1M,kern-gcc3,"blit_key 0, lanes",-4.62
+R10000-195-IP32-L2.1M,kern-gcc3,"add_short, plain",-3.45
+R10000-195-IP32-L2.1M,kern-gcc3,"add_short, lanes",-4.00
+R10000-195-IP32-L2.1M,kern-gcc3,"add_limited, quiet, plain",-0.20
+R10000-195-IP32-L2.1M,kern-gcc3,"add_limited, quiet, lanes",-7.51
+R10000-195-IP32-L2.1M,kern-gcc3,"add_limited, loud, plain",-7.37
+R10000-195-IP32-L2.1M,kern-gcc3,"add_limited, loud, lanes",0.11
+R10000-195-IP32-L2.1M,kern-gcc3,"mix_audio full, silent, plain",11.23
+R10000-195-IP32-L2.1M,kern-gcc3,"mix_audio full, silent, lanes",-0.57
+R10000-195-IP32-L2.1M,kern-gcc3,"mix_audio full any, silent",3.14
+R10000-195-IP32-L2.1M,kern-gcc3,"mix_audio volumes, silent, plain",11.19
+R10000-195-IP32-L2.1M,kern-gcc3,"mix_audio volumes, silent, lanes",-11.47
+R10000-195-IP32-L2.1M,kern-gcc3,"sad, plain",-2.30
+R10000-195-IP32-L2.1M,kern-gcc3,"sad, lanes",-1.88
+R10000-195-IP32-L2.1M,kern-gcc3,"slope, plain",-0.11
+R10000-195-IP32-L2.1M,kern-gcc3,"slope, lanes",-0.05
+R10000-195-IP32-L2.1M,kern-gcc3,"row, plain",14.16
+R10000-195-IP32-L2.1M,kern-gcc3,"row, lanes",0.04
+R10000-195-IP32-L2.1M,kern-gcc3,"hadamard4x4, plain",-4.81
+R10000-195-IP32-L2.1M,kern-gcc3,"hadamard4x4, lanes",-11.36
+R10000-195-IP32-L2.1M,kern-gcc3,"fade 192 KB, plain",-8.24
+R10000-195-IP32-L2.1M,kern-gcc3,"fade 192 KB, lanes",-4.91
+R10000-195-IP32-L2.1M,kern-gcc3,"fade 4 MB, plain",-10.84
+R10000-195-IP32-L2.1M,kern-gcc3,"fade 4 MB, lanes",-5.00
+R10000-195-IP32-L2.1M,kern-gcc3,"average 2 MB, plain",-2.12
+R10000-195-IP32-L2.1M,kern-gcc3,"average 2 MB, lanes",-2.80
+R10000-195-IP32-L2.1M,kern-gcc3,"slope 4 MB, plain",-9.32
+R10000-195-IP32-L2.1M,kern-gcc3,"slope 4 MB, lanes",-19.71
+R10000-195-IP32-L2.1M,kern-gcc4,"fade, plain",-5.94
+R10000-195-IP32-L2.1M,kern-gcc4,"fade, lanes",-3.21
+R10000-195-IP32-L2.1M,kern-gcc4,"mix, plain",-14.10
+R10000-195-IP32-L2.1M,kern-gcc4,"mix, lanes",-6.95
+R10000-195-IP32-L2.1M,kern-gcc4,"average, plain",-0.50
+R10000-195-IP32-L2.1M,kern-gcc4,"average, lanes",-24.57
+R10000-195-IP32-L2.1M,kern-gcc4,"blit_key 2/3, plain",-0.50
+R10000-195-IP32-L2.1M,kern-gcc4,"blit_key 2/3, lanes",-4.32
+R10000-195-IP32-L2.1M,kern-gcc4,"blit_key 0, plain",-0.34
+R10000-195-IP32-L2.1M,kern-gcc4,"blit_key 0, lanes",-4.67
+R10000-195-IP32-L2.1M,kern-gcc4,"add_short, plain",-3.52
+R10000-195-IP32-L2.1M,kern-gcc4,"add_short, lanes",-4.87
+R10000-195-IP32-L2.1M,kern-gcc4,"add_limited, quiet, plain",4.56
+R10000-195-IP32-L2.1M,kern-gcc4,"add_limited, quiet, lanes",-7.81
+R10000-195-IP32-L2.1M,kern-gcc4,"add_limited, loud, plain",12.63
+R10000-195-IP32-L2.1M,kern-gcc4,"add_limited, loud, lanes",2.47
+R10000-195-IP32-L2.1M,kern-gcc4,"mix_audio full, silent, plain",1.77
+R10000-195-IP32-L2.1M,kern-gcc4,"mix_audio full, silent, lanes",-0.08
+R10000-195-IP32-L2.1M,kern-gcc4,"mix_audio full any, silent",1.34
+R10000-195-IP32-L2.1M,kern-gcc4,"mix_audio volumes, silent, plain",1.65
+R10000-195-IP32-L2.1M,kern-gcc4,"mix_audio volumes, silent, lanes",-12.05
+R10000-195-IP32-L2.1M,kern-gcc4,"sad, plain",-0.32
+R10000-195-IP32-L2.1M,kern-gcc4,"sad, lanes",-1.99
+R10000-195-IP32-L2.1M,kern-gcc4,"slope, plain",-0.24
+R10000-195-IP32-L2.1M,kern-gcc4,"slope, lanes",-0.29
+R10000-195-IP32-L2.1M,kern-gcc4,"row, plain",14.11
+R10000-195-IP32-L2.1M,kern-gcc4,"row, lanes",2.68
+R10000-195-IP32-L2.1M,kern-gcc4,"hadamard4x4, plain",-5.11
+R10000-195-IP32-L2.1M,kern-gcc4,"hadamard4x4, lanes",-10.58
+R10000-195-IP32-L2.1M,kern-gcc4,"fade 192 KB, plain",-8.47
+R10000-195-IP32-L2.1M,kern-gcc4,"fade 192 KB, lanes",-5.33
+R10000-195-IP32-L2.1M,kern-gcc4,"add_short 128 KB, plain",-13.00
+R10000-195-IP32-L2.1M,kern-gcc4,"fade 4 MB, plain",-10.90
+R10000-195-IP32-L2.1M,kern-gcc4,"fade 4 MB, lanes",-5.20
+R10000-195-IP32-L2.1M,kern-gcc4,"average 2 MB, plain",-2.17
+R10000-195-IP32-L2.1M,kern-gcc4,"average 2 MB, lanes",-3.20
+R10000-195-IP32-L2.1M,kern-gcc4,"slope 4 MB, plain",-7.29
+R10000-195-IP32-L2.1M,kern-gcc4,"slope 4 MB, lanes",-19.75
+R10000-195-IP32-L2.1M,kern-mp3,"fade, plain",10.34
+R10000-195-IP32-L2.1M,kern-mp3,"fade, lanes",3.59
+R10000-195-IP32-L2.1M,kern-mp3,"mix, plain",-0.34
+R10000-195-IP32-L2.1M,kern-mp3,"mix, lanes",0.46
+R10000-195-IP32-L2.1M,kern-mp3,"average, plain",6.08
+R10000-195-IP32-L2.1M,kern-mp3,"average, lanes",-3.84
+R10000-195-IP32-L2.1M,kern-mp3,"blit_key 2/3, plain",0.60
+R10000-195-IP32-L2.1M,kern-mp3,"blit_key 2/3, lanes",4.27
+R10000-195-IP32-L2.1M,kern-mp3,"blit_key 0, plain",-18.54
+R10000-195-IP32-L2.1M,kern-mp3,"blit_key 0, lanes",3.84
+R10000-195-IP32-L2.1M,kern-mp3,"add_short, plain",-2.65
+R10000-195-IP32-L2.1M,kern-mp3,"add_short, lanes",-6.26
+R10000-195-IP32-L2.1M,kern-mp3,"add_limited, quiet, plain",-0.76
+R10000-195-IP32-L2.1M,kern-mp3,"add_limited, quiet, lanes",-0.17
+R10000-195-IP32-L2.1M,kern-mp3,"add_limited, loud, plain",3.04
+R10000-195-IP32-L2.1M,kern-mp3,"add_limited, loud, lanes",2.35
+R10000-195-IP32-L2.1M,kern-mp3,"mix_audio full, silent, plain",-6.36
+R10000-195-IP32-L2.1M,kern-mp3,"mix_audio full, silent, lanes",-3.12
+R10000-195-IP32-L2.1M,kern-mp3,"mix_audio full any, silent",-1.58
+R10000-195-IP32-L2.1M,kern-mp3,"mix_audio volumes, silent, plain",-6.38
+R10000-195-IP32-L2.1M,kern-mp3,"mix_audio volumes, silent, lanes",-3.66
+R10000-195-IP32-L2.1M,kern-mp3,"sad, plain",1.60
+R10000-195-IP32-L2.1M,kern-mp3,"sad, lanes",-0.57
+R10000-195-IP32-L2.1M,kern-mp3,"slope, plain",-3.65
+R10000-195-IP32-L2.1M,kern-mp3,"slope, lanes",-2.94
+R10000-195-IP32-L2.1M,kern-mp3,"row, plain",14.95
+R10000-195-IP32-L2.1M,kern-mp3,"row, lanes",-2.40
+R10000-195-IP32-L2.1M,kern-mp3,"hadamard4x4, plain",0.84
+R10000-195-IP32-L2.1M,kern-mp3,"hadamard4x4, lanes",-3.50
+R10000-195-IP32-L2.1M,kern-mp3,"fade 192 KB, plain",2.86
+R10000-195-IP32-L2.1M,kern-mp3,"fade 192 KB, lanes",1.93
+R10000-195-IP32-L2.1M,kern-mp3,"add_short 128 KB, plain",-11.07
+R10000-195-IP32-L2.1M,kern-mp3,"add_short 128 KB, lanes",-27.71
+R10000-195-IP32-L2.1M,kern-mp3,"fade 4 MB, plain",0.82
+R10000-195-IP32-L2.1M,kern-mp3,"fade 4 MB, lanes",-3.44
+R10000-195-IP32-L2.1M,kern-mp3,"average 2 MB, plain",0.93
+R10000-195-IP32-L2.1M,kern-mp3,"average 2 MB, lanes",2.90
+R10000-195-IP32-L2.1M,kern-mp3,"slope 4 MB, plain",-14.67
+R10000-195-IP32-L2.1M,kern-mp3,"slope 4 MB, lanes",-17.86
+R10000-195-IP32-L2.1M,kern-mp4,"fade, plain",9.89
+R10000-195-IP32-L2.1M,kern-mp4,"fade, lanes",3.61
+R10000-195-IP32-L2.1M,kern-mp4,"mix, plain",-0.28
+R10000-195-IP32-L2.1M,kern-mp4,"mix, lanes",0.41
+R10000-195-IP32-L2.1M,kern-mp4,"average, plain",6.08
+R10000-195-IP32-L2.1M,kern-mp4,"average, lanes",-3.85
+R10000-195-IP32-L2.1M,kern-mp4,"blit_key 2/3, plain",-20.01
+R10000-195-IP32-L2.1M,kern-mp4,"blit_key 2/3, lanes",4.31
+R10000-195-IP32-L2.1M,kern-mp4,"blit_key 0, plain",-19.97
+R10000-195-IP32-L2.1M,kern-mp4,"blit_key 0, lanes",3.86
+R10000-195-IP32-L2.1M,kern-mp4,"add_short, plain",-2.69
+R10000-195-IP32-L2.1M,kern-mp4,"add_short, lanes",-6.55
+R10000-195-IP32-L2.1M,kern-mp4,"add_limited, quiet, plain",0.11
+R10000-195-IP32-L2.1M,kern-mp4,"add_limited, quiet, lanes",-0.17
+R10000-195-IP32-L2.1M,kern-mp4,"add_limited, loud, plain",0.08
+R10000-195-IP32-L2.1M,kern-mp4,"add_limited, loud, lanes",2.34
+R10000-195-IP32-L2.1M,kern-mp4,"mix_audio full, silent, plain",2.81
+R10000-195-IP32-L2.1M,kern-mp4,"mix_audio full, silent, lanes",-3.11
+R10000-195-IP32-L2.1M,kern-mp4,"mix_audio full any, silent",-1.46
+R10000-195-IP32-L2.1M,kern-mp4,"mix_audio volumes, silent, plain",2.86
+R10000-195-IP32-L2.1M,kern-mp4,"mix_audio volumes, silent, lanes",0.39
+R10000-195-IP32-L2.1M,kern-mp4,"sad, plain",-0.89
+R10000-195-IP32-L2.1M,kern-mp4,"sad, lanes",-0.64
+R10000-195-IP32-L2.1M,kern-mp4,"slope, plain",-3.57
+R10000-195-IP32-L2.1M,kern-mp4,"slope, lanes",-2.81
+R10000-195-IP32-L2.1M,kern-mp4,"row, plain",15.05
+R10000-195-IP32-L2.1M,kern-mp4,"row, lanes",-2.27
+R10000-195-IP32-L2.1M,kern-mp4,"hadamard4x4, plain",0.87
+R10000-195-IP32-L2.1M,kern-mp4,"hadamard4x4, lanes",-3.51
+R10000-195-IP32-L2.1M,kern-mp4,"fade 192 KB, plain",2.77
+R10000-195-IP32-L2.1M,kern-mp4,"fade 192 KB, lanes",1.90
+R10000-195-IP32-L2.1M,kern-mp4,"fade 4 MB, plain",0.84
+R10000-195-IP32-L2.1M,kern-mp4,"fade 4 MB, lanes",-3.41
+R10000-195-IP32-L2.1M,kern-mp4,"average 2 MB, plain",0.88
+R10000-195-IP32-L2.1M,kern-mp4,"average 2 MB, lanes",2.80
+R10000-195-IP32-L2.1M,kern-mp4,"slope 4 MB, plain",-14.68
+R10000-195-IP32-L2.1M,kern-mp4,"slope 4 MB, lanes",-17.97
+R5000-200-IP32-L2.1M,kern-gcc3,alu chain,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,alu two chains,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,alu independent,0.03
+R5000-200-IP32-L2.1M,kern-gcc3,shift independent,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,shift and add,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,nops 13,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,loop of 3,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,loop of 4,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,loop of 5,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,loop of 6,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,loop of 7,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,dmult chain,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,dmult independent,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,dmult with 8 adds,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,mult chain,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,mult independent,0.02
+R5000-200-IP32-L2.1M,kern-gcc3,multu mfhi chain,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,load chain,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,load independent,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,store independent,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"load and store, one bank",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"load and store, two banks",-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,store then load the same,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,store with a late address,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,ldl ldr,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,sdl sdr,0.02
+R5000-200-IP32-L2.1M,kern-gcc3,window 1,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,window 2,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,window ddiv,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,branch never taken,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,branch always taken,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,branch random,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"branch random, late",-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,chase 16 KB,-0.22
+R5000-200-IP32-L2.1M,kern-gcc3,chase 64 KB,-0.94
+R5000-200-IP32-L2.1M,kern-gcc3,"chase 4 MB, 64 bytes",-7.98
+R5000-200-IP32-L2.1M,kern-gcc3,"chase 4 MB, 128 bytes",-8.19
+R5000-200-IP32-L2.1M,kern-gcc3,tlb 256 pages,1.75
+R5000-200-IP32-L2.1M,kern-gcc3,read 4 MB,-0.84
+R5000-200-IP32-L2.1M,kern-gcc3,write 4 MB,-0.23
+R5000-200-IP32-L2.1M,kern-gcc3,copy 4 MB,-7.10
+R5000-200-IP32-L2.1M,kern-gcc3,"read 4 MB, one word a line",-1.19
+R5000-200-IP32-L2.1M,kern-gcc3,alias 8,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,alias 32,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,alias 1024,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,alias 4096,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,alias 8192,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,alias 16384,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,alias 32768,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,alias 65536,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,alias 1048576,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,part sb lbu next,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,part sh lhu next,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,part sw ld,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,part sdl sdr the same,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,part ldl ldr fresh,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,part ldl ldr the same,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,part ldl chain,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,part ldr chain,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"part ldl, 4 chains",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,part ldl after add,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,part copy ldl sdl,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,part copy ld sdl,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,part copy ldl sd,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,part copy ld sd,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,part late sd,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,part inplace ld sd,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,part inplace lhu sh,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,part inplace lbu sb,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,part inplace ldl sdl,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,beside mult 1 adds,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,beside mult 2 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside mult 4 adds,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,beside mult 6 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside mult 10 adds,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside mult 2 shifts,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,beside mult 4 shifts,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,beside dmult 1 adds,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,beside dmult 2 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside dmult 4 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside dmult 6 adds,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,beside dmult 10 adds,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,beside dmult 2 shifts,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,beside dmult 4 shifts,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,late address,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,chase 4 MB by pages,-1.40
+R5000-200-IP32-L2.1M,kern-gcc3,code of 48 KB,-0.45
+R5000-200-IP32-L2.1M,kern-gcc3,"merge ldl ldr, 1 register",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"merge ldl, 2 registers",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"merge ldl, 3 registers",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,merge ld ldr add,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,merge ld ldr far,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,merge ldl ldr then add,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"merge ldl ldr sdl sdr, 1 register, other array",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,merge ldl ldr nops,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,mult alone in a loop,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,mult lbu sb,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,two arrays at 12288,-0.58
+R5000-200-IP32-L2.1M,kern-gcc3,two arrays at 8256,-0.24
+R5000-200-IP32-L2.1M,kern-gcc3,two arrays at 4096,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,two arrays at 64,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+0",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+8",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+24",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+32",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+64",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+0 free",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+8 free",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd ld 16K+32 free",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: ld ld 16K+0",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: ld ld 16K+8",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: ld ld 16K+32",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd sd 16K+0",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd sd 16K+8",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: sd sd 16K+32",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"set, fixed: ld chain two ways",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K-32",-0.54
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K-16",-0.54
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K-8",-0.53
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+0",-0.68
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+16",-0.60
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+32",-0.59
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+48",-0.55
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 16K+64",-0.53
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 4096-16",-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 8192-16",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 12288-16",-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: ld add sd, 20480-16",-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: 2ld add sd, 16K-16",-0.45
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: 2ld add sd, 16K-8",-0.52
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: 2ld add sd, 16K+0",-0.48
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: 2ld add sd, 16K+16",-0.63
+R5000-200-IP32-L2.1M,kern-gcc3,"set, moving: 2ld 4op sd, 16K-16",-0.57
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 0adds ld 8",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 1adds ld 8",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 2adds ld 8",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 3adds ld 8",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 4adds ld 8",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 5adds ld 8",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 0adds ld 32",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 1adds ld 32",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 2adds ld 32",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 3adds ld 32",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 4adds ld 32",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld 5adds ld 32",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: sd ld 8",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld sd ld 8",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: sd ld 32",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"set, held: ld sd ld 32",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"set, pair: ld sd 16K+8",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, pair: ld sd 16K+32",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,set: A A B B,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,set: A A A A B B B B,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 1 other, B, 1 other",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 2 other, B, 2 other",-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 3 other, B, 3 other",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 4 other, B, 4 other",-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 6 other, B, 6 other",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 8 other, B, 8 other",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 2 nop, B, 2 nop",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 4 nop, B, 4 nop",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 8 nop, B, 8 nop",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"set: A, 16 nop, B, 16 nop",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A*",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A B*",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A adds B*",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A B A*",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A B B*",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: Blate A, B*",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: Blate A, A*",-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: Blate A A, A*",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: Blate A B, B*",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: sd A, B*",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A sdB B*",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A sdB A*",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: sd A, A*",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A B*, +32",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: sd A, B* same bytes",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: Blate A Alate, Alate*",-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,"set, one round: A Blate B, B*",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 18 nops,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 19 nops,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 20 nops,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 21 nops,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 22 nops,0.03
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 23 nops,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 24 nops,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 25 nops,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 26 nops,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 27 nops,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 28 nops,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 29 nops,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 30 nops,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 31 nops,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 32 nops,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 33 nops,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 34 nops,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 35 nops,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 36 nops,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 37 nops,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 38 nops,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 39 nops,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 40 nops,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 41 nops,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 42 nops,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 43 nops,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 44 nops,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 18 nops,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 20 nops,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 22 nops,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 24 nops,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 26 nops,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 28 nops,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 30 nops,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 32 nops,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 34 nops,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 36 nops,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 38 nops,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 40 nops,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 42 nops,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,full list: ddiv 44 nops,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 18 adds,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 21 adds,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 24 adds,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 27 adds,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 30 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 33 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 36 adds,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,full list: dmult 39 adds,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 4 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 8 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 12 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 16 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 20 adds,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 24 adds,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 28 adds,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 32 adds,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult 40 adds,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult mflo 8 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult mflo 16 adds,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult mflo 24 adds,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult mflo 32 adds,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult mfhi 8 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult mfhi 16 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult mfhi 24 adds,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,beside: mult mfhi 32 adds,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 4 adds,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 8 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 12 adds,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 16 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 20 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 24 adds,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 28 adds,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 32 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult 40 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult mflo 8 adds,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult mflo 16 adds,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult mflo 24 adds,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult mflo 32 adds,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult mfhi 8 adds,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult mfhi 16 adds,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult mfhi 24 adds,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,beside: dmult mfhi 32 adds,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,beside: none 8 adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,beside: none 16 adds,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,beside: none 24 adds,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,beside: none 32 adds,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,beside: ddiv 8x adds,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,beside: ddiv 16x adds,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,beside: ddiv 24x adds,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,beside: ddiv 32x adds,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 0add sd x1,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 1add sd x1,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 2add sd x1,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 3add sd x1,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 4add sd x1,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 5add sd x1,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 0add sd x4,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 1add sd x4,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 2add sd x4,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 3add sd x4,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 4add sd x4,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 5add sd x4,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 0nop sd nodep,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 2nop sd nodep,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 4nop sd nodep,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 6nop sd nodep,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: ld 8nop sd nodep,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"store to load: 1ld add sd, moved",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"store to load: 2ld add sd, moved",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"store to load: 3ld add sd, moved",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"store to load: 4ld add sd, moved",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: lhu 0addiu addu sh,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: lhu 1addiu addu sh,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: lhu 2addiu addu sh,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: lhu 3addiu addu sh,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,store to load: lhu 4addiu addu sh,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: lhu lhu addu sh,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: no sh,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: one lhu,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: sh no dep,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: sh elsewhere,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: sh first pointer,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: step 8 ld,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: sh -2 fixed,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: step 0,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: lh lh,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,array loop: step 32,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 0 ld,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 1 ld,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 2 ld,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 3 ld,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 4 ld,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 5 ld,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 0 alu,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 1 alu,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 2 alu,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 3 alu,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 4 alu,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 5 alu,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 0 nop,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 1 nop,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 2 nop,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 3 nop,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 4 nop,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,merge: chain + 5 nop,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 0 ld,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 1 ld,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 2 ld,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 3 ld,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 4 ld,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 0 ld ldr add,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 1 ld ldr add,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 2 ld ldr add,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 3 ld ldr add,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 4 ld ldr add,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 1 add,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 2 add,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 3 add,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 4 add,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl ldr 5 add,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 1 add,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 2 add,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 3 add,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ldl 4 add,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ld ldr 0 add addr,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ld ldr 1 add addr,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ld ldr 2 add addr,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ld ldr 3 add addr,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ld 0 add ldr addr,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ld 1 add ldr addr,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ld 2 add ldr addr,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,merge: ld 3 add ldr addr,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,merge: 2 chains of ldl ldr,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,merge: 3 chains of ldl ldr,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,merge: 4 chains of ldl ldr,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,merge: 2 chains ldl ldl ldr ldr,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"merge: ldl ldr, addu into address",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"merge: move ldl ldr, address",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"merge: move ldl ld ldr, address",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"merge: move ldl alone, address",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,merge: sd 0nop ldl,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,merge: sd 1nop ldl,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,merge: sd 2nop ldl,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,merge: sd 4nop ldl,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,merge: lwl lwr chain,0.02
+R5000-200-IP32-L2.1M,kern-gcc3,merge: lwl lwr add,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,bank: w8 + 0 nop,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,bank: w8 + 1 nop,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,bank: w8 + 2 nop,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,bank: w8 + 3 nop,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,bank: w8 + 4 nop,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,bank: w8 + 5 nop,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,bank: w8 + 6 nop,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,bank: banks 0 0 0,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,bank: banks 0 0 1,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,bank: banks 0 1 0,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,bank: banks 0 1 1,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,bank: banks 1 1 0,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,bank: banks 1 1 1,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,bank: no dep at all,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,bank: loads only alu,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,bank: fewer alu,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store first,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store last,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,bank: 3 loads,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,bank: 1 load 2 stores,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,bank: 3 stores,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,bank: LLS x4,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,bank: LLS add x4,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,bank: LLSnop x4,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,bank: LLLS x4,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,bank: LS x4,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,bank: LSS x4,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,bank: LLS 5alu x4,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,bank: LLS 4alu x4,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 00,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 01,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 02,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 03,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 04,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 05,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 06,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 07,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 08,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 09,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 10,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 11,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 12,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 13,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 14,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: nops at 15,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,align: 13 instructions at 00,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,align: 13 instructions at 02,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,align: 13 instructions at 05,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: 14 instructions at 00,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,align: 14 instructions at 02,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: 14 instructions at 05,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,align: 15 instructions at 00,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,align: 15 instructions at 02,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,align: 15 instructions at 05,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,align: 16 instructions at 00,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,align: 16 instructions at 02,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,align: 16 instructions at 05,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 00,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 01,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 02,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 03,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 04,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 05,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 06,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 07,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 08,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 09,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 10,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 11,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 12,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 13,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 14,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,align: mix at 15,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,slot: nop,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,slot: store,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,slot: shift,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,slot: load,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,slot: counter,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,slot: branch likely,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, jr $31",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,call: the same with jumps,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, jr $31, 20 adds",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"call: the same with jumps, 20 adds",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, sd ld $31, jr $31",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,call: sd ld with jumps,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, ld $31, jr $31",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, ld $25, jr $25",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, jr $31, 2 adds behind",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, jr $31, 6 adds behind",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, ld $31, jr $31, 6 adds behind",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, move $25, jr $25",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, move $25, jr $31",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, 1 adds to $31, jr $31",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, 1 adds to $25, jr $25",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, 2 adds to $31, jr $31",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, 2 adds to $25, jr $25",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, 4 adds to $31, jr $31",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, 4 adds to $25, jr $25",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, 8 adds to $31, jr $31",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, 8 adds to $25, jr $25",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"call: bal, move $25, jr $25, 12 adds",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"call: the same with jumps, 12 adds",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,call: two levels,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,call: two levels with jumps,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,movn: chain,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,movn: 8 registers,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,movn: beside shifts,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,movn: beside adds,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,movz: chain through the condition,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"movn: chain, an add between",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fp: add chain,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fp: mul chain,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fp: add mul chain,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: madd chain, addend",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: madd chain, factor",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: add madd chain, addend",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: mul madd chain, addend",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fp: madd add chain,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fp: madd 4 registers,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,fp: add 8 registers,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: add and mul, 4 registers each",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fp: load add store,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fp: load chain,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fp: dmfc1 dmtc1 chain,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fp: dmfc1 add dmtc1 add chain,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fp: cvt.s.d cvt.d.s chain,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fp: trunc cvt chain,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fp: round cvt chain,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fp: floor.l cvt.d.l chain,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fp: trunc cvt.s.w chain,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fp: cvt.s.w 4 registers,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,fp: div chain,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fp: div.s chain,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fp: sqrt chain,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fp: recip chain,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fp: rsqrt chain,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,fp: div alone,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,fp: div beside 7 adds,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fp: div beside 7 muls,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,fp: compare and branch,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: compare and branch, random",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fp: neg abs mov chain,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fp: movn.d chain,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fp: movt.d chain,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fp: movt chain,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,fp: compare movt chain,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fp: 0 / 4,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: 0 / 4, chain",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: 0 / 4, then 3 adds",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fp: 0 / 4 beside 7 adds,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fp: 0 / 4 beside 7 muls,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fp: 0 / 4 beside 1 / 3,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,fp: 1 / 0,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,fp: infinity / 4,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,fp: single 0 / 4,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,fp: sqrt of 0,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,fp: single sqrt of 0,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,fp: recip of infinity,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,fp: rsqrt of infinity,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fp: div beside sqrt,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,fp: 0 / 4 beside sqrt of 0,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,fp: single div beside sqrt,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fp: rsqrt,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fp: single rsqrt,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fp: rsqrt beside div,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,fp: rsqrt beside 2 div,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fp: rsqrt beside sqrt,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: 3 muls ready, the last one needed",-0.26
+R5000-200-IP32-L2.1M,kern-gcc3,"fp: 3 muls ready, the first one needed",-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, a word a line",-1.30
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, pref 512 ahead",-2.97
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 40 adds",-0.67
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 40 adds, pref 256 ahead",1.01
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 10 adds",2.47
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 20 adds",0.90
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 30 adds",-2.16
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 50 adds",0.28
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 60 adds",-0.60
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: 4 MB, 80 adds",0.21
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: L1, none",-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,"pref: L1, of the line in use",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,L2: read two arrays,-25.61
+R5000-200-IP32-L2.1M,kern-gcc3,"L2: read two arrays, the second 0 further",-25.54
+R5000-200-IP32-L2.1M,kern-gcc3,"L2: read two arrays, the second 4096 further",-25.48
+R5000-200-IP32-L2.1M,kern-gcc3,"L2: read two arrays, the second 8192 further",-25.27
+R5000-200-IP32-L2.1M,kern-gcc3,memory: read and write a line,-0.52
+R5000-200-IP32-L2.1M,kern-gcc3,memory: read a line,-0.39
+R5000-200-IP32-L2.1M,kern-gcc3,memory: write a line,-0.36
+R5000-200-IP32-L2.1M,kern-gcc3,width: add bytes,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,"width: add bytes, in place",-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,width: add halves,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,"width: add halves, in place",-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,width: add words,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,"width: add words, in place",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,width: add doubles,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,"width: add doubles, in place",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"branch: likely, random",-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,"branch: plain, random",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,pattern: TN,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TN, 6 adds first",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TN, after dmult",-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,pattern: TTNN,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TTNN, 6 adds first",-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TTNN, after dmult",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,pattern: TNNN,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TNNN, 6 adds first",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TNNN, after dmult",-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,pattern: NTTT,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: NTTT, 6 adds first",-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: NTTT, after dmult",-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,pattern: TTTTNNNN,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TTTTNNNN, 6 adds first",-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TTTTNNNN, after dmult",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,pattern: TTNNNNNN,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TTNNNNNN, 6 adds first",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: TTNNNNNN, after dmult",-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,pattern: NNTTTTTT,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: NNTTTTTT, 6 adds first",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"pattern: NNTTTTTT, after dmult",-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,table: two branches 1024 apart,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,table: two branches 2048 apart,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,table: two branches 4096 apart,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,table: two branches 8192 apart,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,table: two branches 16384 apart,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,table: two branches 32768 apart,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,table: two branches 4104 apart,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,table: b and a branch 4096 apart,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,wrong path: nothing behind the branch,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,wrong path: a load of a new line,-0.51
+R5000-200-IP32-L2.1M,kern-gcc3,wrong path: the load without the branch,-0.56
+R5000-200-IP32-L2.1M,kern-gcc3,wrong path: a store to a new line,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,wrong path: a dmult,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"wrong path: a dmult before, a dmult behind",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,wrong path: a div.d,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,wrong path: 12 adds,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"wrong path: 12 adds, the branch after dmult",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 0 add, lbu, same",-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 1 add, lbu, same",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 2 add, lbu, same",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 3 add, lbu, same",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 4 add, lbu, same",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 5 add, lbu, same",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 6 add, lbu, same",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 7 add, lbu, same",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 8 add, lbu, same",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 0 add, lbu, other",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 1 add, lbu, other",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 2 add, lbu, other",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 3 add, lbu, other",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 4 add, lbu, other",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 5 add, lbu, other",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 6 add, lbu, other",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 7 add, lbu, other",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, 8 add, lbu, other",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 0, same",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 1, same",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 2, same",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 3, same",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 4, same",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 5, same",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 6, same",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 7, same",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 8, same",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 0, other",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 1, other",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 2, other",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 3, other",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 4, other",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 5, other",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 6, other",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 7, other",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: sw, lw of it, lbu 8, other",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 1, same",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 2, same",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 3, same",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 4, same",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 5, same",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 6, same",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 7, same",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 8, same",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 9, same",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: older load 3, same",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: older load 4, same",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: older load 5, same",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 1, other",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 2, other",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 3, other",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 4, other",-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 5, other",-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 6, other",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 7, other",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 8, other",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: second load 9, other",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: older load 3, other",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: older load 4, other",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: older load 5, other",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store beside the second try 0,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store beside the second try 1,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store beside the second try 2,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store beside the second try 3,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store beside the second try 4,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store beside the second try 5,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store beside the second try 6,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,bank: store beside the second try 7,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its address, 0",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its address, 1",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its address, 2",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its address, 3",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its address, 4",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its address, 5",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its address, 6",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its address, 7",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after a load, 0",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after a load, 1",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after a load, 2",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after a load, 3",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after a load, 4",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after a load, 5",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after a load, 6",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after a load, 7",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 0",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 1",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 2",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 3",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 4",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 5",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 6",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after its data, a load, 7",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after load and add, 0",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after load and add, 1",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after load and add, 2",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after load and add, 3",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after load and add, 4",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after load and add, 5",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after load and add, 6",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after load and add, 7",0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after an add, 0",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after an add, 1",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after an add, 2",-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after an add, 3",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after an add, 4",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after an add, 5",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after an add, 6",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after an add, 7",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after another store, 0",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after another store, 1",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after another store, 2",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after another store, 3",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after another store, 4",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after another store, 5",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after another store, 6",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after another store, 7",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after mult, 0",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after mult, 1",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after mult, 2",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after mult, 3",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after mult, 4",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after mult, 5",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after mult, 6",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: after mult, 7",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 0 nop, sb, 0",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 0 nop, sb, 1",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 0 nop, sb, 2",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 0 nop, sb, 3",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 1 nop, sb, 0",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 1 nop, sb, 1",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 1 nop, sb, 2",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 1 nop, sb, 3",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 2 nop, sb, 0",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 2 nop, sb, 1",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 2 nop, sb, 2",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 2 nop, sb, 3",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 3 nop, sb, 0",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 3 nop, sb, 1",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 3 nop, sb, 2",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 3 nop, sb, 3",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 4 nop, sb, 0",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 4 nop, sb, 1",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 4 nop, sb, 2",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 4 nop, sb, 3",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 5 nop, sb, 0",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 5 nop, sb, 1",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 5 nop, sb, 2",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 5 nop, sb, 3",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 6 nop, sb, 0",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 6 nop, sb, 1",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 6 nop, sb, 2",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 6 nop, sb, 3",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 7 nop, sb, 0",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 7 nop, sb, 1",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 7 nop, sb, 2",-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: 7 nop, sb, 3",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 0 late",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 1 late",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 2 late",-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 3 late",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 4 late",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 5 late",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 6 late",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value 7 late",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 0",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 0",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 0",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 0",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 0",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 0",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 0",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 0",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 0",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 0",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 1",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 1",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 1",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 1",-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 1",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 1",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 1",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 1",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 1",0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 1",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 2",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 2",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 2",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 2",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 2",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 2",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 2",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 2",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 2",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 2",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 3",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 3",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 3",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 3",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 3",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 3",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 3",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 3",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 3",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 3",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 4",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 4",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 4",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 4",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 4",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 4",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 4",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 4",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 4",-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 4",-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, old value a load, 5",-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, 5",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind sd, other bank, 5",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl ldr, 5",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl, sd, ld, 5",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, 5",-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sd, other, 5",-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, 5",-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: copy: sd ldl, other bank, 5",-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,"bank: ldl behind a late sdl, 5",-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,bank: ldl 0 nop behind a late sd,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,bank: ldl 2 nop behind a late sd,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,bank: ldl 4 nop behind a late sd,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,bank: ldl 6 nop behind a late sd,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,bank: ldl 8 nop behind a late sd,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,bank: ldl 10 nop behind a late sd,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,bank: ldl 12 nop behind a late sd,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 000,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,combo 001,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 002,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 003,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 004,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 005,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 006,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 007,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,combo 008,-7.15
+R5000-200-IP32-L2.1M,kern-gcc3,combo 009,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 010,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 011,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 012,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,combo 013,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,combo 014,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 015,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,combo 016,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 017,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 018,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 019,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 020,-5.25
+R5000-200-IP32-L2.1M,kern-gcc3,combo 021,-3.86
+R5000-200-IP32-L2.1M,kern-gcc3,combo 022,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,combo 023,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 024,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,combo 025,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,combo 026,-3.59
+R5000-200-IP32-L2.1M,kern-gcc3,combo 027,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 028,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 029,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 030,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 031,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 032,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 033,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 034,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,combo 035,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 036,-2.57
+R5000-200-IP32-L2.1M,kern-gcc3,combo 037,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,combo 038,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 039,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 040,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 041,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 042,-2.80
+R5000-200-IP32-L2.1M,kern-gcc3,combo 043,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 044,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 045,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 046,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,combo 047,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 048,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 049,-3.61
+R5000-200-IP32-L2.1M,kern-gcc3,combo 050,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 051,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 052,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 053,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,combo 054,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 055,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 056,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,combo 057,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,combo 058,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 059,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 060,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 061,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,combo 062,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 063,0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 064,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 065,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 066,-2.53
+R5000-200-IP32-L2.1M,kern-gcc3,combo 067,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,combo 068,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 069,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 070,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 071,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 072,0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 073,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 074,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,combo 075,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,combo 076,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 077,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,combo 078,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 079,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 080,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 081,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 082,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 083,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,combo 084,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 085,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 086,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 087,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 088,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 089,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,combo 090,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,combo 091,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 092,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,combo 093,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 094,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 095,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 096,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,combo 097,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 098,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,combo 099,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,combo 100,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 101,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 102,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 103,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 104,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,combo 105,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,combo 106,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 107,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 108,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,combo 109,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,combo 110,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 111,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,combo 112,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,combo 113,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 114,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 115,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,combo 116,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,combo 117,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,combo 118,-4.01
+R5000-200-IP32-L2.1M,kern-gcc3,combo 119,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 000,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 001,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 002,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,check 003,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 004,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 005,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 006,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 007,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 008,-9.34
+R5000-200-IP32-L2.1M,kern-gcc3,check 009,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,check 010,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 011,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 012,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 013,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 014,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 015,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 016,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 017,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 018,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,check 019,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 020,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 021,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 022,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 023,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 024,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 025,-7.69
+R5000-200-IP32-L2.1M,kern-gcc3,check 026,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,check 027,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 028,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 029,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,check 030,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 031,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,check 032,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 033,-3.45
+R5000-200-IP32-L2.1M,kern-gcc3,check 034,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 035,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 036,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 037,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 038,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 039,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 040,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,check 041,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,check 042,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 043,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,check 044,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,check 045,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 046,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 047,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 048,-4.60
+R5000-200-IP32-L2.1M,kern-gcc3,check 049,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 050,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,check 051,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 052,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 053,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 054,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 055,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 056,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 057,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,check 058,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,check 059,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 060,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,check 061,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,check 062,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,check 063,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,check 064,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,check 065,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 066,-7.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 067,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 068,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 069,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 070,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 071,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 072,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 073,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 074,-5.11
+R5000-200-IP32-L2.1M,kern-gcc3,check 075,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 076,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 077,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 078,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 079,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 080,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,check 081,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 082,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,check 083,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 084,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 085,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 086,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 087,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 088,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 089,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,check 090,0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 091,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 092,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 093,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 094,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 095,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 096,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,check 097,-2.35
+R5000-200-IP32-L2.1M,kern-gcc3,check 098,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 099,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 100,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 101,-2.98
+R5000-200-IP32-L2.1M,kern-gcc3,check 102,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 103,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 104,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 105,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 106,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,check 107,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 108,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,check 109,-4.01
+R5000-200-IP32-L2.1M,kern-gcc3,check 110,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 111,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 112,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 113,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,check 114,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,check 115,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,check 116,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,check 117,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,check 118,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,check 119,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,walk 000,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,walk 001,-0.93
+R5000-200-IP32-L2.1M,kern-gcc3,walk 002,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 003,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 004,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,walk 005,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,walk 006,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,walk 007,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,walk 008,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,walk 009,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,walk 010,-1.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 011,-0.78
+R5000-200-IP32-L2.1M,kern-gcc3,walk 012,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,walk 013,-0.30
+R5000-200-IP32-L2.1M,kern-gcc3,walk 014,-0.24
+R5000-200-IP32-L2.1M,kern-gcc3,walk 015,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,walk 016,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,walk 017,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,walk 018,-1.03
+R5000-200-IP32-L2.1M,kern-gcc3,walk 019,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,walk 020,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,walk 021,-0.38
+R5000-200-IP32-L2.1M,kern-gcc3,walk 022,-0.73
+R5000-200-IP32-L2.1M,kern-gcc3,walk 023,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,walk 024,-0.84
+R5000-200-IP32-L2.1M,kern-gcc3,walk 025,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,walk 026,-0.94
+R5000-200-IP32-L2.1M,kern-gcc3,walk 027,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,walk 028,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,walk 029,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,walk 030,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,walk 031,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,walk 032,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,walk 033,-0.54
+R5000-200-IP32-L2.1M,kern-gcc3,walk 034,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,walk 035,-0.94
+R5000-200-IP32-L2.1M,kern-gcc3,walk 036,-1.00
+R5000-200-IP32-L2.1M,kern-gcc3,walk 037,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,walk 038,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,walk 039,-0.80
+R5000-200-IP32-L2.1M,kern-gcc3,walk 040,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,walk 041,-0.26
+R5000-200-IP32-L2.1M,kern-gcc3,walk 042,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,walk 043,-0.24
+R5000-200-IP32-L2.1M,kern-gcc3,walk 044,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,walk 045,-0.45
+R5000-200-IP32-L2.1M,kern-gcc3,walk 046,-0.84
+R5000-200-IP32-L2.1M,kern-gcc3,walk 047,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,walk 048,-0.47
+R5000-200-IP32-L2.1M,kern-gcc3,walk 049,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,walk 050,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,walk 051,-0.23
+R5000-200-IP32-L2.1M,kern-gcc3,walk 052,-1.01
+R5000-200-IP32-L2.1M,kern-gcc3,walk 053,-0.41
+R5000-200-IP32-L2.1M,kern-gcc3,walk 054,-0.74
+R5000-200-IP32-L2.1M,kern-gcc3,walk 055,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 056,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,walk 057,-0.76
+R5000-200-IP32-L2.1M,kern-gcc3,walk 058,-0.60
+R5000-200-IP32-L2.1M,kern-gcc3,walk 059,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,walk 060,-0.28
+R5000-200-IP32-L2.1M,kern-gcc3,walk 061,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,walk 062,-0.93
+R5000-200-IP32-L2.1M,kern-gcc3,walk 063,-0.90
+R5000-200-IP32-L2.1M,kern-gcc3,walk 064,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,walk 065,-0.75
+R5000-200-IP32-L2.1M,kern-gcc3,walk 066,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,walk 067,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,walk 068,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,walk 069,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,walk 070,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,walk 071,-0.23
+R5000-200-IP32-L2.1M,kern-gcc3,walk 072,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,walk 073,-0.47
+R5000-200-IP32-L2.1M,kern-gcc3,walk 074,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,walk 075,-1.03
+R5000-200-IP32-L2.1M,kern-gcc3,walk 076,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,walk 077,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,walk 078,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 079,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 080,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,walk 081,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,walk 082,-0.89
+R5000-200-IP32-L2.1M,kern-gcc3,walk 083,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,walk 084,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,walk 085,-0.36
+R5000-200-IP32-L2.1M,kern-gcc3,walk 086,-0.86
+R5000-200-IP32-L2.1M,kern-gcc3,walk 087,-0.45
+R5000-200-IP32-L2.1M,kern-gcc3,walk 088,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 089,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,walk 090,-0.86
+R5000-200-IP32-L2.1M,kern-gcc3,walk 091,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,walk 092,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 093,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,walk 094,-1.09
+R5000-200-IP32-L2.1M,kern-gcc3,walk 095,-0.23
+R5000-200-IP32-L2.1M,kern-gcc3,walk 096,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,walk 097,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,walk 098,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,walk 099,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,walk 100,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,walk 101,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,walk 102,-1.05
+R5000-200-IP32-L2.1M,kern-gcc3,walk 103,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,walk 104,-0.56
+R5000-200-IP32-L2.1M,kern-gcc3,walk 105,-1.06
+R5000-200-IP32-L2.1M,kern-gcc3,walk 106,-1.02
+R5000-200-IP32-L2.1M,kern-gcc3,walk 107,-0.23
+R5000-200-IP32-L2.1M,kern-gcc3,walk 108,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,walk 109,-0.73
+R5000-200-IP32-L2.1M,kern-gcc3,walk 110,-0.90
+R5000-200-IP32-L2.1M,kern-gcc3,walk 111,-0.88
+R5000-200-IP32-L2.1M,kern-gcc3,walk 112,-1.10
+R5000-200-IP32-L2.1M,kern-gcc3,walk 113,-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,walk 114,-1.07
+R5000-200-IP32-L2.1M,kern-gcc3,walk 115,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,walk 116,-0.90
+R5000-200-IP32-L2.1M,kern-gcc3,walk 117,-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,walk 118,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,walk 119,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,proof 000,-0.95
+R5000-200-IP32-L2.1M,kern-gcc3,proof 001,-0.00
+R5000-200-IP32-L2.1M,kern-gcc3,proof 002,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,proof 003,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,proof 004,-0.92
+R5000-200-IP32-L2.1M,kern-gcc3,proof 005,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,proof 006,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,proof 007,-0.91
+R5000-200-IP32-L2.1M,kern-gcc3,proof 008,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 009,-0.78
+R5000-200-IP32-L2.1M,kern-gcc3,proof 010,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,proof 011,-0.75
+R5000-200-IP32-L2.1M,kern-gcc3,proof 012,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,proof 013,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 014,-1.17
+R5000-200-IP32-L2.1M,kern-gcc3,proof 015,-0.52
+R5000-200-IP32-L2.1M,kern-gcc3,proof 016,-0.81
+R5000-200-IP32-L2.1M,kern-gcc3,proof 017,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,proof 018,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,proof 019,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,proof 020,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 021,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,proof 022,-0.94
+R5000-200-IP32-L2.1M,kern-gcc3,proof 023,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 024,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,proof 025,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,proof 026,-0.30
+R5000-200-IP32-L2.1M,kern-gcc3,proof 027,-0.32
+R5000-200-IP32-L2.1M,kern-gcc3,proof 028,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,proof 029,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 030,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,proof 031,-1.00
+R5000-200-IP32-L2.1M,kern-gcc3,proof 032,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,proof 033,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,proof 034,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,proof 035,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,proof 036,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,proof 037,-1.03
+R5000-200-IP32-L2.1M,kern-gcc3,proof 038,-0.81
+R5000-200-IP32-L2.1M,kern-gcc3,proof 039,-0.70
+R5000-200-IP32-L2.1M,kern-gcc3,proof 040,-0.58
+R5000-200-IP32-L2.1M,kern-gcc3,proof 041,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 042,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,proof 043,-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,proof 044,-1.12
+R5000-200-IP32-L2.1M,kern-gcc3,proof 045,-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,proof 046,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,proof 047,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,proof 048,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,proof 049,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,proof 050,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 051,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 052,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 053,-0.85
+R5000-200-IP32-L2.1M,kern-gcc3,proof 054,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,proof 055,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,proof 056,-0.88
+R5000-200-IP32-L2.1M,kern-gcc3,proof 057,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,proof 058,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,proof 059,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 060,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,proof 061,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 062,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,proof 063,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,proof 064,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,proof 065,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,proof 066,-0.81
+R5000-200-IP32-L2.1M,kern-gcc3,proof 067,-0.24
+R5000-200-IP32-L2.1M,kern-gcc3,proof 068,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 069,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 070,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,proof 071,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,proof 072,7.40
+R5000-200-IP32-L2.1M,kern-gcc3,proof 073,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 074,-0.22
+R5000-200-IP32-L2.1M,kern-gcc3,proof 075,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,proof 076,-0.87
+R5000-200-IP32-L2.1M,kern-gcc3,proof 077,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,proof 078,4.33
+R5000-200-IP32-L2.1M,kern-gcc3,proof 079,-0.24
+R5000-200-IP32-L2.1M,kern-gcc3,proof 080,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,proof 081,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,proof 082,-0.41
+R5000-200-IP32-L2.1M,kern-gcc3,proof 083,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,proof 084,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,proof 085,-0.90
+R5000-200-IP32-L2.1M,kern-gcc3,proof 086,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,proof 087,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,proof 088,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,proof 089,-1.11
+R5000-200-IP32-L2.1M,kern-gcc3,proof 090,-0.41
+R5000-200-IP32-L2.1M,kern-gcc3,proof 091,-0.92
+R5000-200-IP32-L2.1M,kern-gcc3,proof 092,-0.84
+R5000-200-IP32-L2.1M,kern-gcc3,proof 093,-0.98
+R5000-200-IP32-L2.1M,kern-gcc3,proof 094,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,proof 095,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 096,-1.02
+R5000-200-IP32-L2.1M,kern-gcc3,proof 097,-0.68
+R5000-200-IP32-L2.1M,kern-gcc3,proof 098,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 099,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,proof 100,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,proof 101,-0.76
+R5000-200-IP32-L2.1M,kern-gcc3,proof 102,-0.25
+R5000-200-IP32-L2.1M,kern-gcc3,proof 103,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,proof 104,-0.92
+R5000-200-IP32-L2.1M,kern-gcc3,proof 105,-0.47
+R5000-200-IP32-L2.1M,kern-gcc3,proof 106,-0.35
+R5000-200-IP32-L2.1M,kern-gcc3,proof 107,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,proof 108,-0.30
+R5000-200-IP32-L2.1M,kern-gcc3,proof 109,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,proof 110,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,proof 111,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,proof 112,-0.62
+R5000-200-IP32-L2.1M,kern-gcc3,proof 113,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,proof 114,-0.79
+R5000-200-IP32-L2.1M,kern-gcc3,proof 115,-0.99
+R5000-200-IP32-L2.1M,kern-gcc3,proof 116,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,proof 117,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,proof 118,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,proof 119,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,float 000,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 001,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,float 002,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,float 003,-0.73
+R5000-200-IP32-L2.1M,kern-gcc3,float 004,-1.37
+R5000-200-IP32-L2.1M,kern-gcc3,float 005,-0.37
+R5000-200-IP32-L2.1M,kern-gcc3,float 006,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,float 007,-0.29
+R5000-200-IP32-L2.1M,kern-gcc3,float 008,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 009,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,float 010,-0.77
+R5000-200-IP32-L2.1M,kern-gcc3,float 011,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,float 012,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 013,2.26
+R5000-200-IP32-L2.1M,kern-gcc3,float 014,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 015,-0.32
+R5000-200-IP32-L2.1M,kern-gcc3,float 016,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,float 017,-0.32
+R5000-200-IP32-L2.1M,kern-gcc3,float 018,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,float 019,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,float 020,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,float 021,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,float 022,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,float 023,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,float 024,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,float 025,-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,float 026,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,float 027,-0.79
+R5000-200-IP32-L2.1M,kern-gcc3,float 028,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,float 029,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,float 030,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,float 031,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,float 032,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 033,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,float 034,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 035,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,float 036,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,float 037,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,float 038,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,float 039,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,float 040,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 041,-0.43
+R5000-200-IP32-L2.1M,kern-gcc3,float 042,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 043,-0.52
+R5000-200-IP32-L2.1M,kern-gcc3,float 044,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,float 045,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 046,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 047,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,float 048,0.01
+R5000-200-IP32-L2.1M,kern-gcc3,float 049,1.72
+R5000-200-IP32-L2.1M,kern-gcc3,float 050,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,float 051,-0.33
+R5000-200-IP32-L2.1M,kern-gcc3,float 052,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 053,-0.37
+R5000-200-IP32-L2.1M,kern-gcc3,float 054,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,float 055,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,float 056,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,float 057,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,float 058,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,float 059,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,float 060,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,float 061,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,float 062,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,float 063,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,float 064,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,float 065,-0.40
+R5000-200-IP32-L2.1M,kern-gcc3,float 066,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,float 067,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,float 068,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 069,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,float 070,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,float 071,2.48
+R5000-200-IP32-L2.1M,kern-gcc3,float 072,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,float 073,-0.33
+R5000-200-IP32-L2.1M,kern-gcc3,float 074,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,float 075,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,float 076,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,float 077,-0.49
+R5000-200-IP32-L2.1M,kern-gcc3,float 078,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,float 079,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,float 080,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,float 081,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 082,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,float 083,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,float 084,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 085,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,float 086,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,float 087,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,float 088,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,float 089,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,float 090,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,float 091,-0.81
+R5000-200-IP32-L2.1M,kern-gcc3,float 092,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,float 093,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,float 094,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,float 095,-0.47
+R5000-200-IP32-L2.1M,kern-gcc3,float 096,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 097,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,float 098,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 099,-0.31
+R5000-200-IP32-L2.1M,kern-gcc3,float 100,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,float 101,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,float 102,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,float 103,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,float 104,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,float 105,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,float 106,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,float 107,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,float 108,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,float 109,-0.55
+R5000-200-IP32-L2.1M,kern-gcc3,float 110,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,float 111,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,float 112,-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,float 113,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,float 114,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,float 115,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,float 116,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,float 117,-7.53
+R5000-200-IP32-L2.1M,kern-gcc3,float 118,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,float 119,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 000,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 001,-0.71
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 002,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 003,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 004,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 005,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 006,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 007,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 008,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 009,-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 010,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 011,-0.80
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 012,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 013,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 014,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 015,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 016,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 017,-0.31
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 018,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 019,-0.74
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 020,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 021,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 022,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 023,-2.63
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 024,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 025,-1.00
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 026,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 027,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 028,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 029,-0.49
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 030,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 031,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 032,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 033,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 034,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 035,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 036,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 037,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 038,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 039,-0.47
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 040,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 041,-0.57
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 042,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 043,-0.20
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 044,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 045,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 046,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 047,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 048,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 049,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 050,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 051,-0.59
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 052,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 053,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 054,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 055,-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 056,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 057,-0.45
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 058,-0.08
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 059,-0.34
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 060,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 061,-0.24
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 062,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 063,-0.12
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 064,0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 065,-0.39
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 066,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 067,-0.03
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 068,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 069,-0.32
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 070,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 071,-0.13
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 072,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 073,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 074,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 075,-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 076,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 077,-0.64
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 078,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 079,-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 080,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 081,-0.78
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 082,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 083,-0.06
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 084,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 085,-0.54
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 086,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 087,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 088,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 089,-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 090,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 091,-0.49
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 092,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 093,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 094,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 095,-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 096,-0.07
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 097,-0.54
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 098,0.00
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 099,-0.42
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 100,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 101,-0.39
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 102,-0.22
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 103,-0.57
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 104,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 105,-0.56
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 106,-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 107,-0.24
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 108,-3.59
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 109,-0.32
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 110,-0.05
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 111,-0.69
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 112,-0.01
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 113,-0.36
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 114,-0.04
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 115,-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 116,-0.10
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 117,-0.41
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 118,-0.09
+R5000-200-IP32-L2.1M,kern-gcc3,fresh 119,-0.33
+R5000-200-IP32-L2.1M,kern-gcc3,"fade, plain",-0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"fade, lanes",-0.14
+R5000-200-IP32-L2.1M,kern-gcc3,"mix, plain",-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,"mix, lanes",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"average, plain",-0.19
+R5000-200-IP32-L2.1M,kern-gcc3,"average, lanes",-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,"blit_key 2/3, plain",-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,"blit_key 2/3, lanes",-0.18
+R5000-200-IP32-L2.1M,kern-gcc3,"blit_key 0, plain",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,"blit_key 0, lanes",-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,"add_short, plain",-0.51
+R5000-200-IP32-L2.1M,kern-gcc3,"add_short, lanes",-0.74
+R5000-200-IP32-L2.1M,kern-gcc3,"add_limited, quiet, plain",-0.21
+R5000-200-IP32-L2.1M,kern-gcc3,"add_limited, quiet, lanes",0.06
+R5000-200-IP32-L2.1M,kern-gcc3,"add_limited, loud, plain",-0.25
+R5000-200-IP32-L2.1M,kern-gcc3,"add_limited, loud, lanes",0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"mix_audio full, silent, plain",-0.32
+R5000-200-IP32-L2.1M,kern-gcc3,"mix_audio full, silent, lanes",-0.71
+R5000-200-IP32-L2.1M,kern-gcc3,"mix_audio full any, silent",-0.54
+R5000-200-IP32-L2.1M,kern-gcc3,"mix_audio volumes, silent, plain",-0.33
+R5000-200-IP32-L2.1M,kern-gcc3,"mix_audio volumes, silent, lanes",-0.62
+R5000-200-IP32-L2.1M,kern-gcc3,"sad, plain",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,"sad, lanes",-0.02
+R5000-200-IP32-L2.1M,kern-gcc3,"slope, plain",-0.17
+R5000-200-IP32-L2.1M,kern-gcc3,"slope, lanes",0.11
+R5000-200-IP32-L2.1M,kern-gcc3,"row, plain",-0.16
+R5000-200-IP32-L2.1M,kern-gcc3,"row, lanes",-0.15
+R5000-200-IP32-L2.1M,kern-gcc3,"hadamard4x4, plain",-0.23
+R5000-200-IP32-L2.1M,kern-gcc3,"hadamard4x4, lanes",1.50
+R5000-200-IP32-L2.1M,kern-gcc3,"fade 192 KB, plain",-1.29
+R5000-200-IP32-L2.1M,kern-gcc3,"add_short 128 KB, plain",-7.75
+R5000-200-IP32-L2.1M,kern-gcc3,"fade 4 MB, plain",0.03
+R5000-200-IP32-L2.1M,kern-gcc3,"fade 4 MB, lanes",1.15
+R5000-200-IP32-L2.1M,kern-gcc3,"average 2 MB, plain",1.29
+R5000-200-IP32-L2.1M,kern-gcc3,"average 2 MB, lanes",3.22
+R5000-200-IP32-L2.1M,kern-gcc3,"slope 4 MB, plain",2.52
+R5000-200-IP32-L2.1M,kern-gcc3,"slope 4 MB, lanes",-2.26
+R5000-200-IP32-L2.1M,kern-gcc4,"fade, plain",-0.03
+R5000-200-IP32-L2.1M,kern-gcc4,"fade, lanes",-0.05
+R5000-200-IP32-L2.1M,kern-gcc4,"mix, plain",-0.20
+R5000-200-IP32-L2.1M,kern-gcc4,"mix, lanes",-0.22
+R5000-200-IP32-L2.1M,kern-gcc4,"average, plain",-0.21
+R5000-200-IP32-L2.1M,kern-gcc4,"average, lanes",-0.22
+R5000-200-IP32-L2.1M,kern-gcc4,"blit_key 2/3, plain",-0.23
+R5000-200-IP32-L2.1M,kern-gcc4,"blit_key 2/3, lanes",-0.17
+R5000-200-IP32-L2.1M,kern-gcc4,"blit_key 0, plain",-0.18
+R5000-200-IP32-L2.1M,kern-gcc4,"blit_key 0, lanes",-0.19
+R5000-200-IP32-L2.1M,kern-gcc4,"add_short, plain",-0.68
+R5000-200-IP32-L2.1M,kern-gcc4,"add_short, lanes",-0.87
+R5000-200-IP32-L2.1M,kern-gcc4,"add_limited, quiet, plain",-0.27
+R5000-200-IP32-L2.1M,kern-gcc4,"add_limited, quiet, lanes",-0.28
+R5000-200-IP32-L2.1M,kern-gcc4,"add_limited, loud, plain",-0.28
+R5000-200-IP32-L2.1M,kern-gcc4,"add_limited, loud, lanes",-0.24
+R5000-200-IP32-L2.1M,kern-gcc4,"mix_audio full, silent, plain",-0.50
+R5000-200-IP32-L2.1M,kern-gcc4,"mix_audio full, silent, lanes",-0.77
+R5000-200-IP32-L2.1M,kern-gcc4,"mix_audio full any, silent",-0.60
+R5000-200-IP32-L2.1M,kern-gcc4,"mix_audio volumes, silent, plain",-0.50
+R5000-200-IP32-L2.1M,kern-gcc4,"mix_audio volumes, silent, lanes",-0.74
+R5000-200-IP32-L2.1M,kern-gcc4,"sad, plain",-0.23
+R5000-200-IP32-L2.1M,kern-gcc4,"sad, lanes",-0.31
+R5000-200-IP32-L2.1M,kern-gcc4,"slope, plain",-0.20
+R5000-200-IP32-L2.1M,kern-gcc4,"slope, lanes",-0.32
+R5000-200-IP32-L2.1M,kern-gcc4,"row, plain",-0.15
+R5000-200-IP32-L2.1M,kern-gcc4,"row, lanes",-0.12
+R5000-200-IP32-L2.1M,kern-gcc4,"hadamard4x4, plain",-0.10
+R5000-200-IP32-L2.1M,kern-gcc4,"hadamard4x4, lanes",1.61
+R5000-200-IP32-L2.1M,kern-gcc4,"fade 192 KB, plain",-0.70
+R5000-200-IP32-L2.1M,kern-gcc4,"fade 4 MB, plain",-0.09
+R5000-200-IP32-L2.1M,kern-gcc4,"fade 4 MB, lanes",0.05
+R5000-200-IP32-L2.1M,kern-gcc4,"average 2 MB, plain",1.32
+R5000-200-IP32-L2.1M,kern-gcc4,"average 2 MB, lanes",2.64
+R5000-200-IP32-L2.1M,kern-gcc4,"slope 4 MB, plain",1.40
+R5000-200-IP32-L2.1M,kern-gcc4,"slope 4 MB, lanes",-3.43
+R5000-200-IP32-L2.1M,kern-mp3,"fade, plain",0.00
+R5000-200-IP32-L2.1M,kern-mp3,"fade, lanes",-0.10
+R5000-200-IP32-L2.1M,kern-mp3,"mix, plain",-0.15
+R5000-200-IP32-L2.1M,kern-mp3,"mix, lanes",1.06
+R5000-200-IP32-L2.1M,kern-mp3,"average, plain",-0.22
+R5000-200-IP32-L2.1M,kern-mp3,"average, lanes",-0.26
+R5000-200-IP32-L2.1M,kern-mp3,"blit_key 2/3, plain",-0.16
+R5000-200-IP32-L2.1M,kern-mp3,"blit_key 2/3, lanes",-0.10
+R5000-200-IP32-L2.1M,kern-mp3,"blit_key 0, plain",-0.13
+R5000-200-IP32-L2.1M,kern-mp3,"blit_key 0, lanes",-0.09
+R5000-200-IP32-L2.1M,kern-mp3,"add_short, plain",-0.44
+R5000-200-IP32-L2.1M,kern-mp3,"add_short, lanes",-0.51
+R5000-200-IP32-L2.1M,kern-mp3,"add_limited, quiet, plain",-0.06
+R5000-200-IP32-L2.1M,kern-mp3,"add_limited, quiet, lanes",-0.07
+R5000-200-IP32-L2.1M,kern-mp3,"add_limited, loud, plain",0.05
+R5000-200-IP32-L2.1M,kern-mp3,"add_limited, loud, lanes",-0.09
+R5000-200-IP32-L2.1M,kern-mp3,"mix_audio full, silent, plain",-0.49
+R5000-200-IP32-L2.1M,kern-mp3,"mix_audio full, silent, lanes",-0.47
+R5000-200-IP32-L2.1M,kern-mp3,"mix_audio full any, silent",-0.46
+R5000-200-IP32-L2.1M,kern-mp3,"mix_audio volumes, silent, plain",-0.48
+R5000-200-IP32-L2.1M,kern-mp3,"mix_audio volumes, silent, lanes",-0.42
+R5000-200-IP32-L2.1M,kern-mp3,"sad, plain",-0.20
+R5000-200-IP32-L2.1M,kern-mp3,"sad, lanes",-0.13
+R5000-200-IP32-L2.1M,kern-mp3,"slope, plain",-0.05
+R5000-200-IP32-L2.1M,kern-mp3,"slope, lanes",-0.21
+R5000-200-IP32-L2.1M,kern-mp3,"row, plain",-0.05
+R5000-200-IP32-L2.1M,kern-mp3,"row, lanes",-0.11
+R5000-200-IP32-L2.1M,kern-mp3,"hadamard4x4, plain",-0.12
+R5000-200-IP32-L2.1M,kern-mp3,"hadamard4x4, lanes",-0.12
+R5000-200-IP32-L2.1M,kern-mp3,"fade 192 KB, plain",-0.60
+R5000-200-IP32-L2.1M,kern-mp3,"fade 192 KB, lanes",-0.90
+R5000-200-IP32-L2.1M,kern-mp3,"fade 4 MB, plain",0.38
+R5000-200-IP32-L2.1M,kern-mp3,"fade 4 MB, lanes",2.03
+R5000-200-IP32-L2.1M,kern-mp3,"average 2 MB, plain",-0.31
+R5000-200-IP32-L2.1M,kern-mp3,"average 2 MB, lanes",2.80
+R5000-200-IP32-L2.1M,kern-mp3,"slope 4 MB, plain",0.82
+R5000-200-IP32-L2.1M,kern-mp3,"slope 4 MB, lanes",-0.24
+R5000-200-IP32-L2.1M,kern-mp4,"fade, plain",-0.04
+R5000-200-IP32-L2.1M,kern-mp4,"fade, lanes",-0.13
+R5000-200-IP32-L2.1M,kern-mp4,"mix, plain",-0.16
+R5000-200-IP32-L2.1M,kern-mp4,"mix, lanes",1.04
+R5000-200-IP32-L2.1M,kern-mp4,"average, plain",-0.21
+R5000-200-IP32-L2.1M,kern-mp4,"average, lanes",-0.26
+R5000-200-IP32-L2.1M,kern-mp4,"blit_key 2/3, plain",-0.17
+R5000-200-IP32-L2.1M,kern-mp4,"blit_key 2/3, lanes",-0.13
+R5000-200-IP32-L2.1M,kern-mp4,"blit_key 0, plain",-0.19
+R5000-200-IP32-L2.1M,kern-mp4,"blit_key 0, lanes",-0.15
+R5000-200-IP32-L2.1M,kern-mp4,"add_short, plain",-0.47
+R5000-200-IP32-L2.1M,kern-mp4,"add_short, lanes",-0.83
+R5000-200-IP32-L2.1M,kern-mp4,"add_limited, quiet, plain",-0.16
+R5000-200-IP32-L2.1M,kern-mp4,"add_limited, quiet, lanes",-0.12
+R5000-200-IP32-L2.1M,kern-mp4,"add_limited, loud, plain",-0.14
+R5000-200-IP32-L2.1M,kern-mp4,"add_limited, loud, lanes",-0.11
+R5000-200-IP32-L2.1M,kern-mp4,"mix_audio full, silent, plain",-0.32
+R5000-200-IP32-L2.1M,kern-mp4,"mix_audio full, silent, lanes",-0.57
+R5000-200-IP32-L2.1M,kern-mp4,"mix_audio full any, silent",-0.45
+R5000-200-IP32-L2.1M,kern-mp4,"mix_audio volumes, silent, plain",-0.28
+R5000-200-IP32-L2.1M,kern-mp4,"mix_audio volumes, silent, lanes",-0.48
+R5000-200-IP32-L2.1M,kern-mp4,"sad, plain",-0.12
+R5000-200-IP32-L2.1M,kern-mp4,"sad, lanes",-0.18
+R5000-200-IP32-L2.1M,kern-mp4,"slope, plain",-0.10
+R5000-200-IP32-L2.1M,kern-mp4,"slope, lanes",-0.25
+R5000-200-IP32-L2.1M,kern-mp4,"row, plain",-0.08
+R5000-200-IP32-L2.1M,kern-mp4,"row, lanes",-0.14
+R5000-200-IP32-L2.1M,kern-mp4,"hadamard4x4, plain",-0.24
+R5000-200-IP32-L2.1M,kern-mp4,"hadamard4x4, lanes",-0.21
+R5000-200-IP32-L2.1M,kern-mp4,"fade 192 KB, plain",-1.36
+R5000-200-IP32-L2.1M,kern-mp4,"fade 192 KB, lanes",-2.39
+R5000-200-IP32-L2.1M,kern-mp4,"fade 4 MB, plain",0.15
+R5000-200-IP32-L2.1M,kern-mp4,"fade 4 MB, lanes",1.53
+R5000-200-IP32-L2.1M,kern-mp4,"average 2 MB, plain",-0.20
+R5000-200-IP32-L2.1M,kern-mp4,"average 2 MB, lanes",2.99
+R5000-200-IP32-L2.1M,kern-mp4,"slope 4 MB, plain",0.34
+R5000-200-IP32-L2.1M,kern-mp4,"slope 4 MB, lanes",-1.19

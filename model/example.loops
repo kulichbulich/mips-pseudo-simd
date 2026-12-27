@@ -1,0 +1,63 @@
+# example.loops -- four ways to add eight `short` to eight others.  python3 model.py try example.loops -t 40
+
+@ one by one
+%iter 1024
+	.rept 8
+	lh $8,0($5)
+	lh $9,0($6)
+	addu $8,$8,$9
+	sh $8,0($5)
+	addiu $5,$5,2
+	addiu $6,$6,2
+	.endr
+@ one by one, unrolled
+%iter 1024
+	.irp o,0,2,4,6,8,10,12,14
+	lh $8,\o($5)
+	lh $9,\o($6)
+	addu $8,$8,$9
+	sh $8,\o($5)
+	.endr
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ four lanes
+%iter 1024
+%init li $7,1
+%init dsll $7,$7,63
+%init dsrl $10,$7,16
+%init or $7,$7,$10
+%init dsrl $10,$7,32
+%init or $7,$7,$10
+	.irp o,0,8
+	ld $8,\o($5)
+	ld $9,\o($6)
+	xor $8,$8,$7
+	xor $9,$9,$7
+	daddu $8,$8,$9
+	dsubu $8,$8,$7
+	xor $8,$8,$7
+	sd $8,\o($5)
+	.endr
+	addiu $5,$5,16
+	addiu $6,$6,16
+@ four lanes, 16 KB apart       # the same instructions: both arrays use the same sets of the cache
+%iter 1024
+%init li $7,1
+%init dsll $7,$7,63
+%init dsrl $10,$7,16
+%init or $7,$7,$10
+%init dsrl $10,$7,32
+%init or $7,$7,$10
+%init addiu $6,$5,16384-16
+	.irp o,0,8
+	ld $8,\o($5)
+	ld $9,\o($6)
+	xor $8,$8,$7
+	xor $9,$9,$7
+	daddu $8,$8,$9
+	dsubu $8,$8,$7
+	xor $8,$8,$7
+	sd $8,\o($5)
+	.endr
+	addiu $5,$5,16
+	addiu $6,$6,16

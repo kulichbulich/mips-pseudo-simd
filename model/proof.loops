@@ -1,0 +1,2895 @@
+# written by combos.py 120 13 proof moving
+@ proof 000
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $8,28($5)
+	or $8,$9,$2
+	sb $8,10($7)
+	sw $25,52($7)
+	sw $9,60($7)
+	sd $12,40($7)
+	lhu $15,32($6)
+	lwu $8,56($6)
+	lhu $9,22($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 001
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $9,$3,$15
+	lb $3,55($6)
+	addu $13,$2,$9
+	lb $25,52($6)
+	andi $3,$9,2
+	beq $3,$0,2f
+	nop
+	dsll $15,$9,1
+	dsubu $24,$11,$13
+	dsll $12,$8,1
+2:
+	andi $3,$24,1
+	beq $3,$0,2f
+	sll $15,$24,1
+	dsll $11,$2,15
+	dsubu $24,$14,$13
+2:
+	addu $8,$12,$8
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 002
+%setup random
+%iter 512
+%align 7
+%init li $7,24576
+%init addu $7,$7,$6
+	and $12,$3,$8
+	daddu $3,$3,$8
+	lw $2,36($5)
+	sll $2,$12,15
+	dsll $3,$8,15
+	lb $10,38($6)
+	xor $15,$2,$3
+	movz $8,$15,$3
+	sh $9,18($7)
+	daddu $25,$3,$10
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 003
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $15,$2,$2
+	dsubu $14,$8,$8
+	addu $2,$8,$8
+	or $8,$15,$24
+	ld $24,32($5)
+	dsubu $8,$8,$8
+	and $9,$8,$24
+	andi $3,$8,7
+	beq $3,$0,2f
+	nop
+	or $9,$9,$14
+	lwu $13,24($5)
+2:
+	dsrl $8,$13,1
+	xor $14,$9,$13
+	lbu $9,54($5)
+	andi $3,$9,1
+	bne $3,$0,2f
+	nop
+	lwu $14,52($6)
+2:
+	xor $2,$14,$14
+	dsrl $15,$11,1
+	dsll $3,$9,15
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 004
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $15,10($7)
+	daddu $14,$8,$2
+	lw $25,0($6)
+	sdl $13,29($7)
+	sdr $13,36($7)
+	ldl $3,36($5)
+	ldr $3,43($5)
+	andi $3,$10,2
+	bne $3,$0,2f
+	nop
+	sd $13,48($7)
+2:
+	or $12,$2,$13
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 005
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $12,$10,$14
+	sw $12,8($7)
+	lwu $8,8($6)
+	dsrl $25,$2,8
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 006
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $12,8($6)
+	sh $8,6($7)
+	dsrl $3,$25,16
+	addu $14,$12,$3
+	dsrl $3,$14,1
+	xor $10,$10,$3
+	xor $14,$15,$10
+	srl $11,$9,15
+	and $13,$13,$10
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 007
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	srl $12,$2,1
+	dsubu $25,$8,$3
+	or $3,$12,$15
+	srl $2,$12,16
+	sw $12,36($7)
+	xor $2,$25,$15
+	sd $2,56($7)
+	ld $14,0($5)
+	daddu $11,$2,$2
+	or $9,$12,$8
+	srl $12,$14,8
+	sh $9,26($7)
+	xor $12,$9,$12
+	srl $3,$8,16
+	andi $3,$12,1
+	beq $3,$0,2f
+	dsll $2,$12,16
+	sd $3,0($7)
+	dsubu $8,$13,$12
+	sb $3,37($7)
+2:
+	daddu $15,$3,$2
+	lbu $13,14($5)
+	lbu $12,22($5)
+	lbu $25,3($6)
+	lwu $13,40($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 008
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $14,$8,16
+	srl $9,$14,15
+	or $9,$8,$14
+	ld $8,32($5)
+	lh $9,34($5)
+	lw $8,52($6)
+	dsubu $2,$8,$8
+	sd $9,8($7)
+	andi $3,$2,1
+	bne $3,$0,2f
+	nop
+	lbu $13,2($6)
+	lhu $3,52($6)
+2:
+	sb $13,19($7)
+	or $10,$13,$3
+	lwu $12,24($6)
+	and $13,$10,$3
+	andi $3,$13,1
+	bne $3,$0,2f
+	nop
+	lb $24,15($6)
+	and $2,$2,$24
+2:
+	sd $24,16($7)
+	lh $2,46($5)
+	addu $14,$2,$2
+	dsrl $2,$2,8
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 009
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $14,32($5)
+	xor $25,$10,$3
+	lb $3,53($6)
+	sll $3,$3,16
+	daddu $3,$3,$25
+	and $12,$3,$3
+	and $12,$3,$12
+	dsll $11,$12,16
+	lhu $10,48($6)
+	lw $8,8($6)
+	lwu $15,0($6)
+	srl $8,$8,1
+	lwu $12,12($5)
+	xor $9,$12,$12
+	srl $25,$12,16
+	dsubu $11,$10,$9
+	lwu $11,32($5)
+	and $10,$8,$24
+	sw $11,20($7)
+	lh $12,44($6)
+	daddu $2,$8,$3
+	dsubu $25,$10,$2
+	or $15,$2,$12
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 010
+%setup random
+%iter 512
+%align 10
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$3,1
+	beq $3,$0,2f
+	dsubu $11,$3,$3
+	sh $8,52($7)
+	ld $10,48($5)
+2:
+	or $14,$8,$8
+	andi $3,$10,2
+	bne $3,$0,2f
+	nop
+	xor $15,$11,$10
+2:
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 011
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $24,$8,$8
+	lb $3,56($5)
+	dsubu $2,$8,$8
+	lhu $10,4($6)
+	sd $2,24($7)
+	sb $10,61($7)
+	lb $8,13($5)
+	lhu $14,2($5)
+	or $11,$8,$14
+	or $8,$8,$8
+	sh $9,58($7)
+	sd $14,8($7)
+	daddu $13,$14,$11
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 012
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $8,36($7)
+	or $8,$3,$8
+	or $8,$8,$8
+	sh $8,42($7)
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2
+@ proof 013
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	and $12,$8,$14
+	or $25,$2,$15
+	addu $13,$3,$25
+	lwu $8,52($5)
+	dsll $2,$25,16
+	and $24,$2,$13
+	lb $24,62($5)
+	lwu $25,32($5)
+	lwu $11,56($6)
+	addu $10,$11,$9
+	lhu $12,22($6)
+	lh $24,4($6)
+	srl $15,$24,1
+	lh $2,14($5)
+	lwu $13,12($5)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 014
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	movn $11,$3,$8
+	sll $25,$14,15
+	movz $9,$10,$8
+	and $14,$25,$8
+	lw $13,24($6)
+	dsubu $11,$11,$9
+	daddu $14,$3,$14
+	lw $24,0($6)
+	dsubu $11,$11,$13
+	lw $25,8($6)
+	xor $2,$14,$24
+	xor $2,$25,$11
+	dsubu $11,$2,$2
+	lh $10,18($6)
+	lw $8,44($5)
+	dsll $11,$13,1
+	sd $11,0($7)
+	and $9,$11,$25
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 015
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	lhu $15,28($5)
+	dsrl $25,$8,1
+	daddu $14,$14,$25
+	dsrl $12,$25,16
+	lh $10,16($5)
+	xor $14,$14,$13
+	and $9,$14,$12
+	lb $3,61($5)
+	sll $9,$9,8
+	dsubu $12,$8,$9
+	lhu $13,58($5)
+	dsrl $10,$8,15
+	lbu $3,22($5)
+	lhu $15,32($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 016
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	sw $13,44($7)
+	srl $11,$3,16
+	lwu $3,56($6)
+	lwu $15,56($6)
+	daddu $8,$2,$15
+	lhu $25,20($5)
+	or $15,$15,$15
+	dsll $9,$25,16
+	srl $11,$9,1
+	lb $3,47($6)
+	dsrl $9,$3,8
+	sll $25,$3,1
+	and $2,$3,$25
+	lw $12,20($6)
+	sw $25,56($7)
+	daddu $10,$24,$12
+	andi $3,$12,1
+	beq $3,$0,2f
+	nop
+	sll $13,$2,15
+	sll $14,$10,1
+2:
+	sh $15,40($7)
+	andi $3,$24,12
+	beq $3,$0,2f
+	and $13,$14,$10
+	srl $14,$14,8
+2:
+	sh $14,56($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 017
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	and $3,$15,$13
+	addu $13,$3,$9
+	lhu $13,12($5)
+	dsubu $11,$13,$25
+	ldl $24,33($5)
+	ldr $24,40($5)
+	or $12,$3,$24
+	sh $8,14($7)
+	daddu $14,$25,$25
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 018
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $8,$8,$24
+	sh $10,50($7)
+	daddu $12,$12,$10
+	dsll $15,$12,8
+	dsubu $25,$13,$8
+	andi $3,$15,2
+	beq $3,$0,2f
+	nop
+	dmult $8,$25
+	mflo $8
+2:
+	sll $3,$2,1
+	and $12,$3,$8
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 019
+%setup random
+%iter 512
+%align 7
+%init li $7,24576
+%init addu $7,$7,$6
+	lh $13,46($6)
+	andi $3,$3,1
+	bne $3,$0,2f
+	dsrl $12,$12,1
+	daddu $11,$8,$13
+2:
+	addu $14,$11,$12
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 020
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $12,60($6)
+	dsubu $8,$24,$3
+	or $8,$11,$12
+	or $8,$25,$8
+	lwu $2,44($6)
+	ldl $14,18($5)
+	ldr $14,25($5)
+	sb $10,36($7)
+	ldl $15,17($5)
+	ldr $15,24($5)
+	sdl $9,29($7)
+	sdr $9,36($7)
+	sd $13,8($7)
+	sdl $12,21($7)
+	sdr $12,28($7)
+	daddu $9,$11,$9
+	lh $24,18($5)
+	sdl $13,55($7)
+	sdr $13,62($7)
+	sb $15,34($7)
+	addu $10,$25,$15
+	andi $3,$9,7
+	bne $3,$0,2f
+	addu $24,$12,$24
+	and $13,$10,$24
+2:
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 021
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $2,$2,$2
+	dsubu $2,$3,$3
+	and $14,$8,$2
+	addu $8,$2,$14
+	or $8,$2,$14
+	andi $3,$8,1
+	beq $3,$0,2f
+	nop
+	daddu $8,$8,$3
+2:
+	dsubu $10,$8,$8
+	daddu $11,$8,$8
+	daddu $9,$11,$10
+	andi $3,$11,2
+	bne $3,$0,2f
+	nop
+	addu $8,$9,$10
+2:
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2
+@ proof 022
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $24,$24,$2
+	xor $12,$15,$13
+	daddu $14,$13,$24
+	and $25,$11,$8
+	xor $9,$2,$14
+	lh $8,14($6)
+	lb $10,39($5)
+	daddu $12,$8,$25
+	sd $3,40($7)
+	dsubu $25,$24,$11
+	and $11,$10,$3
+	ld $8,48($6)
+	andi $3,$9,7
+	beq $3,$0,2f
+	dsrl $10,$10,15
+	dsrl $24,$14,15
+	xor $2,$9,$13
+2:
+	andi $3,$13,12
+	beq $3,$0,2f
+	nop
+	xor $15,$24,$8
+	lh $24,62($6)
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 023
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $15,$8,$8
+	lh $15,22($5)
+	andi $3,$15,1
+	beq $3,$0,2f
+	nop
+	dsrl $14,$8,8
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 024
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $24,$8,$9
+	xor $11,$14,$8
+	sb $24,63($7)
+	srl $25,$8,16
+	xor $24,$8,$12
+	daddu $11,$11,$14
+	addu $10,$8,$25
+	addu $25,$8,$10
+	daddu $11,$13,$10
+	ld $9,24($5)
+	srl $9,$14,1
+	lh $15,10($5)
+	lbu $9,27($5)
+	sll $10,$15,15
+	srl $11,$3,15
+	lbu $24,17($5)
+	movz $14,$24,$11
+	or $8,$11,$10
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 025
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $9,$3,$8
+	srl $9,$13,8
+	or $24,$15,$9
+	and $11,$9,$24
+	sd $11,24($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 026
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$8,12
+	beq $3,$0,2f
+	dsrl $11,$8,16
+	sdl $8,38($7)
+	sdr $8,45($7)
+	sb $11,6($7)
+	ld $3,56($6)
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 027
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	ldl $9,47($5)
+	ldr $9,54($5)
+	andi $3,$9,7
+	beq $3,$0,2f
+	dsll $24,$3,1
+	lh $2,50($5)
+2:
+	ldl $3,36($5)
+	ldr $3,43($5)
+	addu $13,$24,$24
+	addu $24,$13,$2
+	andi $3,$24,2
+	bne $3,$0,2f
+	nop
+	srl $15,$13,15
+2:
+	sdl $24,33($7)
+	sdr $24,40($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 028
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $14,$9,$2
+	addu $2,$24,$24
+	daddu $10,$15,$13
+	and $13,$24,$8
+	or $25,$10,$12
+	andi $3,$10,7
+	bne $3,$0,2f
+	nop
+	dmult $2,$25
+	mflo $2
+	daddu $24,$12,$9
+	and $9,$12,$12
+2:
+	xor $24,$2,$2
+	xor $2,$8,$9
+	dsubu $14,$15,$25
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2
+@ proof 029
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $24,$2,$10
+	lhu $13,16($5)
+	xor $11,$2,$13
+	dsubu $11,$11,$10
+	lw $24,20($5)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 030
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	dsrl $8,$3,1
+	lbu $3,21($6)
+	lw $24,12($6)
+	or $11,$8,$3
+	dsubu $8,$3,$3
+	addu $12,$8,$13
+	daddu $25,$24,$8
+	dsubu $8,$8,$3
+	and $14,$8,$12
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 031
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $12,$8,1
+	daddu $8,$12,$8
+	sh $12,26($7)
+	lbu $2,46($6)
+	andi $3,$2,7
+	bne $3,$0,2f
+	nop
+	dsubu $10,$25,$2
+2:
+	sd $10,0($7)
+	or $12,$2,$2
+	sll $11,$25,15
+	lwu $15,28($5)
+	xor $3,$11,$11
+	andi $3,$15,1
+	beq $3,$0,2f
+	dsll $14,$11,16
+	dsubu $10,$14,$3
+	dsubu $9,$13,$10
+2:
+	addu $14,$8,$15
+	sw $9,36($7)
+	lb $25,21($6)
+	lhu $15,10($6)
+	lb $11,60($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 032
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	and $9,$9,$10
+	lbu $13,0($6)
+	lh $15,28($6)
+	lbu $11,38($6)
+	daddu $15,$8,$2
+	daddu $12,$14,$13
+	xor $10,$15,$3
+	lw $12,56($5)
+	dsll $11,$14,8
+	dsrl $2,$14,1
+	or $24,$2,$2
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 033
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	movz $9,$8,$8
+	sw $3,12($7)
+	ld $9,40($6)
+	and $2,$15,$13
+	srl $13,$25,15
+	srl $8,$25,1
+	xor $12,$9,$8
+	and $13,$12,$8
+	dsubu $10,$12,$25
+	or $9,$8,$3
+	addu $9,$12,$3
+	daddu $11,$8,$10
+	sd $15,0($7)
+	ld $13,40($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 034
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	or $11,$2,$8
+	daddu $11,$11,$3
+	addu $13,$8,$8
+	andi $3,$11,12
+	beq $3,$0,2f
+	sll $2,$13,15
+	or $2,$2,$2
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 035
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	sb $24,43($7)
+	srl $14,$24,8
+	movn $24,$15,$3
+	and $15,$13,$8
+	lwu $9,0($6)
+	movn $11,$3,$25
+	srl $8,$15,16
+	movn $3,$2,$9
+	daddu $13,$14,$2
+	srl $12,$8,8
+	movn $13,$8,$9
+	daddu $14,$11,$12
+	and $15,$15,$13
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 036
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $3,$25,16
+	dsll $8,$10,8
+	sd $8,56($7)
+	dsll $12,$11,8
+	xor $12,$12,$14
+	lh $14,2($6)
+	movn $11,$14,$3
+	dsll $12,$24,15
+	sh $25,34($7)
+	sb $14,46($7)
+	sd $11,0($7)
+	dsrl $14,$11,8
+	dsubu $12,$8,$15
+	or $25,$13,$8
+	lb $11,52($5)
+	ld $24,56($5)
+	addu $10,$25,$11
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 037
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	or $11,$3,$2
+	xor $24,$14,$8
+	sb $11,25($7)
+	or $25,$8,$8
+	and $12,$11,$11
+	dsrl $11,$25,16
+	or $12,$11,$25
+	addu $10,$12,$8
+	xor $15,$11,$11
+	sb $10,49($7)
+	daddu $15,$15,$10
+	dsrl $8,$15,8
+	xor $3,$15,$8
+	or $2,$14,$8
+	sw $2,0($7)
+	sd $8,32($7)
+	sll $3,$8,15
+	lw $10,16($5)
+	or $2,$2,$3
+	ld $15,40($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 038
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $11,40($5)
+	srl $11,$10,8
+	sb $8,37($7)
+	andi $3,$15,7
+	bne $3,$0,2f
+	nop
+	ld $8,24($6)
+	or $13,$2,$11
+	and $24,$15,$8
+2:
+	addu $10,$9,$25
+	lb $2,20($6)
+	daddu $14,$2,$10
+	andi $3,$13,12
+	beq $3,$0,2f
+	addu $2,$14,$2
+	and $25,$11,$10
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 039
+%setup random
+%iter 512
+%align 7
+%init li $7,24576
+%init addu $7,$7,$6
+	lwu $25,28($5)
+	movn $10,$9,$25
+	ld $2,0($5)
+	srl $10,$25,16
+	lbu $14,5($6)
+	lh $12,54($5)
+	lb $10,58($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 040
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $10,6($6)
+	lw $24,24($5)
+	lbu $15,36($6)
+	and $24,$24,$15
+	and $2,$15,$11
+	dsll $14,$24,15
+	srl $13,$14,15
+	lhu $15,58($5)
+	lw $9,8($6)
+	lb $2,6($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 041
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $3,$9,1
+	sw $10,40($7)
+	and $10,$3,$10
+	sh $3,36($7)
+	sh $12,16($7)
+	ld $10,24($5)
+	lbu $11,22($5)
+	sw $10,8($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 042
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $2,$2,15
+	sh $8,54($7)
+	sb $2,29($7)
+	dsubu $14,$3,$3
+	and $11,$14,$8
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 043
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $11,$8,$11
+	dsll $2,$13,1
+	dsrl $11,$2,15
+	and $3,$25,$14
+	dsrl $3,$8,15
+	movn $13,$11,$15
+	addu $8,$14,$25
+	dsubu $8,$3,$14
+	lbu $2,50($5)
+	lw $15,16($6)
+	sd $25,40($7)
+	lb $12,37($6)
+	lb $14,44($5)
+	dsubu $13,$15,$12
+	addu $24,$10,$12
+	sh $12,22($7)
+	xor $25,$11,$12
+	lb $15,63($6)
+	xor $3,$14,$14
+	dsubu $3,$25,$14
+	ld $3,0($5)
+	movn $13,$25,$25
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 044
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $14,$3,$3
+	movn $14,$3,$3
+	lb $11,31($5)
+	sll $10,$11,15
+	xor $10,$10,$9
+	lwu $3,20($5)
+	and $8,$10,$10
+	sb $8,35($7)
+	xor $12,$13,$8
+	and $12,$25,$3
+	lhu $24,30($5)
+	dsrl $25,$3,8
+	lh $25,38($6)
+	daddu $12,$2,$25
+	movz $8,$9,$25
+	sll $3,$25,8
+	or $12,$9,$12
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 045
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	lh $15,28($6)
+	lh $13,14($5)
+	xor $2,$12,$3
+	lbu $11,41($6)
+	lw $24,0($5)
+	or $24,$24,$2
+	and $9,$8,$9
+	sb $24,54($7)
+	addu $12,$9,$24
+	or $14,$12,$9
+	ld $9,8($6)
+	srl $12,$25,15
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 046
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $3,$9,$2
+	or $9,$2,$11
+	addu $9,$8,$24
+	ld $15,0($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 047
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $25,20($6)
+	sll $11,$24,16
+	andi $3,$8,1
+	bne $3,$0,2f
+	nop
+	or $24,$11,$25
+	dsll $2,$11,1
+	sw $9,32($7)
+2:
+	lbu $2,49($5)
+	dsrl $15,$2,15
+	sll $14,$2,15
+	dsubu $2,$2,$9
+	lbu $3,47($6)
+	daddu $8,$14,$2
+	andi $3,$11,1
+	beq $3,$0,2f
+	xor $15,$25,$15
+	addu $12,$9,$12
+	lw $8,20($5)
+	dsubu $12,$8,$3
+2:
+	daddu $8,$8,$12
+	daddu $24,$9,$8
+	dsubu $13,$12,$8
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 048
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	and $3,$2,$11
+	daddu $2,$13,$8
+	andi $3,$3,1
+	bne $3,$0,2f
+	dsrl $3,$2,1
+	lb $8,38($5)
+2:
+	lwu $14,56($5)
+	or $10,$8,$2
+	or $13,$25,$10
+	dsubu $13,$10,$3
+	dsubu $24,$13,$3
+	xor $12,$2,$12
+	andi $3,$12,12
+	bne $3,$0,2f
+	nop
+	dsll $10,$12,8
+2:
+	srl $24,$10,1
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 049
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $10,40($6)
+	sll $9,$12,1
+	ld $11,48($6)
+	xor $11,$10,$24
+	lw $2,52($6)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 050
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $2,$2,$3
+	lhu $25,32($5)
+	ldl $8,44($5)
+	ldr $8,51($5)
+	and $13,$8,$8
+	sdl $24,28($7)
+	sdr $24,35($7)
+	ld $15,56($6)
+	dsubu $24,$13,$15
+	daddu $12,$15,$15
+	daddu $13,$10,$12
+	andi $3,$10,1
+	bne $3,$0,2f
+	nop
+	lh $8,28($5)
+2:
+	lb $14,6($5)
+	sdl $3,38($7)
+	sdr $3,45($7)
+	addu $13,$8,$3
+	sdl $13,29($7)
+	sdr $13,36($7)
+	daddu $3,$10,$8
+	dsubu $10,$2,$3
+	srl $24,$3,15
+	lhu $12,26($5)
+	addu $24,$10,$8
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 051
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $13,$3,16
+	daddu $11,$13,$13
+	lhu $2,46($6)
+	and $3,$11,$13
+	or $24,$3,$2
+	daddu $11,$3,$2
+	and $8,$11,$3
+	xor $25,$24,$24
+	daddu $13,$11,$8
+	lw $15,56($5)
+	and $3,$15,$15
+	sll $3,$3,15
+	lb $24,59($6)
+	daddu $15,$3,$24
+	lbu $12,13($6)
+	ld $25,0($5)
+	ld $8,16($6)
+	lh $11,36($6)
+	lbu $14,14($6)
+	xor $14,$8,$11
+	addu $11,$11,$11
+	dsubu $11,$14,$11
+	dsubu $2,$11,$24
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 052
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	sd $25,24($7)
+	and $12,$3,$2
+	srl $11,$8,15
+	lbu $9,3($5)
+	andi $3,$9,1
+	beq $3,$0,2f
+	nop
+2:
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 053
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $11,$24,1
+	xor $2,$14,$25
+	dsubu $2,$8,$14
+	sw $2,32($7)
+	lhu $10,48($5)
+	dsubu $10,$10,$2
+	lhu $14,58($6)
+	lb $12,49($5)
+	sb $2,51($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 054
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $12,$14,$11
+	sw $12,4($7)
+	sw $11,40($7)
+	dsll $9,$13,16
+	lw $9,48($5)
+	dsrl $15,$9,1
+	sh $3,62($7)
+	dsrl $2,$11,8
+	sh $2,8($7)
+	dsubu $25,$15,$24
+	ld $11,24($6)
+	daddu $10,$15,$10
+	ld $15,56($6)
+	sb $8,51($7)
+	dsubu $2,$15,$8
+	lw $14,24($6)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 055
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $24,39($5)
+	dsubu $15,$8,$24
+	dsubu $24,$8,$3
+	sw $15,16($7)
+	lbu $15,19($6)
+	dmult $15,$9
+	mflo $9
+	dsrl $9,$9,16
+	lwu $2,8($6)
+	dsll $11,$9,1
+	dsubu $14,$11,$12
+	andi $3,$2,12
+	beq $3,$0,2f
+	srl $9,$2,8
+	addu $25,$13,$8
+2:
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 056
+%setup random
+%iter 512
+%align 10
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $8,0($5)
+	lbu $8,38($6)
+	sd $15,48($7)
+	and $3,$14,$12
+	lwu $8,4($5)
+	lb $12,58($5)
+	lwu $12,48($5)
+	sd $12,0($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 057
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	sw $10,56($7)
+	lb $11,5($6)
+	sll $3,$3,15
+	srl $10,$8,15
+	dsll $14,$14,8
+	movn $11,$25,$10
+	daddu $24,$8,$11
+	lb $13,55($6)
+	dsrl $8,$12,8
+	movz $9,$15,$13
+	or $12,$8,$3
+	dsll $25,$10,16
+	and $24,$12,$2
+	daddu $12,$14,$3
+	sb $25,16($7)
+	lb $13,30($6)
+	ld $10,40($6)
+	movn $2,$8,$13
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 058
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $2,35($5)
+	lb $8,31($5)
+	and $13,$2,$8
+	dsrl $2,$8,8
+	addiu $5,$5,1
+	addiu $6,$6,1
+	addiu $7,$7,1
+@ proof 059
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $13,$3,15
+	lwu $11,24($5)
+	lh $15,22($5)
+	sh $15,26($7)
+	lbu $12,48($6)
+	srl $13,$11,1
+	or $9,$12,$13
+	sll $25,$3,15
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 060
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $9,56($5)
+	addu $14,$9,$14
+	and $14,$8,$8
+	ld $24,0($6)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 061
+%setup random
+%iter 512
+%align 10
+%init li $7,24576
+%init addu $7,$7,$6
+	sdl $10,21($7)
+	sdr $10,28($7)
+	andi $3,$2,7
+	beq $3,$0,2f
+	nop
+	sh $15,44($7)
+2:
+	andi $3,$24,2
+	bne $3,$0,2f
+	dsrl $25,$3,15
+	dsll $12,$24,16
+	addu $10,$24,$8
+	xor $12,$9,$8
+2:
+	ldl $24,5($5)
+	ldr $24,12($5)
+	lw $2,52($5)
+	dsubu $9,$2,$13
+	andi $3,$2,2
+	bne $3,$0,2f
+	nop
+	ldl $9,43($5)
+	ldr $9,50($5)
+	and $10,$14,$9
+2:
+	xor $10,$9,$24
+	or $3,$8,$10
+	andi $3,$10,2
+	beq $3,$0,2f
+	nop
+	addu $12,$3,$10
+2:
+	ldl $10,26($5)
+	ldr $10,33($5)
+	lh $8,4($6)
+	ld $14,0($6)
+	addu $2,$3,$24
+	and $24,$10,$10
+	daddu $24,$14,$24
+	lhu $25,6($5)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 062
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $13,$3,$3
+	ldl $2,46($5)
+	ldr $2,53($5)
+	sdl $8,6($7)
+	sdr $8,13($7)
+	and $9,$2,$11
+	dsll $12,$8,15
+	dsubu $2,$9,$9
+	daddu $10,$12,$9
+	srl $24,$10,15
+	sb $2,51($7)
+	and $14,$2,$14
+	sdl $10,1($7)
+	sdr $10,8($7)
+	andi $3,$13,7
+	bne $3,$0,2f
+	nop
+	sw $14,4($7)
+	sdl $10,6($7)
+	sdr $10,13($7)
+	lbu $25,25($5)
+2:
+	ldl $15,1($5)
+	ldr $15,8($5)
+	lhu $24,48($5)
+	and $3,$25,$24
+	andi $3,$3,2
+	beq $3,$0,2f
+	nop
+	daddu $12,$9,$24
+2:
+	srl $2,$24,8
+	and $2,$2,$12
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 063
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $9,54($5)
+	lbu $3,6($5)
+	dsubu $25,$3,$8
+	sll $13,$3,8
+	srl $8,$13,8
+	dsubu $14,$8,$25
+	sd $14,40($7)
+	dsll $2,$14,8
+	dsrl $12,$8,16
+	sb $12,59($7)
+	lwu $3,0($5)
+	and $3,$2,$2
+	sll $10,$3,15
+	sh $3,44($7)
+	sb $3,34($7)
+	sb $10,30($7)
+	xor $9,$3,$3
+	addu $12,$3,$9
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 064
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $24,$3,$3
+	addu $3,$8,$3
+	andi $3,$3,12
+	beq $3,$0,2f
+	sll $9,$3,16
+	dsubu $15,$9,$24
+	sd $3,32($7)
+2:
+	andi $3,$3,2
+	bne $3,$0,2f
+	nop
+	sb $15,58($7)
+2:
+	or $2,$25,$9
+	dsll $8,$2,15
+	dsll $9,$12,8
+	dsll $15,$2,16
+	ld $13,8($6)
+	andi $3,$15,7
+	bne $3,$0,2f
+	xor $15,$13,$15
+	lh $2,60($5)
+	sb $25,14($7)
+	dsubu $8,$15,$12
+2:
+	or $12,$2,$2
+	daddu $12,$13,$8
+	dsrl $3,$12,16
+	srl $2,$12,8
+	dsubu $25,$3,$2
+	daddu $12,$3,$25
+	or $9,$2,$25
+	lbu $15,14($5)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 065
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	and $10,$8,$2
+	sd $11,16($7)
+	and $3,$9,$8
+	lhu $25,18($5)
+	addu $2,$9,$3
+	or $8,$13,$25
+	dsubu $10,$25,$2
+	daddu $9,$2,$2
+	addu $14,$8,$25
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 066
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	ld $11,48($5)
+	xor $24,$9,$8
+	xor $8,$12,$8
+	daddu $3,$3,$15
+	addu $12,$3,$15
+	sll $3,$9,8
+	dsll $14,$3,8
+	xor $2,$11,$24
+	dsll $12,$15,16
+	sh $11,24($7)
+	lbu $12,36($6)
+	sh $8,38($7)
+	daddu $14,$12,$3
+	lb $11,41($6)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 067
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	dsrl $13,$2,8
+	lb $15,10($6)
+	lbu $10,43($5)
+	xor $9,$12,$15
+	xor $3,$9,$9
+	sh $10,6($7)
+	sh $13,54($7)
+	daddu $9,$10,$24
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 068
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	lh $13,54($5)
+	sb $13,32($7)
+	sll $12,$3,15
+	ld $13,24($5)
+	dsll $14,$9,8
+	dsll $3,$2,1
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 069
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	lw $9,36($5)
+	sw $9,56($7)
+	and $2,$15,$10
+	and $12,$2,$8
+	sw $2,40($7)
+	lhu $13,46($5)
+	lhu $11,0($5)
+	addu $11,$12,$12
+	or $10,$8,$3
+	xor $14,$11,$10
+	sd $14,16($7)
+	andi $3,$10,2
+	bne $3,$0,2f
+	nop
+	xor $15,$10,$14
+	sb $11,56($7)
+	and $25,$8,$10
+2:
+	lh $9,2($5)
+	dsubu $12,$15,$13
+	lbu $8,62($6)
+	sll $3,$9,8
+	dmult $2,$8
+	mflo $12
+	addu $10,$3,$13
+	or $10,$3,$10
+	and $15,$10,$10
+	or $9,$10,$10
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 070
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $25,$2,8
+	dsubu $13,$9,$10
+	dsrl $25,$15,16
+	and $9,$14,$25
+	lb $12,56($6)
+	and $10,$2,$12
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 071
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $8,$14,$24
+	addu $8,$14,$2
+	lbu $9,3($6)
+	daddu $25,$2,$8
+	sll $14,$3,16
+	andi $3,$14,1
+	beq $3,$0,2f
+	srl $24,$14,15
+	xor $15,$10,$24
+2:
+	or $24,$2,$3
+	daddu $24,$2,$9
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 072
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $11,$25,$15
+	movz $11,$10,$3
+	addu $2,$8,$11
+	ld $14,0($6)
+	movz $14,$10,$8
+	lh $24,50($6)
+	xor $12,$11,$14
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 073
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	or $12,$14,$10
+	lhu $12,0($6)
+	ld $25,48($6)
+	lw $25,24($5)
+	srl $10,$25,15
+	srl $25,$2,15
+	lhu $9,18($5)
+	dsubu $3,$9,$2
+	xor $24,$14,$10
+	dsubu $9,$11,$11
+	lb $10,4($6)
+	or $13,$10,$3
+	dsll $10,$13,16
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 074
+%setup random
+%iter 512
+%align 13
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $8,$3,$14
+	sb $13,51($7)
+	srl $24,$8,16
+	sw $24,36($7)
+	lw $9,40($6)
+	lwu $24,24($6)
+	dsrl $10,$3,8
+	dsubu $3,$24,$10
+	sll $3,$3,1
+	daddu $8,$3,$10
+	and $9,$2,$3
+	lbu $13,36($6)
+	sll $11,$9,1
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 075
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$8,1
+	bne $3,$0,2f
+	dsll $14,$2,16
+	srl $3,$14,16
+	sh $14,2($7)
+	and $8,$3,$3
+2:
+	dsll $15,$14,8
+	or $9,$15,$15
+	dsubu $13,$9,$8
+	xor $12,$9,$2
+	xor $11,$13,$9
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 076
+%setup random
+%iter 512
+%align 10
+%init li $7,24576
+%init addu $7,$7,$6
+	or $11,$2,$2
+	ld $2,40($6)
+	dsrl $15,$11,15
+	andi $3,$15,12
+	beq $3,$0,2f
+	sll $24,$10,16
+	xor $13,$24,$2
+	or $15,$24,$13
+2:
+	dsubu $25,$24,$13
+	sb $13,14($7)
+	sb $15,16($7)
+	addu $8,$13,$25
+	sd $15,0($7)
+	daddu $14,$25,$8
+	or $12,$8,$14
+	andi $3,$14,1
+	beq $3,$0,2f
+	dsubu $8,$13,$14
+	lbu $14,43($6)
+2:
+	andi $3,$12,7
+	bne $3,$0,2f
+	nop
+	or $3,$12,$12
+	and $25,$14,$8
+	lhu $15,0($5)
+2:
+	dsubu $2,$24,$3
+	lw $9,48($5)
+	andi $3,$15,1
+	bne $3,$0,2f
+	nop
+	and $8,$15,$14
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 077
+%setup random
+%iter 512
+%align 7
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $10,$8,$25
+	lh $3,14($6)
+	sb $25,39($7)
+	lb $8,13($5)
+	lbu $13,26($5)
+	dsll $12,$8,16
+	lwu $2,20($5)
+	lwu $15,44($5)
+	sd $12,8($7)
+	xor $25,$15,$25
+	xor $11,$12,$2
+	dsubu $12,$11,$15
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 078
+%setup random
+%iter 512
+%align 12
+%init li $7,24576
+%init addu $7,$7,$6
+	or $10,$3,$24
+	daddu $9,$14,$15
+	sd $3,48($7)
+	lw $11,20($6)
+	movz $11,$13,$2
+	daddu $12,$11,$3
+	daddu $13,$2,$25
+	daddu $25,$10,$3
+	sd $8,56($7)
+	lw $3,0($5)
+	and $10,$3,$15
+	dsrl $8,$25,1
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 079
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $15,33($5)
+	lhu $24,0($5)
+	sw $15,40($7)
+	lhu $12,44($6)
+	sd $12,8($7)
+	srl $14,$15,8
+	sll $12,$12,1
+	addu $9,$12,$24
+	sll $9,$14,16
+	lhu $24,10($6)
+	sb $9,34($7)
+	or $9,$9,$14
+	sh $24,60($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 080
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $25,43($5)
+	and $12,$3,$25
+	and $12,$8,$3
+	dsll $13,$8,16
+	lw $12,44($6)
+	or $15,$25,$25
+	and $15,$10,$13
+	srl $24,$8,16
+	daddu $11,$9,$14
+	dsll $13,$15,8
+	dsrl $25,$14,16
+	or $10,$13,$25
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 081
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	lhu $12,40($6)
+	addu $10,$3,$2
+	lh $12,62($6)
+	dsrl $12,$24,8
+	xor $9,$3,$12
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2
+@ proof 082
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	lw $9,36($5)
+	sb $24,51($7)
+	ldl $14,44($5)
+	ldr $14,51($5)
+	daddu $10,$13,$11
+	sdl $15,54($7)
+	sdr $15,61($7)
+	xor $15,$9,$10
+	ldl $10,18($5)
+	ldr $10,25($5)
+	addu $12,$10,$10
+	lbu $24,54($5)
+	sdl $24,47($7)
+	sdr $24,54($7)
+	xor $11,$2,$12
+	and $15,$2,$24
+	dsubu $13,$24,$8
+	sb $10,21($7)
+	andi $3,$15,12
+	beq $3,$0,2f
+	srl $3,$15,15
+	sll $12,$2,8
+	or $9,$3,$8
+	ld $24,32($6)
+2:
+	ldl $8,39($5)
+	ldr $8,46($5)
+	or $10,$8,$8
+	lw $11,4($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 083
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $14,$10,$3
+	and $9,$8,$14
+	xor $2,$13,$14
+	or $2,$2,$2
+	sll $2,$9,16
+	xor $15,$2,$10
+	and $14,$24,$2
+	daddu $25,$14,$25
+	srl $10,$11,8
+	sll $8,$25,8
+	dsubu $12,$25,$9
+	dsubu $15,$12,$12
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2
+@ proof 084
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $8,42($7)
+	and $25,$2,$3
+	dsrl $15,$8,1
+	daddu $14,$25,$24
+	daddu $12,$9,$8
+	sh $12,52($7)
+	lhu $2,8($6)
+	dsubu $24,$8,$15
+	dsll $3,$11,8
+	or $13,$24,$13
+	xor $24,$15,$13
+	and $24,$13,$10
+	srl $2,$10,16
+	addu $12,$13,$12
+	daddu $3,$9,$15
+	dsubu $10,$3,$3
+	dsubu $3,$9,$3
+	xor $14,$10,$24
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 085
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	sb $2,24($7)
+	and $8,$8,$2
+	dsubu $12,$15,$8
+	lb $8,52($5)
+	sb $8,34($7)
+	and $11,$8,$9
+	or $15,$10,$11
+	sb $12,47($7)
+	ld $12,16($6)
+	sh $24,12($7)
+	ldl $2,42($5)
+	ldr $2,49($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 086
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	movn $25,$2,$8
+	or $2,$12,$25
+	lh $3,54($5)
+	lw $8,0($6)
+	lwu $25,28($6)
+	dsubu $15,$3,$24
+	movn $11,$24,$15
+	daddu $3,$11,$14
+	xor $12,$15,$3
+	lwu $13,44($6)
+	srl $11,$24,8
+	srl $12,$15,8
+	or $24,$12,$13
+	or $10,$12,$12
+	addu $8,$3,$24
+	addu $15,$12,$24
+	srl $24,$2,16
+	daddu $25,$8,$25
+	ld $10,0($6)
+	dsubu $2,$10,$25
+	dsrl $3,$2,8
+	sb $2,42($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 087
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $8,57($5)
+	lw $3,44($5)
+	dsubu $10,$24,$12
+	dsrl $11,$10,16
+	srl $8,$10,15
+	lw $8,28($5)
+	and $12,$24,$11
+	addu $9,$12,$12
+	lb $10,5($5)
+	xor $11,$12,$2
+	or $25,$10,$13
+	and $24,$25,$25
+	lw $11,52($5)
+	srl $14,$10,1
+	daddu $14,$2,$11
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 088
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $8,$2,$12
+	or $15,$8,$11
+	daddu $14,$12,$11
+	andi $3,$8,2
+	beq $3,$0,2f
+	or $11,$14,$10
+	ldl $12,37($5)
+	ldr $12,44($5)
+	sdl $8,45($7)
+	sdr $8,52($7)
+2:
+	addu $13,$14,$3
+	sdl $13,9($7)
+	sdr $13,16($7)
+	lb $2,0($6)
+	addu $14,$24,$13
+	xor $14,$14,$3
+	ldl $2,55($5)
+	ldr $2,62($5)
+	lh $24,6($6)
+	sb $2,9($7)
+	daddu $2,$9,$24
+	xor $3,$8,$2
+	andi $3,$24,12
+	beq $3,$0,2f
+	nop
+	ldl $15,2($5)
+	ldr $15,9($5)
+2:
+	ldl $25,9($5)
+	ldr $25,16($5)
+	andi $3,$3,7
+	beq $3,$0,2f
+	srl $12,$3,8
+2:
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 089
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $9,15($6)
+	daddu $10,$9,$13
+	sd $10,8($7)
+	lbu $24,58($6)
+	srl $2,$8,8
+	andi $3,$24,2
+	bne $3,$0,2f
+	xor $15,$2,$2
+	and $13,$24,$2
+	lbu $24,21($5)
+2:
+	sw $13,20($7)
+	srl $25,$13,1
+	srl $2,$24,1
+	sll $25,$24,1
+	or $14,$2,$3
+	dsubu $11,$25,$25
+	dsrl $8,$24,16
+	lb $15,14($5)
+	andi $3,$24,12
+	bne $3,$0,2f
+	dsll $12,$8,16
+	sw $12,12($7)
+	lw $12,56($5)
+	dsubu $11,$15,$13
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 090
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $14,$24,$2
+	sll $9,$8,1
+	xor $25,$14,$13
+	xor $14,$14,$14
+	lhu $14,36($5)
+	lb $2,20($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 091
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	dsrl $3,$15,1
+	srl $9,$3,1
+	dsubu $24,$2,$9
+	sd $13,32($7)
+	dsubu $14,$9,$24
+	lh $12,48($6)
+	lbu $15,9($5)
+	lb $24,51($5)
+	dsrl $12,$12,15
+	daddu $14,$15,$25
+	lb $14,15($6)
+	sb $10,56($7)
+	lh $10,8($6)
+	and $10,$12,$3
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 092
+%setup random
+%iter 512
+%align 14
+%init li $7,24576
+%init addu $7,$7,$6
+	or $25,$3,$2
+	and $24,$8,$3
+	lbu $3,19($6)
+	sll $24,$25,8
+	dsll $3,$3,16
+	daddu $10,$3,$3
+	dsubu $11,$9,$2
+	lh $2,42($5)
+	lw $12,20($6)
+	sw $2,48($7)
+	sb $10,0($7)
+	or $3,$13,$12
+	sh $25,48($7)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 093
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	dmult $8,$10
+	mflo $8
+	dsrl $2,$3,16
+	sll $2,$8,8
+	dsrl $14,$8,15
+	daddu $10,$13,$14
+	sd $14,8($7)
+	dsubu $11,$3,$10
+	dsubu $2,$10,$10
+	lb $8,29($5)
+	dsll $25,$11,16
+	srl $12,$25,16
+	dsubu $11,$8,$8
+	dsrl $13,$12,8
+	lbu $10,23($6)
+	daddu $9,$11,$2
+	xor $14,$10,$13
+	dmult $9,$10
+	mflo $24
+	addu $13,$9,$24
+	dmult $14,$2
+	mflo $14
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 094
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	sh $13,14($7)
+	addu $3,$14,$3
+	lb $11,15($6)
+	lb $10,34($6)
+	dsrl $2,$11,15
+	addu $24,$13,$10
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 095
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	lh $14,12($6)
+	sll $10,$14,8
+	addu $11,$2,$8
+	dsubu $25,$14,$11
+	lw $25,20($5)
+	daddu $14,$25,$25
+	dsubu $13,$25,$14
+	lw $9,44($5)
+	xor $25,$13,$13
+	lb $8,38($6)
+	sh $25,18($7)
+	and $12,$25,$8
+	lbu $10,11($5)
+	addu $9,$10,$12
+	or $2,$10,$12
+	dsrl $13,$9,15
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 096
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $11,$2,$8
+	dsll $2,$14,15
+	sd $11,16($7)
+	sw $8,12($7)
+	daddu $8,$11,$11
+	sh $3,40($7)
+	dsubu $25,$2,$2
+	sh $25,8($7)
+	addu $14,$25,$2
+	xor $14,$14,$14
+	and $8,$2,$10
+	lhu $3,56($6)
+	sh $11,2($7)
+	xor $12,$3,$8
+	xor $13,$8,$12
+	lwu $13,36($5)
+	and $2,$13,$13
+	and $14,$13,$13
+	sw $2,28($7)
+	sw $2,0($7)
+	dsll $11,$13,15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 097
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $13,$3,$3
+	lbu $10,20($6)
+	addu $13,$10,$15
+	lbu $8,12($6)
+	dsrl $3,$8,15
+	addu $2,$3,$8
+	movn $13,$2,$3
+	lhu $8,62($5)
+	and $12,$13,$8
+	srl $3,$13,8
+	lhu $15,18($5)
+	lhu $15,42($5)
+	addu $12,$15,$15
+	xor $11,$15,$15
+	xor $8,$12,$15
+	dsubu $15,$12,$8
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 098
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $15,51($5)
+	xor $25,$3,$15
+	ld $8,16($5)
+	lwu $12,12($5)
+	lhu $2,42($6)
+	sw $12,52($7)
+	lh $13,14($5)
+	addu $24,$12,$13
+	lwu $12,60($6)
+	lwu $14,48($6)
+	sw $12,36($7)
+	sh $12,28($7)
+	addu $10,$25,$14
+	lw $3,56($6)
+	dsll $13,$14,15
+	daddu $11,$3,$13
+	sb $3,45($7)
+	lhu $8,22($5)
+	lb $12,7($5)
+	addu $2,$12,$11
+	dsubu $24,$13,$8
+	xor $2,$12,$24
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 099
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $10,$3,$8
+	or $15,$15,$10
+	or $9,$10,$10
+	and $24,$15,$2
+	dsll $13,$9,16
+	xor $11,$13,$15
+	xor $25,$24,$13
+	lbu $24,52($5)
+	lb $12,50($5)
+	xor $24,$24,$12
+	dsubu $13,$12,$12
+	dsubu $2,$13,$13
+	xor $9,$10,$9
+	sw $2,56($7)
+	addu $3,$9,$13
+	srl $11,$9,15
+	daddu $2,$9,$9
+	sll $8,$3,1
+	dsrl $13,$8,8
+	sll $11,$2,8
+	lw $2,24($6)
+	addu $14,$11,$11
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 100
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $14,$12,15
+	sd $9,0($7)
+	xor $3,$25,$8
+	and $14,$14,$15
+	daddu $12,$14,$14
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 101
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$2,12
+	beq $3,$0,2f
+	and $2,$8,$3
+	ld $2,8($6)
+2:
+	lhu $15,40($5)
+	dsubu $10,$15,$2
+	addu $8,$10,$2
+	or $8,$13,$24
+	dmult $15,$8
+	mflo $25
+	xor $15,$8,$13
+	lw $11,52($5)
+	dsll $14,$25,1
+	dsubu $25,$25,$25
+	lb $12,31($6)
+	ld $12,48($6)
+	sh $9,28($7)
+	dsll $11,$9,16
+	andi $3,$11,12
+	beq $3,$0,2f
+	dsrl $25,$12,15
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 102
+%setup random
+%iter 512
+%align 1
+%init li $7,24576
+%init addu $7,$7,$6
+	and $8,$8,$25
+	dsll $25,$13,16
+	dsll $10,$9,1
+	sb $25,53($7)
+	xor $2,$25,$8
+	lbu $25,43($6)
+	sh $13,26($7)
+	ld $24,56($6)
+	sh $3,10($7)
+	sll $12,$2,8
+	daddu $14,$25,$12
+	sh $15,26($7)
+	lwu $2,36($6)
+	or $25,$14,$12
+	dsll $9,$25,1
+	lwu $2,28($6)
+	dsubu $24,$25,$13
+	addu $2,$15,$14
+	sb $2,57($7)
+	xor $8,$2,$2
+	and $13,$8,$10
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 103
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	sll $2,$3,15
+	or $11,$3,$2
+	daddu $9,$8,$8
+	sd $2,16($7)
+	lwu $12,12($5)
+	dsll $24,$3,15
+	dsll $14,$13,1
+	or $11,$15,$24
+	andi $3,$14,1
+	bne $3,$0,2f
+	sll $12,$24,1
+	and $15,$11,$14
+	dsll $13,$10,16
+2:
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 104
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	lbu $12,53($6)
+	lhu $10,0($6)
+	dsubu $8,$10,$10
+	sb $24,18($7)
+	lh $13,62($6)
+	dsubu $3,$2,$13
+	sd $3,0($7)
+	ld $8,0($5)
+	srl $10,$12,15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 105
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	daddu $24,$13,$3
+	sw $25,12($7)
+	lb $3,42($5)
+	srl $24,$8,8
+	or $14,$3,$24
+	srl $15,$3,16
+	sd $24,0($7)
+	daddu $12,$24,$14
+	addu $2,$15,$12
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 106
+%setup random
+%iter 512
+%align 6
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $25,$8,$11
+	dsll $13,$25,8
+	dsubu $10,$25,$13
+	or $25,$13,$13
+	or $3,$13,$10
+	lb $15,13($5)
+	sll $11,$15,16
+	dsll $12,$15,1
+	srl $13,$12,16
+	andi $3,$13,7
+	bne $3,$0,2f
+	nop
+	dsubu $3,$11,$12
+2:
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 107
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	lb $24,50($5)
+	sll $3,$24,8
+	daddu $12,$24,$15
+	dsrl $14,$9,15
+	sll $15,$10,15
+	srl $3,$15,8
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 108
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	dsubu $3,$2,$14
+	dsrl $3,$24,1
+	sw $13,0($7)
+	lw $25,56($6)
+	daddu $24,$25,$12
+	andi $3,$3,1
+	beq $3,$0,2f
+	nop
+	xor $9,$25,$3
+	sd $3,32($7)
+	dsubu $2,$24,$9
+2:
+	xor $9,$3,$24
+	daddu $13,$9,$9
+	sh $3,28($7)
+	dsubu $2,$9,$2
+	sh $2,8($7)
+	and $8,$9,$9
+	or $14,$13,$8
+	xor $2,$8,$24
+	lb $2,49($6)
+	andi $3,$9,1
+	beq $3,$0,2f
+	and $24,$12,$11
+2:
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 109
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	sd $3,24($7)
+	lb $14,27($6)
+	dsrl $2,$14,15
+	lw $15,12($5)
+	lbu $10,62($5)
+	and $8,$15,$2
+	lbu $24,37($5)
+	daddu $14,$10,$24
+	dsrl $8,$11,8
+	sw $24,12($7)
+	lw $10,24($5)
+	or $12,$13,$14
+	lb $9,11($6)
+	srl $3,$12,1
+	and $3,$9,$10
+	or $9,$9,$8
+	lhu $11,26($6)
+	or $11,$9,$11
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 110
+%setup random
+%iter 512
+%align 3
+%init li $7,24576
+%init addu $7,$7,$6
+	sdl $14,41($7)
+	sdr $14,48($7)
+	sh $8,34($7)
+	lb $15,52($5)
+	ld $24,40($5)
+	andi $3,$3,7
+	beq $3,$0,2f
+	sll $12,$14,8
+	lw $13,52($6)
+2:
+	or $12,$3,$12
+	dsrl $11,$3,1
+	or $10,$14,$12
+	daddu $14,$13,$25
+	srl $9,$12,15
+	and $15,$25,$13
+	lhu $14,12($6)
+	xor $13,$10,$14
+	lwu $13,52($6)
+	sdl $14,4($7)
+	sdr $14,11($7)
+	or $11,$2,$25
+	xor $13,$12,$12
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 111
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	dsrl $24,$9,16
+	lwu $3,48($5)
+	ld $14,0($6)
+	lw $12,56($5)
+	xor $11,$13,$12
+	sb $12,3($7)
+	addu $14,$14,$12
+	lwu $8,48($6)
+	dsll $25,$11,16
+	ld $13,56($6)
+	and $10,$8,$14
+	addu $8,$12,$3
+	addu $8,$11,$8
+	dsrl $11,$10,15
+	lb $3,54($5)
+	dsll $10,$11,8
+	or $3,$12,$9
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 112
+%setup random
+%iter 512
+%align 2
+%init li $7,24576
+%init addu $7,$7,$6
+	dsrl $12,$2,15
+	lwu $3,36($6)
+	lhu $2,8($5)
+	dsll $13,$3,8
+	dsrl $10,$15,15
+	dsrl $10,$10,16
+	xor $8,$13,$10
+	addu $14,$10,$2
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 113
+%setup random
+%iter 512
+%align 9
+%init li $7,24576
+%init addu $7,$7,$6
+	dsll $24,$14,1
+	addu $9,$3,$9
+	lw $15,52($6)
+	or $13,$10,$14
+	lh $14,28($6)
+	dsrl $8,$13,15
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ proof 114
+%setup random
+%iter 512
+%align 4
+%init li $7,24576
+%init addu $7,$7,$6
+	andi $3,$8,12
+	bne $3,$0,2f
+	dsll $14,$14,1
+	sd $8,32($7)
+2:
+	lh $3,60($5)
+	xor $9,$14,$3
+	and $15,$3,$9
+	sll $8,$9,1
+	andi $3,$2,12
+	bne $3,$0,2f
+	nop
+	dmult $13,$15
+	mflo $2
+2:
+	sll $12,$2,1
+	xor $8,$2,$12
+	xor $12,$8,$2
+	xor $14,$12,$13
+	andi $3,$8,7
+	bne $3,$0,2f
+	dsll $15,$12,1
+	daddu $25,$14,$12
+2:
+	srl $15,$25,8
+	and $8,$11,$15
+	andi $3,$25,1
+	bne $3,$0,2f
+	nop
+	lb $14,58($6)
+2:
+	and $25,$15,$15
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 115
+%setup random
+%iter 512
+%align 8
+%init li $7,24576
+%init addu $7,$7,$6
+	sw $2,48($7)
+	ld $10,32($5)
+	dsll $8,$3,15
+	sw $8,24($7)
+	xor $15,$8,$8
+	sb $15,39($7)
+	sh $8,22($7)
+	and $3,$15,$8
+	srl $14,$3,8
+	lhu $10,6($6)
+	and $9,$3,$9
+	dsubu $14,$11,$14
+	lh $3,50($5)
+	dsrl $25,$9,8
+	sb $3,27($7)
+	lb $24,5($6)
+	daddu $15,$3,$3
+	lw $8,48($5)
+	addiu $5,$5,16
+	addiu $6,$6,16
+	addiu $7,$7,16
+@ proof 116
+%setup random
+%iter 512
+%align 11
+%init li $7,24576
+%init addu $7,$7,$6
+	xor $15,$2,$3
+	daddu $3,$8,$3
+	srl $3,$8,8
+	dsrl $10,$3,1
+	dsll $10,$3,8
+	sh $3,4($7)
+	srl $13,$10,16
+	sll $24,$10,8
+	and $9,$11,$13
+	addu $12,$24,$9
+	dsubu $11,$9,$12
+	dsubu $25,$2,$9
+	xor $9,$11,$11
+	dsubu $11,$25,$25
+	sw $9,40($7)
+	dsubu $9,$9,$25
+	addu $12,$11,$9
+	sll $25,$12,1
+	lw $11,32($6)
+	ld $11,56($6)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 117
+%setup random
+%iter 512
+%align 0
+%init li $7,24576
+%init addu $7,$7,$6
+	and $25,$3,$25
+	daddu $24,$8,$25
+	sdl $8,20($7)
+	sdr $8,27($7)
+	addu $25,$8,$13
+	lbu $24,44($6)
+	lb $13,19($6)
+	sdl $25,22($7)
+	sdr $25,29($7)
+	addiu $5,$5,1
+	addiu $6,$6,1
+	addiu $7,$7,1
+@ proof 118
+%setup random
+%iter 512
+%align 15
+%init li $7,24576
+%init addu $7,$7,$6
+	addu $9,$3,$2
+	lb $24,23($6)
+	sll $11,$13,8
+	daddu $13,$9,$25
+	daddu $8,$13,$15
+	sb $3,16($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ proof 119
+%setup random
+%iter 512
+%align 5
+%init li $7,24576
+%init addu $7,$7,$6
+	ldl $3,29($5)
+	ldr $3,36($5)
+	lbu $2,49($5)
+	lw $12,8($6)
+	ldl $8,39($5)
+	ldr $8,46($5)
+	or $12,$2,$12
+	lwu $3,36($5)
+	addu $2,$3,$10
+	addu $8,$12,$12
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8

@@ -1,0 +1,2905 @@
+# more.loops -- what micro.loops and rules.loops never contained: where a loop begins in a line
+# of the instruction cache, what stands behind the jump, calls and returns, conditional moves,
+# floating point, prefetch, lines that are read and then written, branches that follow a
+# pattern, the second-level cache in detail, and what happens on a wrongly predicted path.
+# One property each, as in micro.loops.  Written by a script once; edit it as any other file.
+
+# ---- the word of the line at which the loop begins: 12 instructions that only have to be decoded ----
+@ align: nops at 00
+%iter 4096
+	.rept 9
+	nop
+	.endr
+@ align: nops at 01
+%iter 4096
+%align 1
+	.rept 9
+	nop
+	.endr
+@ align: nops at 02
+%iter 4096
+%align 2
+	.rept 9
+	nop
+	.endr
+@ align: nops at 03
+%iter 4096
+%align 3
+	.rept 9
+	nop
+	.endr
+@ align: nops at 04
+%iter 4096
+%align 4
+	.rept 9
+	nop
+	.endr
+@ align: nops at 05
+%iter 4096
+%align 5
+	.rept 9
+	nop
+	.endr
+@ align: nops at 06
+%iter 4096
+%align 6
+	.rept 9
+	nop
+	.endr
+@ align: nops at 07
+%iter 4096
+%align 7
+	.rept 9
+	nop
+	.endr
+@ align: nops at 08
+%iter 4096
+%align 8
+	.rept 9
+	nop
+	.endr
+@ align: nops at 09
+%iter 4096
+%align 9
+	.rept 9
+	nop
+	.endr
+@ align: nops at 10
+%iter 4096
+%align 10
+	.rept 9
+	nop
+	.endr
+@ align: nops at 11
+%iter 4096
+%align 11
+	.rept 9
+	nop
+	.endr
+@ align: nops at 12
+%iter 4096
+%align 12
+	.rept 9
+	nop
+	.endr
+@ align: nops at 13
+%iter 4096
+%align 13
+	.rept 9
+	nop
+	.endr
+@ align: nops at 14
+%iter 4096
+%align 14
+	.rept 9
+	nop
+	.endr
+@ align: nops at 15
+%iter 4096
+%align 15
+	.rept 9
+	nop
+	.endr
+
+# ---- loops of 13 to 16 instructions: the jump is the fourth of its group, or begins a group ----
+@ align: 13 instructions at 00
+%iter 4096
+	.rept 10
+	nop
+	.endr
+@ align: 13 instructions at 02
+%iter 4096
+%align 2
+	.rept 10
+	nop
+	.endr
+@ align: 13 instructions at 05
+%iter 4096
+%align 5
+	.rept 10
+	nop
+	.endr
+@ align: 14 instructions at 00
+%iter 4096
+	.rept 11
+	nop
+	.endr
+@ align: 14 instructions at 02
+%iter 4096
+%align 2
+	.rept 11
+	nop
+	.endr
+@ align: 14 instructions at 05
+%iter 4096
+%align 5
+	.rept 11
+	nop
+	.endr
+@ align: 15 instructions at 00
+%iter 4096
+	.rept 12
+	nop
+	.endr
+@ align: 15 instructions at 02
+%iter 4096
+%align 2
+	.rept 12
+	nop
+	.endr
+@ align: 15 instructions at 05
+%iter 4096
+%align 5
+	.rept 12
+	nop
+	.endr
+@ align: 16 instructions at 00
+%iter 4096
+	.rept 13
+	nop
+	.endr
+@ align: 16 instructions at 02
+%iter 4096
+%align 2
+	.rept 13
+	nop
+	.endr
+@ align: 16 instructions at 05
+%iter 4096
+%align 5
+	.rept 13
+	nop
+	.endr
+
+# ---- the same for a loop with two loads and a store ----
+@ align: mix at 00
+%iter 4096
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 01
+%iter 4096
+%align 1
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 02
+%iter 4096
+%align 2
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 03
+%iter 4096
+%align 3
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 04
+%iter 4096
+%align 4
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 05
+%iter 4096
+%align 5
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 06
+%iter 4096
+%align 6
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 07
+%iter 4096
+%align 7
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 08
+%iter 4096
+%align 8
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 09
+%iter 4096
+%align 9
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 10
+%iter 4096
+%align 10
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 11
+%iter 4096
+%align 11
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 12
+%iter 4096
+%align 12
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 13
+%iter 4096
+%align 13
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 14
+%iter 4096
+%align 14
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+@ align: mix at 15
+%iter 4096
+%align 15
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	ld $9,0($6)
+	daddu $10,$8,$9
+	dsrl $11,$10,8
+	xor $11,$11,$10
+	sd $11,0($7)
+	daddu $12,$12,$11
+
+# ---- what stands behind the jump that closes the loop ----
+@ slot: nop
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	ld $8,0($5)
+	daddu $9,$9,$8
+	dsrl $10,$9,3
+	sd $10,0($7)
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+@ slot: store
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	ld $8,0($5)
+	daddu $9,$9,$8
+	dsrl $10,$9,3
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	sd $10,0($7)
+@ slot: shift
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	ld $8,0($5)
+	daddu $9,$9,$8
+	sd $10,0($7)
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	dsrl $10,$9,3
+@ slot: load
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	daddu $9,$9,$8
+	dsrl $10,$9,3
+	sd $10,0($7)
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	ld $8,0($5)
+@ slot: counter
+%iter 4096
+%init addiu $7,$5,4096
+%init li $11,1
+%end
+	ld $8,0($5)
+	daddu $9,$9,$8
+	dsrl $10,$9,3
+	sd $10,0($7)
+	bne $4,$11,1b
+	addiu $4,$4,-1
+@ slot: branch likely
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	ld $8,0($5)
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bnel $4,$0,1b
+	sd $9,0($7)
+
+# ---- calls and returns.  $24 keeps the return address of the whole routine ----
+@ call: bal, jr $31
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: the same with jumps
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	b 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	nop
+5:
+	b 7b
+	daddu $10,$10,$8
+6:
+@ call: bal, jr $31, 20 adds
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: the same with jumps, 20 adds
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	b 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	nop
+5:
+	b 7b
+	daddu $10,$10,$8
+6:
+@ call: bal, sd ld $31, jr $31
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	sd $31,0($7)
+	ld $31,0($7)
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: sd ld with jumps
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	b 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	nop
+5:
+	sd $31,0($7)
+	ld $31,0($7)
+	b 7b
+	daddu $10,$10,$8
+6:
+@ call: bal, ld $31, jr $31
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%init lui $11,%hi(7f)
+%init addiu $11,$11,%lo(7f)
+%init sd $11,0($7)
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	ld $31,0($7)
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, ld $25, jr $25
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%init lui $11,%hi(7f)
+%init addiu $11,$11,%lo(7f)
+%init sd $11,0($7)
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	ld $25,0($7)
+	jr $25
+	daddu $10,$10,$8
+6:
+@ call: bal, jr $31, 2 adds behind
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, jr $31, 6 adds behind
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, ld $31, jr $31, 6 adds behind
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%init lui $11,%hi(7f)
+%init addiu $11,$11,%lo(7f)
+%init sd $11,0($7)
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	ld $31,0($7)
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, move $25, jr $25
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	move $25,$31
+	jr $25
+	daddu $10,$10,$8
+6:
+@ call: bal, move $25, jr $31
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	move $25,$31
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, 1 adds to $31, jr $31
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	daddu $31,$31,$0
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, 1 adds to $25, jr $25
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	daddu $25,$31,$0
+	jr $25
+	daddu $10,$10,$8
+6:
+@ call: bal, 2 adds to $31, jr $31
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, 2 adds to $25, jr $25
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	daddu $25,$31,$0
+	daddu $25,$25,$0
+	jr $25
+	daddu $10,$10,$8
+6:
+@ call: bal, 4 adds to $31, jr $31
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, 4 adds to $25, jr $25
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	daddu $25,$31,$0
+	daddu $25,$25,$0
+	daddu $25,$25,$0
+	daddu $25,$25,$0
+	jr $25
+	daddu $10,$10,$8
+6:
+@ call: bal, 8 adds to $31, jr $31
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	daddu $31,$31,$0
+	jr $31
+	daddu $10,$10,$8
+6:
+@ call: bal, 8 adds to $25, jr $25
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	daddu $25,$31,$0
+	daddu $25,$25,$0
+	daddu $25,$25,$0
+	daddu $25,$25,$0
+	daddu $25,$25,$0
+	daddu $25,$25,$0
+	daddu $25,$25,$0
+	daddu $25,$25,$0
+	jr $25
+	daddu $10,$10,$8
+6:
+@ call: bal, move $25, jr $25, 12 adds
+%iter 4096
+%init addiu $7,$5,4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	move $25,$31
+	jr $25
+	daddu $10,$10,$8
+6:
+@ call: the same with jumps, 12 adds
+%iter 4096
+%init addiu $7,$5,4096
+%end
+	b 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	nop
+5:
+	b 7b
+	daddu $10,$10,$8
+6:
+@ call: two levels
+%iter 4096
+%init move $24,$31
+%end
+	bal 5f
+	daddu $8,$8,$9
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	move $31,$24
+5:
+	move $7,$31
+	bal 8f
+	daddu $10,$10,$8
+	move $31,$7
+	jr $31
+	daddu $11,$11,$8
+8:
+	jr $31
+	daddu $12,$12,$8
+6:
+@ call: two levels with jumps
+%iter 4096
+%end
+	b 5f
+	daddu $8,$8,$9
+7:
+	daddu $9,$9,$8
+	addiu $4,$4,-1
+	bne $4,$0,1b
+	nop
+	b 6f
+	nop
+5:
+	move $7,$31
+	b 8f
+	daddu $10,$10,$8
+9:
+	move $25,$7
+	b 7b
+	daddu $11,$11,$8
+8:
+	b 9b
+	daddu $12,$12,$8
+6:
+
+# ---- conditional moves ----
+@ movn: chain
+%iter 4096
+%init li $9,5
+%init li $10,1
+	.rept 8
+	movn $8,$8,$10
+	.endr
+@ movn: 8 registers
+%iter 4096
+%init li $9,5
+%init li $10,1
+	movn $8,$9,$10
+	movn $11,$9,$10
+	movn $12,$9,$10
+	movn $13,$9,$10
+	movn $14,$9,$10
+	movn $15,$9,$10
+	movn $24,$9,$10
+	movn $25,$9,$10
+@ movn: beside shifts
+%iter 4096
+%init li $9,5
+%init li $10,1
+	movn $8,$9,$10
+	dsll $11,$9,3
+	movn $12,$9,$10
+	dsll $13,$9,3
+	movn $14,$9,$10
+	dsll $15,$9,3
+	movn $24,$9,$10
+	dsll $25,$9,3
+@ movn: beside adds
+%iter 4096
+%init li $9,5
+%init li $10,1
+	movn $8,$9,$10
+	daddu $11,$9,$10
+	movn $12,$9,$10
+	daddu $13,$9,$10
+	movn $14,$9,$10
+	daddu $15,$9,$10
+	movn $24,$9,$10
+	daddu $25,$9,$10
+@ movz: chain through the condition
+%iter 4096
+%init li $9,5
+%init li $10,1
+%init li $8,0
+	.rept 8
+	movz $8,$9,$8
+	.endr
+@ movn: chain, an add between
+%iter 4096
+%init li $9,5
+%init li $10,1
+	.rept 4
+	movn $8,$8,$10
+	daddu $8,$8,$0
+	.endr
+
+# ---- floating point: $f0 = $f2 = 1, $f4 = 0, and 1 at 0($5) ----
+@ fp: add chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	add.d $f2,$f2,$f4
+	.endr
+@ fp: mul chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	mul.d $f2,$f2,$f0
+	.endr
+@ fp: add mul chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	add.d $f2,$f2,$f4
+	mul.d $f2,$f2,$f0
+	.endr
+@ fp: madd chain, addend
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	madd.d $f2,$f2,$f0,$f4
+	.endr
+@ fp: madd chain, factor
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	madd.d $f2,$f4,$f2,$f0
+	.endr
+@ fp: add madd chain, addend
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	add.d $f2,$f2,$f4
+	madd.d $f2,$f2,$f0,$f4
+	.endr
+@ fp: mul madd chain, addend
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	mul.d $f2,$f2,$f0
+	madd.d $f2,$f2,$f0,$f4
+	.endr
+@ fp: madd add chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	madd.d $f2,$f2,$f0,$f4
+	add.d $f2,$f2,$f4
+	.endr
+@ fp: madd 4 registers
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init mov.d $f6,$f0
+%init mov.d $f8,$f0
+%init mov.d $f10,$f0
+%init mov.d $f12,$f0
+%init mov.d $f14,$f0
+%init mov.d $f16,$f0
+%init mov.d $f18,$f0
+	madd.d $f2,$f2,$f0,$f4
+	madd.d $f6,$f6,$f0,$f4
+	madd.d $f8,$f8,$f0,$f4
+	madd.d $f10,$f10,$f0,$f4
+@ fp: add 8 registers
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init mov.d $f6,$f0
+%init mov.d $f8,$f0
+%init mov.d $f10,$f0
+%init mov.d $f12,$f0
+%init mov.d $f14,$f0
+%init mov.d $f16,$f0
+%init mov.d $f18,$f0
+	add.d $f2,$f2,$f4
+	add.d $f6,$f6,$f4
+	add.d $f8,$f8,$f4
+	add.d $f10,$f10,$f4
+	add.d $f12,$f12,$f4
+	add.d $f14,$f14,$f4
+	add.d $f16,$f16,$f4
+	add.d $f18,$f18,$f4
+@ fp: add and mul, 4 registers each
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init mov.d $f6,$f0
+%init mov.d $f8,$f0
+%init mov.d $f10,$f0
+%init mov.d $f12,$f0
+%init mov.d $f14,$f0
+%init mov.d $f16,$f0
+%init mov.d $f18,$f0
+	add.d $f2,$f2,$f4
+	mul.d $f6,$f6,$f0
+	add.d $f8,$f8,$f4
+	mul.d $f10,$f10,$f0
+	add.d $f12,$f12,$f4
+	mul.d $f14,$f14,$f0
+	add.d $f16,$f16,$f4
+	mul.d $f18,$f18,$f0
+@ fp: load add store
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	ldc1 $f6,0($5)
+	add.d $f8,$f6,$f4
+	sdc1 $f8,0($7)
+@ fp: load chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init sdc1 $f4,0($5)
+	.rept 4
+	ldc1 $f6,0($5)
+	add.d $f2,$f2,$f6
+	.endr
+@ fp: dmfc1 dmtc1 chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	dmfc1 $8,$f2
+	dmtc1 $8,$f2
+	.endr
+@ fp: dmfc1 add dmtc1 add chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	dmfc1 $8,$f2
+	daddu $8,$8,$0
+	dmtc1 $8,$f2
+	add.d $f2,$f2,$f4
+	.endr
+@ fp: cvt.s.d cvt.d.s chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	cvt.s.d $f6,$f2
+	cvt.d.s $f2,$f6
+	.endr
+@ fp: trunc cvt chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	trunc.w.d $f6,$f2
+	cvt.d.w $f2,$f6
+	.endr
+@ fp: round cvt chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	round.w.d $f6,$f2
+	cvt.d.w $f2,$f6
+	.endr
+@ fp: floor.l cvt.d.l chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	floor.l.d $f6,$f2
+	cvt.d.l $f2,$f6
+	.endr
+@ fp: trunc cvt.s.w chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init cvt.s.d $f8,$f0
+	.rept 4
+	trunc.w.s $f6,$f8
+	cvt.s.w $f8,$f6
+	.endr
+@ fp: cvt.s.w 4 registers
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init trunc.w.d $f6,$f0
+	cvt.s.w $f8,$f6
+	cvt.s.w $f10,$f6
+	cvt.s.w $f12,$f6
+	cvt.s.w $f14,$f6
+@ fp: div chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	div.d $f2,$f2,$f0
+	.endr
+@ fp: div.s chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init cvt.s.d $f6,$f0
+%init cvt.s.d $f8,$f0
+	.rept 2
+	div.s $f6,$f6,$f8
+	.endr
+@ fp: sqrt chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	sqrt.d $f2,$f2
+	.endr
+@ fp: recip chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	recip.d $f2,$f2
+	.endr
+@ fp: rsqrt chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	rsqrt.d $f2,$f2
+	.endr
+@ fp: div alone
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	div.d $f6,$f0,$f0
+@ fp: div beside 7 adds
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init mov.d $f6,$f0
+%init mov.d $f8,$f0
+%init mov.d $f10,$f0
+%init mov.d $f12,$f0
+%init mov.d $f14,$f0
+%init mov.d $f16,$f0
+%init mov.d $f18,$f0
+	div.d $f6,$f0,$f0
+	add.d $f2,$f2,$f4
+	add.d $f8,$f8,$f4
+	add.d $f10,$f10,$f4
+	add.d $f12,$f12,$f4
+	add.d $f14,$f14,$f4
+	add.d $f16,$f16,$f4
+	add.d $f18,$f18,$f4
+@ fp: div beside 7 muls
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init mov.d $f6,$f0
+%init mov.d $f8,$f0
+%init mov.d $f10,$f0
+%init mov.d $f12,$f0
+%init mov.d $f14,$f0
+%init mov.d $f16,$f0
+%init mov.d $f18,$f0
+	div.d $f6,$f0,$f0
+	mul.d $f2,$f2,$f0
+	mul.d $f8,$f8,$f0
+	mul.d $f10,$f10,$f0
+	mul.d $f12,$f12,$f0
+	mul.d $f14,$f14,$f0
+	mul.d $f16,$f16,$f0
+	mul.d $f18,$f18,$f0
+@ fp: compare and branch
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init mov.d $f6,$f0
+	c.lt.d $f4,$f2
+	bc1f 2f
+	nop
+	add.d $f6,$f6,$f4
+2:
+@ fp: compare and branch, random
+%setup random
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init mov.d $f6,$f0
+	lbu $8,0($6)
+	addiu $6,$6,1
+	andi $8,$8,1
+	mtc1 $8,$f8
+	cvt.d.w $f8,$f8
+	c.lt.d $f4,$f8
+	bc1f 2f
+	nop
+	add.d $f6,$f6,$f4
+2:
+@ fp: neg abs mov chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 2
+	neg.d $f2,$f2
+	abs.d $f2,$f2
+	mov.d $f2,$f2
+	.endr
+@ fp: movn.d chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init li $10,1
+	.rept 4
+	movn.d $f2,$f2,$10
+	.endr
+@ fp: movt.d chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init c.lt.d $f4,$f0
+	.rept 4
+	movt.d $f2,$f2,$fcc0
+	.endr
+@ fp: movt chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+%init c.lt.d $f4,$f0
+	.rept 8
+	movt $8,$8,$fcc0
+	.endr
+@ fp: compare movt chain
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	.rept 4
+	c.lt.d $f4,$f2
+	movt.d $f2,$f0,$fcc0
+	.endr
+
+# ---- division and square roots: numbers that need no calculation, and two units side by side.  $f0 = 0, $f2 = 1, $f4 = 4, $f6 = 3, $f8 = infinity ----
+@ fp: 0 / 4
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f0,$f4
+@ fp: 0 / 4, chain
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f0,$f0,$f4
+@ fp: 0 / 4, then 3 adds
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f0,$f4
+	add.d $f0,$f18,$f0
+	add.d $f0,$f0,$f0
+	add.d $f0,$f0,$f0
+@ fp: 0 / 4 beside 7 adds
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f0,$f4
+	add.d $f1,$f2,$f2
+	add.d $f3,$f2,$f2
+	add.d $f5,$f2,$f2
+	add.d $f7,$f2,$f2
+	add.d $f9,$f2,$f2
+	add.d $f11,$f2,$f2
+	add.d $f13,$f2,$f2
+@ fp: 0 / 4 beside 7 muls
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f0,$f4
+	mul.d $f1,$f2,$f2
+	mul.d $f3,$f2,$f2
+	mul.d $f5,$f2,$f2
+	mul.d $f7,$f2,$f2
+	mul.d $f9,$f2,$f2
+	mul.d $f11,$f2,$f2
+	mul.d $f13,$f2,$f2
+@ fp: 0 / 4 beside 1 / 3
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f0,$f4
+	div.d $f17,$f2,$f6
+@ fp: 1 / 0
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f2,$f0
+@ fp: infinity / 4
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f8,$f4
+@ fp: single 0 / 4
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.s $f18,$f0,$f16
+@ fp: sqrt of 0
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	sqrt.d $f18,$f0
+@ fp: single sqrt of 0
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	sqrt.s $f18,$f0
+@ fp: recip of infinity
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	recip.d $f18,$f8
+@ fp: rsqrt of infinity
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	rsqrt.d $f18,$f8
+@ fp: div beside sqrt
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f2,$f6
+	sqrt.d $f19,$f6
+@ fp: 0 / 4 beside sqrt of 0
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.d $f18,$f0,$f4
+	sqrt.d $f19,$f0
+@ fp: single div beside sqrt
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	div.s $f18,$f12,$f16
+	sqrt.d $f19,$f6
+@ fp: rsqrt
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	rsqrt.d $f15,$f6
+@ fp: single rsqrt
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	rsqrt.s $f18,$f16
+@ fp: rsqrt beside div
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	rsqrt.d $f15,$f6
+	div.d $f18,$f2,$f6
+@ fp: rsqrt beside 2 div
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	rsqrt.d $f15,$f6
+	div.d $f18,$f2,$f6
+	div.d $f14,$f2,$f6
+@ fp: rsqrt beside sqrt
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	rsqrt.d $f15,$f6
+	sqrt.d $f19,$f6
+@ fp: 3 muls ready, the last one needed
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	mul.d $f1,$f3,$f3
+	add.d $f5,$f2,$f1
+	mul.d $f7,$f5,$f2
+	mul.d $f9,$f2,$f5
+	mul.d $f3,$f5,$f0
+@ fp: 3 muls ready, the first one needed
+%iter 1024
+%init li $8,1
+%init li $9,4
+%init li $10,3
+%init dmtc1 $0,$f0
+%init mtc1 $8,$f2
+%init mtc1 $9,$f4
+%init mtc1 $10,$f6
+%init cvt.d.w $f2,$f2
+%init cvt.d.w $f4,$f4
+%init cvt.d.w $f6,$f6
+%init div.d $f8,$f2,$f0
+%init cvt.s.d $f12,$f2
+%init cvt.s.d $f16,$f6
+	mul.d $f1,$f3,$f3
+	add.d $f5,$f2,$f1
+	mul.d $f3,$f5,$f0
+	mul.d $f9,$f2,$f5
+	mul.d $f7,$f5,$f2
+
+# ---- prefetch ----
+@ pref: 4 MB, a word a line
+%iter 32768
+	lw $8,0($5)
+	addiu $5,$5,128
+@ pref: 4 MB, pref 512 ahead
+%iter 32768
+	pref 0,512($5)
+	lw $8,0($5)
+	addiu $5,$5,128
+@ pref: 4 MB, 40 adds
+%iter 32768
+	lw $8,0($5)
+	.rept 40
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,128
+@ pref: 4 MB, 40 adds, pref 256 ahead
+%iter 32768
+	pref 0,256($5)
+	lw $8,0($5)
+	.rept 40
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,128
+@ pref: 4 MB, 10 adds
+%iter 32768
+	lw $8,0($5)
+	.rept 10
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,128
+@ pref: 4 MB, 20 adds
+%iter 32768
+	lw $8,0($5)
+	.rept 20
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,128
+@ pref: 4 MB, 30 adds
+%iter 32768
+	lw $8,0($5)
+	.rept 30
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,128
+@ pref: 4 MB, 50 adds
+%iter 32768
+	lw $8,0($5)
+	.rept 50
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,128
+@ pref: 4 MB, 60 adds
+%iter 32768
+	lw $8,0($5)
+	.rept 60
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,128
+@ pref: 4 MB, 80 adds
+%iter 32768
+	lw $8,0($5)
+	.rept 80
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,128
+@ pref: L2, a word a line
+%iter 6144
+	lw $8,0($5)
+	addiu $5,$5,32
+@ pref: L2, pref 64 ahead
+%iter 6144
+	pref 0,64($5)
+	lw $8,0($5)
+	addiu $5,$5,32
+@ pref: L2, pref 256 ahead
+%iter 6144
+	pref 0,256($5)
+	lw $8,0($5)
+	addiu $5,$5,32
+@ pref: L2, a store a line
+%iter 6144
+	sw $8,0($5)
+	addiu $5,$5,32
+@ pref: L2, a store a line, pref 64 ahead
+%iter 6144
+	pref 1,64($5)
+	sw $8,0($5)
+	addiu $5,$5,32
+@ pref: L2, 12 adds
+%iter 6144
+	lw $8,0($5)
+	.rept 12
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,32
+@ pref: L2, 12 adds, pref 64 ahead
+%iter 6144
+	pref 0,64($5)
+	lw $8,0($5)
+	.rept 12
+	addu $9,$9,$8
+	.endr
+	addiu $5,$5,32
+@ pref: L1, none
+%iter 4096
+%init addiu $7,$5,4096
+	ld $8,0($5)
+	daddu $9,$9,$8
+	sd $9,0($7)
+@ pref: L1, of the line in use
+%iter 4096
+%init addiu $7,$5,4096
+	pref 0,0($5)
+	ld $8,0($5)
+	daddu $9,$9,$8
+	sd $9,0($7)
+
+# ---- the second-level cache: how long until the data of a line are there, and how soon the next line ----
+@ L2: load to address, 0 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: load to address, 1 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $8,$8,$0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: load to address, 2 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: load to address, 3 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: load to address, 4 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: load to address, 5 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: load to address, 6 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: load to address, 7 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: load to address, 8 adds between
+%iter 6144
+	lw $8,0($5)
+	andi $8,$8,0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $5,$5,$8
+	addiu $5,$5,32
+@ L2: a word a line, 2 adds beside
+%iter 6144
+	lw $8,0($5)
+	addiu $5,$5,32
+	addu $9,$9,$10
+	addu $9,$9,$10
+@ L2: a word a line, 4 adds beside
+%iter 6144
+	lw $8,0($5)
+	addiu $5,$5,32
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+@ L2: a word a line, 6 adds beside
+%iter 6144
+	lw $8,0($5)
+	addiu $5,$5,32
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+@ L2: a word a line, 8 adds beside
+%iter 6144
+	lw $8,0($5)
+	addiu $5,$5,32
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+@ L2: a word a line, 12 adds beside
+%iter 6144
+	lw $8,0($5)
+	addiu $5,$5,32
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+	addu $9,$9,$10
+@ L2: a word every 64 bytes
+%iter 3072
+	lw $8,0($5)
+	addiu $5,$5,64
+@ L2: a word every 128 bytes
+%iter 1536
+	lw $8,0($5)
+	addiu $5,$5,128
+@ L2: two words a line
+%iter 6144
+	lw $8,0($5)
+	lw $9,16($5)
+	addiu $5,$5,32
+@ L2: read a line
+%iter 6144
+%init li $7,1
+	ld $8,0($5)
+	daddu $8,$8,$7
+	addiu $5,$5,32
+@ L2: write a line
+%iter 6144
+%init li $7,1
+	daddu $8,$8,$7
+	sd $8,0($5)
+	addiu $5,$5,32
+@ L2: read and write a line
+%iter 6144
+%init li $7,1
+	ld $8,0($5)
+	daddu $8,$8,$7
+	sd $8,0($5)
+	addiu $5,$5,32
+@ L2: read a line, write another array
+%iter 3072
+%init li $7,1
+	ld $8,0($5)
+	daddu $8,$8,$7
+	sd $8,0($6)
+	addiu $5,$5,32
+	addiu $6,$6,32
+@ L2: read two arrays
+%iter 3072
+	ld $8,0($5)
+	ld $9,0($6)
+	addiu $5,$5,32
+	addiu $6,$6,32
+@ L2: read two arrays, the second 0 further
+%iter 3072
+%init li $7,0
+%init addu $6,$6,$7
+	ld $8,0($5)
+	ld $9,0($6)
+	addiu $5,$5,32
+	addiu $6,$6,32
+@ L2: read two arrays, the second 4096 further
+%iter 3072
+%init li $7,4096
+%init addu $6,$6,$7
+	ld $8,0($5)
+	ld $9,0($6)
+	addiu $5,$5,32
+	addiu $6,$6,32
+@ L2: read two arrays, the second 8192 further
+%iter 3072
+%init li $7,8192
+%init addu $6,$6,$7
+	ld $8,0($5)
+	ld $9,0($6)
+	addiu $5,$5,32
+	addiu $6,$6,32
+@ L2: read two arrays, the second 520192 further
+%iter 3072
+%init li $7,520192
+%init addu $6,$6,$7
+	ld $8,0($5)
+	ld $9,0($6)
+	addiu $5,$5,32
+	addiu $6,$6,32
+@ memory: read and write a line
+%iter 65536
+%init li $7,1
+	ld $8,0($5)
+	daddu $8,$8,$7
+	sd $8,0($5)
+	addiu $5,$5,64
+@ memory: read a line
+%iter 65536
+%init li $7,1
+	ld $8,0($5)
+	daddu $8,$8,$7
+	addiu $5,$5,64
+@ memory: write a line
+%iter 65536
+%init li $7,1
+	daddu $8,$8,$7
+	sd $8,0($5)
+	addiu $5,$5,64
+
+# ---- loads and stores of every size, pointers moving: c[i] = a[i] + b[i] ----
+@ width: add bytes
+%iter 4096
+%init addiu $7,$5,8192+64
+	lbu $8,0($5)
+	lbu $9,0($6)
+	addu $8,$8,$9
+	sb $8,0($7)
+	addiu $5,$5,1
+	addiu $6,$6,1
+	addiu $7,$7,1
+@ width: add bytes, in place
+%iter 4096
+	lbu $8,0($5)
+	lbu $9,0($6)
+	addu $8,$8,$9
+	sb $8,0($5)
+	addiu $5,$5,1
+	addiu $6,$6,1
+@ width: add halves
+%iter 2048
+%init addiu $7,$5,8192+64
+	lhu $8,0($5)
+	lhu $9,0($6)
+	addu $8,$8,$9
+	sh $8,0($7)
+	addiu $5,$5,2
+	addiu $6,$6,2
+	addiu $7,$7,2
+@ width: add halves, in place
+%iter 2048
+	lhu $8,0($5)
+	lhu $9,0($6)
+	addu $8,$8,$9
+	sh $8,0($5)
+	addiu $5,$5,2
+	addiu $6,$6,2
+@ width: add words
+%iter 1024
+%init addiu $7,$5,8192+64
+	lw $8,0($5)
+	lw $9,0($6)
+	addu $8,$8,$9
+	sw $8,0($7)
+	addiu $5,$5,4
+	addiu $6,$6,4
+	addiu $7,$7,4
+@ width: add words, in place
+%iter 1024
+	lw $8,0($5)
+	lw $9,0($6)
+	addu $8,$8,$9
+	sw $8,0($5)
+	addiu $5,$5,4
+	addiu $6,$6,4
+@ width: add doubles
+%iter 512
+%init addiu $7,$5,8192+64
+	ld $8,0($5)
+	ld $9,0($6)
+	addu $8,$8,$9
+	sd $8,0($7)
+	addiu $5,$5,8
+	addiu $6,$6,8
+	addiu $7,$7,8
+@ width: add doubles, in place
+%iter 512
+	ld $8,0($5)
+	ld $9,0($6)
+	addu $8,$8,$9
+	sd $8,0($5)
+	addiu $5,$5,8
+	addiu $6,$6,8
+
+# ---- branches: likely, random, and following a pattern (bufa holds 0, 1, ... 7 again and again) ----
+@ branch: likely, random
+%setup random
+%iter 4096
+	lbu $8,0($5)
+	andi $8,$8,1
+	beql $8,$0,2f
+	addiu $5,$5,1
+	addiu $5,$5,1
+	daddu $9,$9,$8
+2:
+@ branch: plain, random
+%setup random
+%iter 4096
+	lbu $8,0($5)
+	andi $8,$8,1
+	beq $8,$0,2f
+	addiu $5,$5,1
+	daddu $9,$9,$8
+2:
+@ pattern: TN
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TN, 6 adds first
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TN, after dmult
+%iter 4096
+%init li $10,1
+	lbu $8,0($5)
+	addiu $5,$5,1
+	dmult $8,$10
+	mflo $8
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTNN
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	andi $8,$8,2
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTNN, 6 adds first
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	andi $8,$8,2
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTNN, after dmult
+%iter 4096
+%init li $10,1
+	lbu $8,0($5)
+	addiu $5,$5,1
+	dmult $8,$10
+	mflo $8
+	andi $8,$8,2
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TNNN
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	andi $8,$8,3
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TNNN, 6 adds first
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	andi $8,$8,3
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TNNN, after dmult
+%iter 4096
+%init li $10,1
+	lbu $8,0($5)
+	addiu $5,$5,1
+	dmult $8,$10
+	mflo $8
+	andi $8,$8,3
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: NTTT
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	andi $8,$8,3
+	bne $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: NTTT, 6 adds first
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	andi $8,$8,3
+	bne $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: NTTT, after dmult
+%iter 4096
+%init li $10,1
+	lbu $8,0($5)
+	addiu $5,$5,1
+	dmult $8,$10
+	mflo $8
+	andi $8,$8,3
+	bne $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTTTNNNN
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	andi $8,$8,4
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTTTNNNN, 6 adds first
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	andi $8,$8,4
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTTTNNNN, after dmult
+%iter 4096
+%init li $10,1
+	lbu $8,0($5)
+	addiu $5,$5,1
+	dmult $8,$10
+	mflo $8
+	andi $8,$8,4
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTNNNNNN
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	sltiu $8,$8,2
+	bne $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTNNNNNN, 6 adds first
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	sltiu $8,$8,2
+	bne $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: TTNNNNNN, after dmult
+%iter 4096
+%init li $10,1
+	lbu $8,0($5)
+	addiu $5,$5,1
+	dmult $8,$10
+	mflo $8
+	sltiu $8,$8,2
+	bne $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: NNTTTTTT
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	sltiu $8,$8,2
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: NNTTTTTT, 6 adds first
+%iter 4096
+	lbu $8,0($5)
+	addiu $5,$5,1
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	addu $8,$8,$0
+	sltiu $8,$8,2
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ pattern: NNTTTTTT, after dmult
+%iter 4096
+%init li $10,1
+	lbu $8,0($5)
+	addiu $5,$5,1
+	dmult $8,$10
+	mflo $8
+	sltiu $8,$8,2
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ table: two branches 1024 apart
+%iter 4096
+%init li $8,1
+	bne $8,$0,5f
+	nop
+	.skip 1016
+5:
+	beq $8,$0,6f
+	nop
+6:
+@ table: two branches 2048 apart
+%iter 4096
+%init li $8,1
+	bne $8,$0,5f
+	nop
+	.skip 2040
+5:
+	beq $8,$0,6f
+	nop
+6:
+@ table: two branches 4096 apart
+%iter 4096
+%init li $8,1
+	bne $8,$0,5f
+	nop
+	.skip 4088
+5:
+	beq $8,$0,6f
+	nop
+6:
+@ table: two branches 8192 apart
+%iter 4096
+%init li $8,1
+	bne $8,$0,5f
+	nop
+	.skip 8184
+5:
+	beq $8,$0,6f
+	nop
+6:
+@ table: two branches 16384 apart
+%iter 4096
+%init li $8,1
+	bne $8,$0,5f
+	nop
+	.skip 16376
+5:
+	beq $8,$0,6f
+	nop
+6:
+@ table: two branches 32768 apart
+%iter 4096
+%init li $8,1
+	bne $8,$0,5f
+	nop
+	.skip 32760
+5:
+	beq $8,$0,6f
+	nop
+6:
+@ table: two branches 4104 apart
+%iter 4096
+%init li $8,1
+	bne $8,$0,5f
+	nop
+	.skip 4096
+5:
+	beq $8,$0,6f
+	nop
+6:
+@ table: b and a branch 4096 apart
+%iter 4096
+%init li $8,1
+	b 5f
+	nop
+	.skip 4088
+5:
+	beq $8,$0,6f
+	nop
+6:
+
+# ---- the wrongly predicted path: what it does stays done ----
+@ wrong path: nothing behind the branch
+%setup random
+%iter 4096
+	lbu $8,0($6)
+	addiu $6,$6,1
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+2:
+@ wrong path: a load of a new line
+%setup random
+%iter 4096
+%init li $7,65536
+%init addu $7,$7,$5
+	lbu $8,0($6)
+	addiu $6,$6,1
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	lw $11,0($7)
+	addiu $7,$7,32
+2:
+@ wrong path: the load without the branch
+%setup random
+%iter 4096
+%init li $7,65536
+%init addu $7,$7,$5
+	lbu $8,0($6)
+	addiu $6,$6,1
+	andi $8,$8,1
+	lw $11,0($7)
+	sll $8,$8,5
+	addu $7,$7,$8
+@ wrong path: a store to a new line
+%setup random
+%iter 4096
+%init li $7,65536
+%init addu $7,$7,$5
+	lbu $8,0($6)
+	addiu $6,$6,1
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	sw $11,0($7)
+	addiu $7,$7,32
+2:
+@ wrong path: a dmult
+%setup random
+%iter 4096
+%init li $10,1
+	lbu $8,0($6)
+	addiu $6,$6,1
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	dmult $9,$10
+	mflo $11
+2:
+@ wrong path: a dmult before, a dmult behind
+%setup random
+%iter 4096
+%init li $10,1
+	lbu $8,0($6)
+	addiu $6,$6,1
+	dmult $8,$10
+	mflo $8
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	dmult $9,$10
+	mflo $11
+2:
+@ wrong path: a div.d
+%setup random
+%iter 4096
+%init li $8,1
+%init mtc1 $8,$f0
+%init cvt.d.w $f0,$f0
+%init mov.d $f2,$f0
+%init dmtc1 $0,$f4
+%init sdc1 $f0,0($5)
+%init addiu $7,$5,4096
+	lbu $8,0($6)
+	addiu $6,$6,1
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	div.d $f6,$f0,$f0
+2:
+@ wrong path: 12 adds
+%setup random
+%iter 4096
+	lbu $8,0($6)
+	addiu $6,$6,1
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+	daddu $9,$9,$8
+2:
+@ wrong path: 12 adds, the branch after dmult
+%setup random
+%iter 4096
+%init li $10,1
+	lbu $8,0($6)
+	addiu $6,$6,1
+	dmult $8,$10
+	mflo $8
+	andi $8,$8,1
+	beq $8,$0,2f
+	nop
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+	daddu $9,$9,$11
+2:
