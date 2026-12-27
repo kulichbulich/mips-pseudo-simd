@@ -296,6 +296,180 @@ static void operations(int N)
   report("32-bit lanes", wrong);
 }
 
+/* ---- numbers as they are in memory, without any limit ------------------- */
+
+/* Every function against plain C for one lane.  w is the width, 8 or 16; the
+   numbers come in without a sign, and sx gives them theirs.  */
+static int sx(int x, int w) { return x >> (w - 1) & 1 ? x - (1 << w) : x; }
+static int between(int x, int lo, int hi) { return x < lo ? lo : x > hi ? hi : x; }
+static int m_add(int a, int b, int w) { (void) w; return a + b; }
+static int m_sub(int a, int b, int w) { (void) w; return a - b; }
+static int m_add_sat(int a, int b, int w) { return between(a + b, 0, (1 << w) - 1); }
+static int m_sub_sat(int a, int b, int w) { return between(a - b, 0, (1 << w) - 1); }
+static int m_add_sat_s(int a, int b, int w) { return between(sx(a, w) + sx(b, w), -(1 << (w - 1)), (1 << (w - 1)) - 1); }
+static int m_sub_sat_s(int a, int b, int w) { return between(sx(a, w) - sx(b, w), -(1 << (w - 1)), (1 << (w - 1)) - 1); }
+static int m_avg_up(int a, int b, int w) { (void) w; return (a + b + 1) >> 1; }
+static int m_ge(int a, int b, int w) { return a >= b ? 1 << (w - 1) : 0; }
+static int m_ge_s(int a, int b, int w) { return sx(a, w) >= sx(b, w) ? 1 << (w - 1) : 0; }
+static int m_max(int a, int b, int w) { (void) w; return a > b ? a : b; }
+static int m_min(int a, int b, int w) { (void) w; return a < b ? a : b; }
+static int m_max_s(int a, int b, int w) { return sx(a, w) > sx(b, w) ? a : b; }
+static int m_min_s(int a, int b, int w) { return sx(a, w) < sx(b, w) ? a : b; }
+static int m_absdiff(int a, int b, int w) { (void) w; return a > b ? a - b : b - a; }
+
+static int differs(psimd_t got, psimd_t a, psimd_t b, int w, int (*plain)(int, int, int))
+{
+  const psimd_t m = ((psimd_t) 1 << w) - 1;
+  int i;
+  for (i = 0; i < 64; i += w)
+    if ((got >> i & m) != ((psimd_t) (long long) plain((int) (a >> i & m), (int) (b >> i & m), w) & m)) return 1;
+  return 0;
+}
+
+/* Bytes: all 65536 pairs.  Each of the eight bytes goes through all of them
+   on its own, so every pair comes to every place, beside other ones.  */
+static void bytes(const char *name, op_t *op, int (*plain)(int, int, int))
+{
+  const psimd_k kk = *psimd_constants;
+  int i, j, wrong = 0;
+  for (i = 0; i < 65536; i++) {
+    psimd_t a = 0, b = 0;
+    for (j = 0; j < 8; j++) { int pair = (i * (2 * j + 1) + 8191 * j) & 0xFFFF; a = a << 8 | pair >> 8; b = b << 8 | (pair & 0xFF); }
+    wrong += differs(op(&kk, a, b), a, b, 8, plain);
+  }
+  report(name, wrong);
+}
+
+/* 16 bits: the ends of the ranges in all pairs, then random numbers, half of
+   them close to each other.  */
+static void words(const char *name, op_t *op, int (*plain)(int, int, int), int N)
+{
+  static const int edge[16] = { 0, 1, 2, 0x7F, 0x80, 0xFF, 0x100, 0x7FFD, 0x7FFE, 0x7FFF, 0x8000, 0x8001, 0x8002, 0xFF00, 0xFFFE, 0xFFFF };
+  const psimd_k kk = *psimd_constants;
+  int i, j, wrong = 0;
+  for (i = 0; i < 1024 + N; i++) {
+    psimd_t a = rnd(), b = i & 1 ? rnd() : a ^ (rnd() & rnd() & PSIMD_ALL4(3) << (i / 2 % 14));
+    if (i < 1024)
+      for (a = b = 0, j = 0; j < 4; j++) { int pair = (i * (2 * j + 1) + 83 * j) & 255; a = a << 16 | edge[pair >> 4]; b = b << 16 | edge[pair & 15]; }
+    wrong += differs(op(&kk, a, b), a, b, 16, plain);
+  }
+  report(name, wrong);
+}
+
+static void full_lanes(int N)
+{
+  const psimd_k kk = *psimd_constants, *k = &kk;
+  int i, j, n, wrong;
+
+  bytes("add8", psimd_add8, m_add);
+  bytes("sub8", psimd_sub8, m_sub);
+  bytes("add_sat8", psimd_add_sat8, m_add_sat);
+  bytes("sub_sat8", psimd_sub_sat8, m_sub_sat);
+  bytes("add_sat8_signed", psimd_add_sat8_signed, m_add_sat_s);
+  bytes("sub_sat8_signed", psimd_sub_sat8_signed, m_sub_sat_s);
+  bytes("avg8_up", psimd_avg8_up, m_avg_up);
+  bytes("ge8", psimd_ge8, m_ge);
+  bytes("ge8_signed", psimd_ge8_signed, m_ge_s);
+  bytes("max8", psimd_max8, m_max);
+  bytes("min8", psimd_min8, m_min);
+  bytes("absdiff8", psimd_absdiff8, m_absdiff);
+  words("add16", psimd_add16, m_add, N);
+  words("sub16", psimd_sub16, m_sub, N);
+  words("add_sat, all", psimd_add_sat, m_add_sat_s, N);
+  words("sub_sat", psimd_sub_sat, m_sub_sat_s, N);
+  words("avg_up", psimd_avg_up, m_avg_up, N);
+  words("ge16", psimd_ge16, m_ge_s, N);
+  words("max16", psimd_max16, m_max_s, N);
+  words("min16", psimd_min16, m_min_s, N);
+
+  for (wrong = 0, i = 0; i < N; i++) {                    /* four or two bytes into one */
+    psimd_t v[4], four, three[4];
+    v[0] = i < 16 ? (i & 1 ? ~0ULL : 0) : rnd();        /* all full or empty, any, or nearly the same */
+    for (j = 1; j < 4; j++) v[j] = i < 16 ? (i >> j & 1 ? ~0ULL : 0) : i & 1 ? rnd() : v[0] ^ (rnd() & PSIMD_ALL8(3));
+    four = psimd_avg8_of4(k, v[0], v[1], v[2], v[3]);
+    three[0] = psimd_avg8_3to1(k, v[0], v[1], 0); three[1] = psimd_avg8_3to1(k, v[0], v[1], PSIMD_ALL8(1));
+    three[2] = psimd_avg8_3to1(k, v[0], v[1], PSIMD_ALL8(2)); three[3] = psimd_avg8_3to1(k, v[0], v[1], PSIMD_ALL8(3));
+    for (j = 0; j < 64; j += 8) {
+      int x[4];
+      for (n = 0; n < 4; n++) x[n] = (int) (v[n] >> j & 0xFF);
+      if ((int) (four >> j & 0xFF) != (x[0] + x[1] + x[2] + x[3] + 2) >> 2) break;
+      for (n = 0; n < 4; n++) if ((int) (three[n] >> j & 0xFF) != (3 * x[0] + x[1] + n) >> 2) break;
+      if (n < 4) break;
+    }
+    if (j < 64) wrong++;
+  }
+  report("avg8 of 4, 3to1", wrong);
+
+  for (wrong = 0, i = 0; i < N; i++) {                    /* shifts of bytes, every n */
+    psimd_t x = i < 256 ? PSIMD_ALL8(i) : rnd(), l, r, s;
+    n = i & 7; if (i < 256) n = i >> 3 & 7;
+    l = psimd_shl8(x, n); r = psimd_shr8(x, n); s = psimd_shr8_signed(k, x, n);
+    for (j = 0; j < 64; j += 8) {
+      int v = (int) (x >> j & 0xFF);
+      if ((int) (l >> j & 0xFF) != (v << n & 0xFF) || (int) (r >> j & 0xFF) != v >> n || (int) (s >> j & 0xFF) != ((sx(v, 8) >> n) & 0xFF)) { wrong++; break; }
+    }
+  }
+  report("shifts of bytes", wrong);
+
+  for (wrong = 0, i = 0; i < N; i++) {                    /* one register to one number; flags: all 256 patterns first */
+    psimd_t x = rnd(), f = 0, m = 0, f4 = x & k->bias;
+    unsigned int pattern = i < 256 ? (unsigned int) i : (unsigned int) (rnd() & rnd() & 0xFF), sum = 0, count = 0, first = 8, four = 0;
+    if (i < 2) x = i ? ~0ULL : 0;
+    for (j = 0; j < 8; j++) {
+      sum += (unsigned int) (x >> (8 * j) & 0xFF);
+      if (pattern >> j & 1) { count++; f |= (psimd_t) 0x80 << (8 * j); m |= (psimd_t) 0xFF << (8 * j); }
+    }
+    for (j = 7; j >= 0; j--) if (pattern >> (PSIMD_BIG_ENDIAN ? 7 - j : j) & 1) first = (unsigned int) j;
+    for (j = 0; j < 4; j++) four |= (unsigned int) (f4 >> (16 * j + 15) & 1) << j;
+    if (psimd_total8(k, x) != sum || psimd_movemask8(f) != pattern || psimd_count8(f) != count || psimd_first8(k, f) != first
+        || psimd_mask8(f) != m || psimd_movemask4(f4) != four) wrong++;
+  }
+  report("sums and flags", wrong);
+
+  for (wrong = 0, i = 0; i < N; i++) {                    /* other places */
+    psimd_t x = rnd(), p = psimd_swap_pairs(k, x), h = psimd_swap_halves(x), r = psimd_reverse4(k, x), b = psimd_swap_bytes16(k, x);
+    psimd_t t = psimd_add_pairs(k, x);
+    for (j = 0; j < 4; j++) {
+      unsigned int v = psimd_lane4(x, j);
+      if (psimd_lane4(p, j ^ 1) != v || psimd_lane4(h, j ^ 2) != v || psimd_lane4(r, 3 - j) != v || psimd_lane4(b, j) != (v >> 8 | (v & 0xFF) << 8)) break;
+    }
+    if (j < 4 || (unsigned int) (t >> 32) != psimd_lane4(x, 3) + psimd_lane4(x, 2) || (unsigned int) t != psimd_lane4(x, 1) + psimd_lane4(x, 0)) wrong++;
+  }
+  report("rearranging", wrong);
+
+  for (wrong = 0, i = 0; i <= 65025; i++) {               /* div255: every number, in every lane */
+    int x[4];
+    psimd_t q;
+    for (j = 0; j < 4; j++) x[j] = (i * (j + 1) + 16001 * j) % 65026;
+    q = psimd_div255(k, psimd_set4(x[0], x[1], x[2], x[3]));
+    for (j = 0; j < 4; j++) if ((int) psimd_lane4(q, j) != (x[j] + 127) / 255) { wrong++; break; }
+  }
+  report("div255", wrong);
+
+  for (wrong = 0, i = 0; i < N; i++) {                    /* eight pixels of 24 bits, to every address */
+    static union { psimd_t align; unsigned char c[48]; } m;
+    unsigned char colour[3][8];
+    psimd_t c[3];
+    int at = i % 9;
+    for (n = 0; n < 3; n++) {
+      for (j = 0; j < 8; j++) colour[n][j] = (unsigned char) rnd();
+      c[n] = psimd_load_first_up(colour[n]);
+    }
+    for (j = 0; j < 48; j++) m.c[j] = 0x5A;
+    if (at & 3 || i & 16)
+      psimd_store_rgb24_any(k, m.c + at, psimd_odd_bytes(k, c[0]), psimd_odd_bytes(k, c[1]), psimd_odd_bytes(k, c[2]),
+                            psimd_even_bytes(k, c[0]), psimd_even_bytes(k, c[1]), psimd_even_bytes(k, c[2]));
+    else
+      psimd_store_rgb24(k, m.c + at, psimd_odd_bytes(k, c[0]), psimd_odd_bytes(k, c[1]), psimd_odd_bytes(k, c[2]),
+                        psimd_even_bytes(k, c[0]), psimd_even_bytes(k, c[1]), psimd_even_bytes(k, c[2]));
+    for (j = 0; j < 48; j++)
+      if (m.c[j] != (j < at || j >= at + 24 ? 0x5A : colour[(j - at) % 3][(j - at) / 3])) { wrong++; break; }
+    PSIMD_STORE32_ANY(m.c + at, 0x12345678u);
+    if (PSIMD_LOAD32_ANY(m.c + at) != 0x12345678u || m.c[at + 4] != colour[1][1]) wrong++;
+  }
+  report("rgb24", wrong);
+}
+
 /* ---- complete routines -------------------------------------------------- */
 
 #define SIZE 320
@@ -468,8 +642,9 @@ int main(int argc, char **argv)
   sprintf(version, "%d.%d", PSIMD_VERSION_MAJOR, PSIMD_VERSION_MINOR);
   report("version", strcmp(version, PSIMD_VERSION) != 0);
   report("byte order", (order.c[7] == 1) != PSIMD_BIG_ENDIAN);
-  report("sizes", sizeof (psimd_t) != 8 || sizeof (psimd_packed) != 8 || sizeof (psimd_k) != 104);
+  report("sizes", sizeof (psimd_t) != 8 || sizeof (psimd_packed) != 8 || sizeof (psimd_packed32) != 4 || sizeof (psimd_k) != 104);
   operations(N);
+  full_lanes(N);
   routines(N / 20 + 50);
   printf(bad ? "FAILED\n" : "all right\n");
   return bad != 0;

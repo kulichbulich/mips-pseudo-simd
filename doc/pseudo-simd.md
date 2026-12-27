@@ -811,6 +811,29 @@ q            │ 00 │ B2 │ G2 │ R2 │ 00 │ B0 │ G0 │ R0 │  pixels
              └────┴────┴────┴────┴────┴────┴────┴────┘
 ```
 
+**24-bit pixels** have no empty byte: eight of them are 24 bytes, three registers. Load eight reds, eight greens and eight blues, or calculate them, as even and odd bytes. `re`, `ge` and `be` are the colours of the pixels 0, 2, 4 and 6, and `ro`, `go` and `bo` those of 1, 3, 5 and 7:
+
+```c
+a = re << 8 | ge;  b = be << 8 | ro;  c = go << 8 | bo;       /* the bytes in pairs, as they are needed */
+p = (a & ODD) | ((b >> 16) & EVEN);
+q = (c & ODD) | (a & EVEN);
+r = ((b << 16) & ODD) | (c & EVEN);
+```
+
+```
+                 ┌────┬────┬────┬────┬────┬────┬────┬────┐
+a = re << 8 | ge │ R0 │ G0 │ R2 │ G2 │ R4 │ G4 │ R6 │ G6 │  red and green of the pixels 0, 2, 4, 6
+b = be << 8 | ro │ B0 │ R1 │ B2 │ R3 │ B4 │ R5 │ B6 │ R7 │  their blue, and red of 1, 3, 5, 7
+c = go << 8 | bo │ G1 │ B1 │ G3 │ B3 │ G5 │ B5 │ G7 │ B7 │  green and blue of 1, 3, 5, 7
+                 ├────┼────┼────┼────┼────┼────┼────┼────┤
+p                │ R0 │ G0 │ B0 │ R1 │ R4 │ G4 │ B4 │ R5 │  the first and the fourth word of the picture
+q                │ G1 │ B1 │ R2 │ G2 │ G5 │ B5 │ R6 │ G6 │  the second and the fifth
+r                │ B2 │ R3 │ G3 │ B3 │ B6 │ R7 │ G7 │ B7 │  the third and the sixth
+                 └────┴────┴────┴────┴────┴────┴────┴────┘
+```
+
+Each half of `p`, `q` and `r` is one 32-bit word of the picture. Store the upper halves of the three first, then the lower ones. This has 26 instructions for eight pixels, the six stores among them; storing 24 bytes one by one has 24, but each of them has to be taken out of its lane first. In the library it is `psimd_store_rgb24`, for both byte orders.
+
 ### All operations at a glance
 
 All were checked against plain C, on the PC with 4 million random inputs each and with fewer on IRIX. "Instr." is what GCC 16 makes of it for `-march=mips3`, without loading the constants. "Function" is the name in the library, without its prefix `psimd_`. A real SIMD unit takes one instruction for each, except where noted.
@@ -825,6 +848,8 @@ All were checked against plain C, on the PC with 4 million random inputs each an
 | Limit to 0..255, for numbers up to 511 | `limit511` | `pmaxsw`, `pminsw` | see above | 10 |
 | Limit to 0..255, for any number | `limit` | `packuswb` | see above | 11 |
 | Add, limited to -32768..32767 (as in memory) | `add_sat` | `paddsw` | see above | 10 + branch, 9 more if it limits |
+| Subtract, limited to -32768..32767 (as in memory) | `sub_sat` | `psubsw` | as `add_sat`, with the difference of "Eight lanes of 8 bits" | 9 + branch, 9 more if it limits |
+| Add, subtract modulo 65536, any numbers (as in memory) | `add16`, `sub16` | `paddw`, `psubw` | see "Eight lanes of 8 bits" | 6 |
 | Is any number outside 0..255? | `outside255` | `packuswb`, compare | `a & HIGH` is not 0 | 1 + branch |
 | Multiply by a constant c, divide by 256 | `scale` | two or more | see above | 26 for c = 362, 24 as 181 / 128 |
 | Multiply by two factors, one for lanes 3 and 1, one for 2 and 0, divide by 256 | `scale2` | several | see above | 16, two of them `dmult` |
@@ -837,15 +862,26 @@ All were checked against plain C, on the PC with 4 million random inputs each an
 | a where m is 0xFFFF, b where m is 0 (separate form) | `select` | `pand`, `pandn`, `por` | `b ^ ((a ^ b) & m)` | 3 |
 | Larger, smaller of a and b | `max`, `min` | `pmaxsw`, `pminsw` | see above | 7 |
 | Absolute value | `abs` | `pabsw` (SSSE3) | see above | 6 |
-| Average, rounded down (separate form) | `avg` | `pavgw` rounds up | `(a & b) + (((a ^ b) >> 1) & ALL4(0x7FFF))` | 5 |
+| Average, rounded down (separate form) | `avg` | none | `(a & b) + (((a ^ b) >> 1) & ALL4(0x7FFF))` | 5 |
+| Average, rounded up (separate form) | `avg_up` | `pavgw` | `(a \| b) - (((a ^ b) >> 1) & ALL4(0x7FFF))` | 5 |
+| 0x8000 where a >= b, any numbers (as in memory) | `ge16` | `pcmpgtw` | see "Eight lanes of 8 bits" | 8 |
+| Larger, smaller of any a and b (as in memory) | `max16`, `min16` | `pmaxsw`, `pminsw` | see "Eight lanes of 8 bits" | 13 |
+| Divide by 255, rounded to the nearest, for 0 to 65025 | `div255` | several | `t = a + ALL4(128); ((t + ((t >> 8) & LOW)) >> 8) & LOW` | 7 |
 | Multiply by a variable, four products that fit into the lanes | `mul` | `pmullw` | `a * (v4) (long long) f` | 2, one a `dmult` |
 | Mix two pictures, `(a * t + b * (256 - t)) / 256` | `mix_pixels` | several | see above | 7, one a `dmult` |
 | Sum of the four numbers (separate form, sum below 65536) | `total` | several | `t = a + (a >> 32); t += t >> 16; sum = t & 0xFFFF;` | 5 |
+| Sums of neighbours: lanes 3 + 2 and lanes 1 + 0, in 32 bits each (separate form) | `add_pairs` | `pmaddwd` with 1 | `(a & EVEN) + ((a >> 16) & EVEN)` | 4 |
+| Bit 15 of the four lanes as four bits | `movemask4` | `pmovmskb` | `f >>= 15; f \|= f >> 15; f \|= f >> 30; f & 15` | 6 |
+| Exchange lane 3 with 2 and lane 1 with 0 | `swap_pairs` | `pshuflw` | `((a >> 16) & EVEN) \| ((a & EVEN) << 16)` | 5 |
+| Exchange the two halves | `swap_halves` | `pshuflw` | `(a << 32) \| (a >> 32)` | 3 |
+| The four lanes in the opposite order | `reverse4` | `pshuflw` | both, one after the other | 8 |
+| Exchange the two bytes of each lane | `swap_bytes16` | several | `((a >> 8) & LOW) \| ((a & LOW) << 8)` | 5 |
 | Transpose 4x4 | `transpose` | 8 unpacks (MMX) | see above | 24 |
 
-Two of these are not explained above:
+Three of these are not explained above:
 
 - **Sum of the four numbers:** `a + (a >> 32)` adds the upper half to the lower one, so that lanes 1 and 0 hold `a3 + a1` and `a2 + a0`. The second step adds these two, and the mask takes lane 0. The upper lanes contain leftovers.
+- **Dividing by 255** is what blending with an alpha of 0 to 255 needs. 1/255 is 257/65536 with an error of 1/65536 of itself, and `t * 257 / 65536` is `(t + t / 256) / 256`. For every number from 0 to 255 * 255 this gives the exact result. All of them were tried.
 - **a differs from b:** `d` is 0 where they are equal. `(d | BIAS) - ONE` keeps bit 15 unless the lower 15 bits of `d` are all 0, and `d` itself supplies the case where only bit 15 differs. BIAS is set first so that the subtraction never has to borrow from the lane above.
 
 The sum of the four numbers is also `(a * ONE) >> 48`, in 3 instructions. One of them is a `dmult`, and on an R10000 that form took 46 ns against 12 ns for the one in the table.
@@ -858,24 +894,144 @@ Nothing fixes the width at 16 bits. The rules stay the same: enough room for eve
 
 ### Eight lanes of 8 bits
 
-There is no room for a sign or a carry, so only a few operations are worth it:
+A pixel fills its byte: 0 to 255 is everything a byte can hold. There is no room for a carry and none for a sign. Two ways lead out of this:
+
+- **Give the numbers room.** Take every second byte into 16-bit lanes, as in the first loop. Then everything of the chapter "Operations" works, but there are two registers to calculate with instead of one.
+- **Stay with eight bytes and work out the bit that has no room.** This section shows how. It is the better way for adding, comparing, limiting and averaging, but it does not help with multiplying.
 
 ```c
-#define L7 0x7F7F7F7F7F7F7F7FULL
-#define H1 0x8080808080808080ULL
-sum     = ((a & L7) + (b & L7)) ^ ((a ^ b) & H1);     /* modulo 256; 6 instructions */
-average = (a & b) + (((a ^ b) >> 1) & L7);            /* (a + b) / 2, rounded down; 5 instructions */
+#define L7   0x7F7F7F7F7F7F7F7FULL        /* the lower seven bits of every byte */
+#define H1   0x8080808080808080ULL        /* the upper bit */
+#define ONE8 0x0101010101010101ULL
+#define ALL8(x) ((v4) (x) * ONE8)         /* the same number in all eight bytes */
 ```
 
-- **Sum:** the upper bit of every byte is left out of the addition, so that no carry can leave the byte. `^` puts it back in, because adding single bits without a carry is an exclusive or.
-- **Average:** `a & b` are the bits both have, `a ^ b` those only one has. So `a + b` is `2 * (a & b) + (a ^ b)`, and half of it needs no ninth bit. `L7` removes the bit that the shift brings in from the byte above.
-
-The average is the useful one: it halves a picture or mixes two of them half and half, eight pixels at a time.
-
-Three tests work on eight bytes at once as well. Each gives 0x80 in every byte for which it holds:
+#### Adding and subtracting modulo 256
 
 ```c
-#define ONE8 0x0101010101010101ULL
+s   = (a & L7) + (b & L7);                /* the upper bits stay out of the addition */
+sum = s ^ ((a ^ b) & H1);                 /* and are added by themselves; 6 instructions */
+```
+
+```
+                        ┌────┬────┬────┬────┬────┬────┬────┬────┐
+a                       │ c8 │ 10 │ 80 │ ff │ 00 │ 64 │ 7f │ 3c │  200, 16, 128, 255, 0, 100, 127, 60
+b                       │ 64 │ 20 │ 80 │ 01 │ 05 │ c8 │ 01 │ 3c │  100, 32, 128, 1, 5, 200, 1, 60
+                        ├────┼────┼────┼────┼────┼────┼────┼────┤
+s = (a & L7) + (b & L7) │ ac │ 30 │ 00 │ 80 │ 05 │ ac │ 80 │ 78 │  at most 7f + 7f = fe: nothing leaves a byte
+(a ^ b) & H1            │ 80 │ 00 │ 00 │ 80 │ 00 │ 80 │ 00 │ 00 │  the two upper bits added, without a carry
+s ^ that                │ 2c │ 30 │ 00 │ 00 │ 05 │ 2c │ 80 │ 78 │  44, 48, 0, 0, 5, 44, 128, 120
+                        └────┴────┴────┴────┴────┴────┴────┴────┘
+```
+
+Without the upper bits no sum can be larger than `fe`, so nothing is carried into the next byte. `^` puts the upper bits back in, because adding single bits without a carry is an exclusive or. The third byte shows what is lost: 128 + 128 is 256, and 0 stays.
+
+Subtracting works the same way. The upper bit of `a` is set and that of `b` is left out, so that no byte has to borrow. Then the upper bit is put right:
+
+```c
+t          = (a | H1) - (b & L7);
+difference = t ^ ~((a ^ b) | L7);         /* 6 instructions */
+```
+
+#### The ninth bit
+
+The sum above is wrong for 200 + 100, and the byte does not say so. The missing information is the carry, a ninth bit. The same bit answers which of two bytes is larger. It can be worked out from three bits that are there: the upper bits of `a` and `b`, and the upper bit of `s` or `t`, which tells what the lower seven bits did.
+
+| Upper bit of a | of b | Is there a carry? | Is a >= b? |
+|---|---|---|---|
+| 0 | 0 | no: at most 127 + 127 | as the lower bits say: `t` |
+| 1 | 1 | yes: at least 128 + 128 | as the lower bits say: `t` |
+| 0 | 1 | if the lower bits carried: `s` | no |
+| 1 | 0 | if the lower bits carried: `s` | yes |
+
+Both columns have the same form. If the upper bits are the same, one source decides, and if they differ, the other. "x, but y where m is 1" is `x ^ ((x ^ y) & m)`, the choosing from "Comparing and choosing", and `a ^ b` is the `m` here:
+
+```c
+carry = (a ^ ((a ^ s) & (a ^ b))) & H1;   /* a's bit where they are the same, s where they differ */
+ge    = (t ^ ((t ^ a) & (a ^ b))) & H1;   /* t where they are the same, a's bit where they differ */
+```
+
+**Adding with a limit of 255.** Where there was a carry, the byte becomes `ff`. This continues the picture above:
+
+```c
+sum |= (carry << 1) - (carry >> 7);       /* 14 instructions altogether */
+```
+
+```
+                            ┌────┬────┬────┬────┬────┬────┬────┬────┐
+s ^ ((a ^ b) & H1)          │ 2c │ 30 │ 00 │ 00 │ 05 │ 2c │ 80 │ 78 │  the sum modulo 256, as above
+carry                       │ 80 │ 00 │ 80 │ 80 │ 00 │ 80 │ 00 │ 00 │  80 where the sum is above 255
+(carry << 1) - (carry >> 7) │ ff │ 00 │ ff │ ff │ 00 │ ff │ 00 │ 00 │  100 - 1 = ff: a mask
+both joined with |          │ ff │ 30 │ ff │ ff │ 05 │ ff │ 80 │ 78 │  255, 48, 255, 255, 5, 255, 128, 120
+                            └────┴────┴────┴────┴────┴────┴────┴────┘
+```
+
+`carry << 1` is the bit just above the byte and `carry >> 7` the lowest one in it. Their difference is every bit in between, as with `(m << 16) - m` in 16-bit lanes. What the uppermost byte shifts out of the register is missing, and that does no harm: the subtraction borrows it from outside.
+
+**Comparing, and the larger of two numbers:**
+
+```c
+m      = (ge << 1) - (ge >> 7);
+larger = b ^ ((a ^ b) & m);               /* 13 instructions; a ^ ((a ^ b) & m) is the smaller one */
+```
+
+```
+                          ┌────┬────┬────┬────┬────┬────┬────┬────┐
+a                         │ c8 │ 10 │ 80 │ ff │ 00 │ 64 │ 7f │ 3c │  200, 16, 128, 255, 0, 100, 127, 60
+b                         │ 64 │ 20 │ 80 │ 01 │ 05 │ c8 │ 01 │ 3c │  100, 32, 128, 1, 5, 200, 1, 60
+                          ├────┼────┼────┼────┼────┼────┼────┼────┤
+t = (a | H1) - (b & L7)   │ 64 │ 70 │ 80 │ fe │ 7b │ 9c │ fe │ 80 │  80 and more: a's lower bits >= b's
+ge                        │ 80 │ 00 │ 80 │ 80 │ 00 │ 00 │ 80 │ 80 │  80 where a >= b
+m = (ge << 1) - (ge >> 7) │ ff │ 00 │ ff │ ff │ 00 │ 00 │ ff │ ff │  ff where a >= b
+b ^ ((a ^ b) & m)         │ c8 │ 20 │ 80 │ ff │ 05 │ c8 │ 7f │ 3c │  the larger: 200, 32, 128, 255, 5, 200, 127, 60
+                          └────┴────┴────┴────┴────┴────┴────┴────┘
+```
+
+Three more follow from the same bit:
+
+- **Subtracting with a limit of 0:** `difference & m`. Where `b` is larger, 0 stays.
+- **The distance |a - b|:** `larger - (larger ^ a ^ b)`. The larger number `^ a ^ b` is the smaller one. No byte can borrow, so this subtraction needs no masks.
+- **Bytes with a sign, -128..127:** where the upper bits differ, the number whose bit is set is now the smaller one. So `b`'s bit decides instead of `a`'s: `(t ^ ((t ^ b) & (a ^ b))) & H1`.
+
+**The same for four full lanes of 16 bits.** Nothing in this depends on the width. With `ALL4(0x7FFF)` for `L7` and `BIAS` for `H1` it compares and adds any four `short` as they are in memory. `max` and `min` of the chapter "Operations" are shorter, but they need `a - b` to fit into the lane. In the library, names that end in `8` are for bytes and names that end in `16` for full 16-bit lanes. `psimd_any_carry`, `psimd_any_ge` and `psimd_any_ge_signed` are the three formulas for any width.
+
+#### Averages
+
+```c
+down = (a & b) + (((a ^ b) >> 1) & L7);   /* (a + b) / 2; 5 instructions */
+up   = (a | b) - (((a ^ b) >> 1) & L7);   /* (a + b + 1) / 2; 5 instructions */
+```
+
+`a & b` are the bits both have, `a ^ b` those only one has. So `a + b` is `2 * (a & b) + (a ^ b)`, and half of it needs no ninth bit. `L7` removes the bit that the shift brings in from the byte above. For the second line, `a + b` is also `2 * (a | b) - (a ^ b)`. Video formats ask for the average rounded up.
+
+**The average of four** needs ten bits for the sum. Take each byte apart instead. The upper six bits, already divided by 4, and the lower two are added separately, and both sums fit:
+
+```c
+upper = ((a >> 2) & ALL8(0x3F)) + ((b >> 2) & ALL8(0x3F)) + ...;       /* all four */
+lower = (a & ALL8(3)) + (b & ALL8(3)) + ... + ALL8(2);                 /* 2 rounds */
+r     = upper + ((lower >> 2) & ALL8(3));                              /* 26 instructions */
+```
+
+```
+                            ┌────┬────┬────┬────┬────┬────┬────┬────┐
+a                           │ c8 │ 10 │ 80 │ ff │ 00 │ 64 │ 7f │ 3c │  200, 16, 128, 255, 0, 100, 127, 60
+b                           │ 64 │ 20 │ 80 │ ff │ 05 │ c8 │ 01 │ 3c │  100, 32, 128, 255, 5, 200, 1, 60
+c                           │ 65 │ 21 │ 7f │ ff │ 00 │ 64 │ 00 │ 3d │  101, 33, 127, 255, 0, 100, 0, 61
+d                           │ 66 │ 23 │ 80 │ fe │ 00 │ 64 │ 00 │ 3d │  102, 35, 128, 254, 0, 100, 0, 61
+                            ├────┼────┼────┼────┼────┼────┼────┼────┤
+upper                       │ 7d │ 1c │ 7f │ fc │ 01 │ 7d │ 1f │ 3c │  the four (x >> 2) & 3f added: at most fc
+lower                       │ 05 │ 06 │ 05 │ 0d │ 03 │ 02 │ 06 │ 04 │  the four x & 03 added, and 2: at most 0e
+upper + ((lower >> 2) & 03) │ 7e │ 1d │ 80 │ ff │ 01 │ 7d │ 20 │ 3d │  126, 29, 128, 255, 1, 125, 32, 61
+                            └────┴────┴────┴────┴────┴────┴────┴────┘
+```
+
+This makes a picture half as large, or finds the pixel between four others. The shorter way, `up(up(a, b), up(c, d))`, is 1 too large for some numbers: 0, 1, 0, 0 give 1 instead of 0. Any weights with a small sum work like this. `(3 * a + b + 2) / 4`, which smooths the colours of a JPEG picture, has 20 instructions.
+
+#### Which bytes are 0, the same, or 255?
+
+Each of these gives 0x80 in every byte for which it holds:
+
+```c
 zero  = ~(((x & L7) + L7) | x) & H1;                  /* bytes that are 0; 4 instructions */
 equal = ~((((a ^ b) & L7) + L7) | (a ^ b)) & H1;      /* bytes in which a and b are the same; 5 instructions */
 full  = ((y & L7) + ONE8) & y & H1;                   /* bytes that are 255; 4 instructions */
@@ -896,10 +1052,67 @@ that & y & H1         │ 00 │ 00 │ 00 │ 80 │ 00 │ 80 │ 00 │ 80 �
 - **Zero:** the lower seven bits `+ 7f` reach 80 unless they are all 0, and `| x` adds the upper bit of the byte itself. So the upper bit of the result is clear only where the whole byte is 0. No sum is above ff, so nothing is carried into the next byte.
 - **Equal:** `a ^ b` is 0 in the bytes where they are the same. `ALL8(value)` as `b` looks for one value.
 - **Full:** the lower seven bits `+ 1` reach 80 only if all seven are set, and the byte's own upper bit has to be set too.
-- **What they are for:** one comparison with 0 answers "is any of these eight bytes ...?". That is the end of a string, a value that is searched for, or a byte that needs special care (the next section). MIPS III and IV have no instruction that finds the first bit that is set. So which byte it was has to be found with shifts, or by going through the eight bytes one by one. That costs little as long as a hit is rare.
-- `(m - (m >> 7)) | m` makes 0xFF of each 0x80 if a mask for choosing is needed.
+- **What they are for:** one comparison with 0 answers "is any of these eight bytes ...?". That is the end of a string, a value that is searched for, or a byte that needs special care (the next section).
 
-In the library these are `psimd_zero8`, `psimd_equal8` and `psimd_full8`.
+**Which byte was it?** MIPS III and IV have no instruction that finds the first bit that is set. So the first flag is copied into every byte behind it, and these are counted. On an SGI, "behind" in memory is further down in the register:
+
+```c
+f |= f >> 8; f |= f >> 16; f |= f >> 32;  /* the first flag and every byte behind it */
+f >>= 7;
+f += f >> 8; f += f >> 16; f += f >> 32;  /* how many are there? */
+first = 8 - (f & 15);                     /* 0 to 7, or 8 if there was none; 16 instructions */
+```
+
+```
+             ┌────┬────┬────┬────┬────┬────┬────┬────┐
+f            │ 00 │ 00 │ 00 │ 80 │ 00 │ 00 │ 80 │ 00 │  from a test: bytes 3 and 6 (from 0) passed it
+f |= f >> 8  │ 00 │ 00 │ 00 │ 80 │ 80 │ 00 │ 80 │ 80 │  each flag also in the byte behind it
+f |= f >> 16 │ 00 │ 00 │ 00 │ 80 │ 80 │ 80 │ 80 │ 80 │  and in the next two
+f |= f >> 32 │ 00 │ 00 │ 00 │ 80 │ 80 │ 80 │ 80 │ 80 │  the first flag and everything behind it
+             ├────┼────┼────┼────┼────┼────┼────┼────┤
+f >>= 7      │ 00 │ 00 │ 00 │ 01 │ 01 │ 01 │ 01 │ 01 │  ones, to be counted
+f += f >> 8  │ 00 │ 00 │ 00 │ 01 │ 02 │ 02 │ 02 │ 02 │  pairs
+f += f >> 16 │ 00 │ 00 │ 00 │ 01 │ 02 │ 03 │ 04 │ 04 │  groups of four
+f += f >> 32 │ 00 │ 00 │ 00 │ 01 │ 02 │ 03 │ 04 │ 05 │  the last byte is the sum: 5, and 8 - 5 = 3
+             └────┴────┴────┴────┴────┴────┴────┴────┘
+```
+
+The second half alone, from `f >>= 7`, counts the flags. On a PC the first byte in memory is at the lower end, and `(f - 1) & ~f & H1` are the flags in front of it.
+
+#### Shifts, and what is not worth it
+
+- **Shifting each byte:** `(x >> n) & ALL8(0xFF >> n)` and `(x << n) & ALL8((0xFF << n) & 0xFF)`: the shift and the mask. For bytes with a sign, copies of the upper bit go in from above: with `h = x & H1`, `| ((h - (h >> n)) << 1)`.
+- **Multiplying:** eight products of 16 bits do not fit into one register. Take the bytes apart as in the first loop.
+- **Exchanging single bytes by a list** (`pshufb`): every byte needs a shift and a mask of its own, as in an ordinary loop.
+
+#### All operations on bytes at a glance
+
+"Instr." is again what GCC 16 makes for `-march=mips3`, without loading the constants. Divide it by eight for one pixel.
+
+| Operation | Function | SSE2 | Instr. |
+|---|---|---|---|
+| Add, subtract modulo 256 | `add8`, `sub8` | `paddb`, `psubb` | 6 |
+| Add, limited to 255 | `add_sat8` | `paddusb` | 14 |
+| Subtract, limited to 0 | `sub_sat8` | `psubusb` | 15 |
+| Add, subtract, limited to -128..127 | `add_sat8_signed`, `sub_sat8_signed` | `paddsb`, `psubsb` | 19, 18 |
+| Average, rounded down | `avg8` | none | 5 |
+| Average, rounded up | `avg8_up` | `pavgb` | 5 |
+| Average of four, rounded to the nearest | `avg8_of4` | several | 26 |
+| (3 * a + b + round) / 4 | `avg8_3to1` | several | 20 |
+| 0x80 where a >= b, without and with signs | `ge8`, `ge8_signed` | `pmaxub` and `pcmpeqb`; `pcmpgtb` | 8 |
+| 0xFF from each 0x80 | `mask8` | the comparison gives it | 3 |
+| Larger, smaller | `max8`, `min8` | `pmaxub`, `pminub` | 13 |
+| Distance of a and b | `absdiff8` | several | 15 |
+| 0x80 where the byte is 0, where a and b are the same, where it is 255 | `zero8`, `equal8`, `full8` | `pcmpeqb` | 4, 5, 4 |
+| 0xFF where the byte is not 0 | `nonzero8` | `pcmpeqb`, inverted | 7 |
+| Shift left, right by n | `shl8`, `shr8` | none | 2 |
+| Shift right by n, with a sign | `shr8_signed` | none | 7 |
+| The sum of the eight bytes | `total8` | `psadbw` with 0 | 9 |
+| The eight flags 0x80 as eight bits | `movemask8` | `pmovmskb` | 8 |
+| How many flags are set | `count8` | several | 8 |
+| Which byte in memory is the first with a flag | `first8` | `pmovmskb`, `bsf` | 16 |
+
+All were checked against plain C with 4 million random inputs each on the PC, with fewer on IRIX.
 
 ### One lane of 64 bits: a stream of bits
 
@@ -1046,7 +1259,7 @@ The middle has 25 instructions for four numbers, and 37 if it has to limit. The 
 
 Breaking one of these gives wrong results, often only for some inputs, and usually without a crash.
 
-1. **Every lane has to be within -32768..32767 whenever BIAS is added to take the lanes apart** (0..65535 if no number can be negative and BIAS is not used). Nothing saturates by itself and nothing warns (`psimd_add_sat()` is the exception, and it takes numbers as they are in memory). An overflow also damages the lane above. Between two such points, additions, subtractions, left shifts and multiplications may go out of the range if the result comes back into it; when in doubt, keep every intermediate result within it.
+1. **Every lane has to be within -32768..32767 whenever BIAS is added to take the lanes apart** (0..65535 if no number can be negative and BIAS is not used). Nothing saturates by itself and nothing warns. The exceptions are the functions of the library with `_sat` in their names, and they take numbers as they are in memory. An overflow also damages the lane above. Between two such points, additions, subtractions, left shifts and multiplications may go out of the range if the result comes back into it; when in doubt, keep every intermediate result within it.
 2. **Shift right, mask, compare, transpose and store only in separate form.** Add BIAS first. Add, subtract and shift left in sum form.
 3. **After every right shift, mask off the bits that came from the lane above.** `a >> n` alone is always wrong.
 4. **Track the bias.** The sum of two biased registers contains `2 * BIAS`, of four `4 * BIAS`, calculated modulo 2^64 (`2 * BIAS` is `0x0001000100010000`). Subtract that same product. It is cheaper to let the bias travel through several additions and to subtract it once, together with a rounding constant, than to remove it each time. The next section has the bookkeeping.

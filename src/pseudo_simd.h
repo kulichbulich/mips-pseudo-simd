@@ -162,11 +162,13 @@ typedef unsigned int __attribute__((may_alias)) psimd_word32;
 /* A packed structure has no alignment of its own: that is how the compiler
    learns that the address can be anything.  */
 typedef struct { psimd_t v; } __attribute__((packed, may_alias)) psimd_packed;
+typedef struct { unsigned int v; } __attribute__((packed, may_alias)) psimd_packed32;
 #else
 typedef psimd_t psimd_word;
 typedef unsigned int psimd_word32;
 #pragma pack(1)
 typedef struct { psimd_t v; } psimd_packed;
+typedef struct { unsigned int v; } psimd_packed32;
 #pragma pack(0)
 #endif
 #define PSIMD_LOAD(p) (*(const psimd_word *) (p))               /* 8 bytes: four short or eight pixels */
@@ -175,6 +177,8 @@ typedef struct { psimd_t v; } psimd_packed;
 #define PSIMD_STORE32(p, x) (*(psimd_word32 *) (p) = (x))
 #define PSIMD_LOAD_ANY(p) (((const psimd_packed *) (p))->v)     /* 8 bytes from any address */
 #define PSIMD_STORE_ANY(p, x) (((psimd_packed *) (p))->v = (x))
+#define PSIMD_LOAD32_ANY(p) (((const psimd_packed32 *) (p))->v) /* 4 bytes from any address */
+#define PSIMD_STORE32_ANY(p, x) (((psimd_packed32 *) (p))->v = (x))
 
 /* 8 bytes from any address with the first one at the upper end, on both
    byte orders: what a reader of bits wants, because the bits of a file are
@@ -555,6 +559,33 @@ PSIMD_INLINE psimd_t psimd_add_sat(const psimd_k *k, psimd_t a, psimd_t b)
   return s;
 }
 
+/* a - b, limited to -32768..32767 (SSE2: psubsw).  Everything else as in
+   psimd_add_sat.  The upper bit of a is set and that of b left out, so that
+   no lane borrows from the next one.  */
+PSIMD_INLINE psimd_t psimd_sub_sat(const psimd_k *k, psimd_t a, psimd_t b)
+{                                               /* a: 7530 8ad0 03e8 fffb, b: d8f0 2710 f448 0007 */
+  psimd_t x = a ^ b,
+          d = ((a | k->bias) - (b & k->k7fff)) ^ ~(x | k->k7fff),
+                                                /* 9c40 63c0 0fa0 fff4  each lane modulo 65536 */
+  /* Too large or too small: a and b have different signs, and d has not a's.  */
+          over = x & (a ^ d) & k->bias;         /* 8000 8000 0000 0000 */
+  if (over != 0) {
+    psimd_t m = (over - (over >> 15)) | over,
+            end = k->k7fff + ((a >> 15) & k->one);
+    d ^= (d ^ end) & m;                         /* 7fff 8000 0fa0 fff4  32767, -32768, 4000, -12 */
+  }
+  return d;
+}
+
+/* a + b and a - b modulo 65536 for four `short` as they are in memory, with
+   no limit on the numbers (SSE2: paddw, psubw).  For numbers whose results
+   fit the sum form is cheaper, above all where several additions follow each
+   other.  */
+PSIMD_INLINE psimd_t psimd_add16(const psimd_k *k, psimd_t a, psimd_t b)
+{ return ((a & k->k7fff) + (b & k->k7fff)) ^ ((a ^ b) & k->bias); }
+PSIMD_INLINE psimd_t psimd_sub16(const psimd_k *k, psimd_t a, psimd_t b)
+{ return ((a | k->bias) - (b & k->k7fff)) ^ ~((a ^ b) | k->k7fff); }
+
 /* Sum of the four lanes.  Separate form; the sum has to be below 65536.  */
 PSIMD_INLINE unsigned int psimd_total(psimd_t u)
 {                                       /* 7, 300, 1, 5: */
@@ -570,6 +601,27 @@ PSIMD_INLINE unsigned int psimd_total(psimd_t u)
 PSIMD_INLINE psimd_t psimd_avg(const psimd_k *k, psimd_t a, psimd_t b)
 { return (a & b) + (((a ^ b) >> 1) & k->k7fff); }
 
+/* (a + b + 1) / 2: the same rounded up (SSE2: pavgw).  a | b is a + b
+   without the bits both have; half of the bits only one has is taken off
+   again.  */
+PSIMD_INLINE psimd_t psimd_avg_up(const psimd_k *k, psimd_t a, psimd_t b)
+{ return (a | b) - (((a ^ b) >> 1) & k->k7fff); }
+
+/* x / 255, rounded to the nearest, exact, for x from 0 to 65025 = 255 * 255
+   in each lane.  What blending with an alpha of 0..255 needs, for example
+   psimd_div255 (k, x * alpha + y * (255 - alpha)).  */
+PSIMD_INLINE psimd_t psimd_div255(const psimd_k *k, psimd_t x)
+{
+  psimd_t t = x + (k->one << 7);                /* + 128 rounds */
+  return ((t + ((t >> 8) & k->low)) >> 8) & k->low;     /* t * 257 / 65536 */
+}
+
+/* Sums of neighbours: lane 3 + lane 2 in the upper half of the register,
+   lane 1 + lane 0 in the lower one, with 32 bits of room each.  Separate
+   form.  */
+PSIMD_INLINE psimd_t psimd_add_pairs(const psimd_k *k, psimd_t u)
+{ return (u & k->even) + ((u >> 16) & k->even); }
+
 /* ---- 16-bit lanes: comparing and choosing ------------------------------- */
 
 /* 1 where a >= b, otherwise 0.  Sum form; a - b has to fit into a lane.
@@ -580,6 +632,23 @@ PSIMD_INLINE psimd_t psimd_avg(const psimd_k *k, psimd_t a, psimd_t b)
      >> 15, & 1                0000 0001 0000 0000    only 300 is >= 10  */
 PSIMD_INLINE psimd_t psimd_ge(const psimd_k *k, psimd_t a, psimd_t b)
 { return ((a - b + k->bias) >> 15) & k->one; }
+
+/* 0x8000 where a >= b, otherwise 0, for any four `short` as they are in
+   memory: a - b does not have to fit.  psimd_mask15 makes 0xFFFF of the
+   0x8000.  How it works is at psimd_any_ge, below.  */
+PSIMD_INLINE psimd_t psimd_ge16(const psimd_k *k, psimd_t a, psimd_t b)
+{
+  psimd_t t = (a | k->bias) - (b & k->k7fff);
+  return (t ^ ((t ^ b) & (a ^ b))) & k->bias;
+}
+
+/* Larger and smaller of any two `short` as they are in memory (SSE2:
+   pmaxsw, pminsw).  psimd_max and psimd_min are shorter, but a - b has to
+   fit into a lane there.  */
+PSIMD_INLINE psimd_t psimd_max16(const psimd_k *k, psimd_t a, psimd_t b)
+{ psimd_t f = psimd_ge16(k, a, b); return b ^ ((a ^ b) & ((f << 1) - (f >> 15))); }
+PSIMD_INLINE psimd_t psimd_min16(const psimd_k *k, psimd_t a, psimd_t b)
+{ psimd_t f = psimd_ge16(k, a, b); return a ^ ((a ^ b) & ((f << 1) - (f >> 15))); }
 
 /* 1 where a differs from b, otherwise 0.  Separate form.  */
 PSIMD_INLINE psimd_t psimd_ne(const psimd_k *k, psimd_t a, psimd_t b)
@@ -602,6 +671,16 @@ PSIMD_INLINE psimd_t psimd_mask15(const psimd_k *k, psimd_t u)
 {
   psimd_t t = u & k->bias;              /* 8000 or 0 */
   return (t - (t >> 15)) | t;           /* 7fff | 8000 = ffff, or 0 */
+}
+
+/* Bit 15 of the four lanes -> four bits; lane 3 gives bit 3.  The other bits
+   of the lanes have to be 0, as after psimd_ge16.  */
+PSIMD_INLINE unsigned int psimd_movemask4(psimd_t f)
+{
+  f >>= 15;                             /* bit 0 of each lane */
+  f |= f >> 15;                         /* bits 0 and 1 of lanes 0 and 2 */
+  f |= f >> 30;                         /* bits 0 to 3 of lane 0 */
+  return (unsigned int) (f & 15);
 }
 
 /* a where the mask has ones, b where it has zeros.  Any lane width.
@@ -647,6 +726,22 @@ PSIMD_INLINE void psimd_transpose_rows(const psimd_k *k, psimd_t *r0, psimd_t *r
   psimd_transpose(k, r3, r2, r1, r0);
 #endif
 }
+
+/* The four lanes in another order.  Separate form, or as in memory.
+     d c b a  ->  psimd_swap_pairs   c d a b
+                  psimd_swap_halves  b a d c
+                  psimd_reverse4     a b c d  */
+PSIMD_INLINE psimd_t psimd_swap_pairs(const psimd_k *k, psimd_t u)
+{ return ((u >> 16) & k->even) | ((u & k->even) << 16); }
+PSIMD_INLINE psimd_t psimd_swap_halves(psimd_t u)
+{ return (u << 32) | (u >> 32); }
+PSIMD_INLINE psimd_t psimd_reverse4(const psimd_k *k, psimd_t u)
+{ return psimd_swap_pairs(k, psimd_swap_halves(u)); }
+
+/* The two bytes of each lane exchanged: 16-bit samples of the other byte
+   order, as in a WAV file on an SGI.  */
+PSIMD_INLINE psimd_t psimd_swap_bytes16(const psimd_k *k, psimd_t x)
+{ return ((x >> 8) & k->low) | ((x & k->low) << 8); }
 
 /* ---- bytes and pixels --------------------------------------------------- */
 
@@ -704,7 +799,93 @@ PSIMD_INLINE void psimd_join_rgb(const psimd_k *k, psimd_t r, psimd_t g, psimd_t
   *p20 = r ^ (t << 16);                 /* 00 B2 G2 R2 00 B0 G0 R0 */
 }
 
+/* Eight pixels with 24 bits each, red, green and blue in this order in
+   memory, 24 bytes.  All numbers are 0..255 in lanes, the first pixel in
+   lane 3: r0246 holds the red of the pixels 0, 2, 4 and 6, and r1357 that of
+   the other four.  That is how psimd_odd_bytes and psimd_even_bytes take
+   apart eight bytes from psimd_load_first_up.  For blue, green, red exchange
+   the arguments.  `out` has to be a multiple of 4; the _any form takes every
+   address and costs six instructions more.
+
+     re, ge, be: the colours of 0 2 4 6;  ro, go, bo: of 1 3 5 7
+     a = re << 8 | ge     r0 g0 r2 g2 r4 g4 r6 g6
+     b = be << 8 | ro     b0 r1 b2 r3 b4 r5 b6 r7
+     c = go << 8 | bo     g1 b1 g3 b3 g5 b5 g7 b7
+
+   The words of the picture are r0 g0 b0 r1 | g1 b1 r2 g2 | b2 r3 g3 b3, and
+   the same for the pixels 4 to 7: three registers with a word in each half.  */
+#if PSIMD_BIG_ENDIAN
+#define PSIMD_FIRST_UP32(x) ((unsigned int) (x))
+#elif defined(__GNUC__)
+#define PSIMD_FIRST_UP32(x) __builtin_bswap32((unsigned int) (x))
+#else
+#define PSIMD_FIRST_UP32(x) ((unsigned int) ((x) >> 24 & 0xFF) | (unsigned int) ((x) >> 8 & 0xFF00) | \
+  ((unsigned int) (x) & 0xFF00) << 8 | (unsigned int) (x) << 24)
+#endif
+PSIMD_INLINE void psimd_rgb24_words(const psimd_k *k, psimd_t *p, psimd_t *q, psimd_t *r, psimd_t re, psimd_t ge,
+                                    psimd_t be, psimd_t ro, psimd_t go, psimd_t bo)
+{
+  psimd_t a = re << 8 | ge, b = be << 8 | ro, c = go << 8 | bo;
+  *p = (a & k->odd) | ((b >> 16) & k->even);    /* r0 g0 b0 r1 r4 g4 b4 r5 */
+  *q = (c & k->odd) | (a & k->even);            /* g1 b1 r2 g2 g5 b5 r6 g6 */
+  *r = ((b << 16) & k->odd) | (c & k->even);    /* b2 r3 g3 b3 b6 r7 g7 b7 */
+}
+PSIMD_INLINE void psimd_store_rgb24(const psimd_k *k, unsigned char *out, psimd_t r0246, psimd_t g0246, psimd_t b0246,
+                                    psimd_t r1357, psimd_t g1357, psimd_t b1357)
+{
+  psimd_t p, q, r;
+  psimd_rgb24_words(k, &p, &q, &r, r0246, g0246, b0246, r1357, g1357, b1357);
+  PSIMD_STORE32(out, PSIMD_FIRST_UP32(p >> 32)); PSIMD_STORE32(out + 4, PSIMD_FIRST_UP32(q >> 32));
+  PSIMD_STORE32(out + 8, PSIMD_FIRST_UP32(r >> 32)); PSIMD_STORE32(out + 12, PSIMD_FIRST_UP32(p));
+  PSIMD_STORE32(out + 16, PSIMD_FIRST_UP32(q)); PSIMD_STORE32(out + 20, PSIMD_FIRST_UP32(r));
+}
+PSIMD_INLINE void psimd_store_rgb24_any(const psimd_k *k, unsigned char *out, psimd_t r0246, psimd_t g0246, psimd_t b0246,
+                                        psimd_t r1357, psimd_t g1357, psimd_t b1357)
+{
+  psimd_t p, q, r;
+  psimd_rgb24_words(k, &p, &q, &r, r0246, g0246, b0246, r1357, g1357, b1357);
+  PSIMD_STORE32_ANY(out, PSIMD_FIRST_UP32(p >> 32)); PSIMD_STORE32_ANY(out + 4, PSIMD_FIRST_UP32(q >> 32));
+  PSIMD_STORE32_ANY(out + 8, PSIMD_FIRST_UP32(r >> 32)); PSIMD_STORE32_ANY(out + 12, PSIMD_FIRST_UP32(p));
+  PSIMD_STORE32_ANY(out + 16, PSIMD_FIRST_UP32(q)); PSIMD_STORE32_ANY(out + 20, PSIMD_FIRST_UP32(r));
+}
+
+/* ---- lanes that are full: the bit that has no room ---------------------- */
+
+/* Adding two full lanes needs one bit more than a lane has, and so does the
+   question which of them is larger.  That bit can be worked out from three
+   others.  H is the upper bit of every lane and L all its other bits: for
+   bytes k->h1 and k->l7, for 16 bits k->bias and k->k7fff.
+
+     s = (a & L) + (b & L)    nothing leaves a lane.  Its upper bit says
+                              whether the lower bits have carried into it.
+     t = (a | H) - (b & L)    nothing is borrowed from the next lane.  The
+                              upper bit is 1 if the lower bits of a are not
+                              smaller than those of b.
+
+   Carry out of the lane: if the upper bits of a and b are the same, that bit
+   decides (1 + 1 carries, 0 + 0 cannot).  If they differ, the carry from
+   below decides, which is s.
+   a >= b: if the upper bits differ, a's decides.  If they are the same, the
+   lower bits do, which is t.
+
+   "x where m is 0 and y where it is 1" is x ^ ((x ^ y) & m), and a ^ b says
+   where the upper bits differ.  That gives the two functions here.  */
+PSIMD_INLINE psimd_t psimd_any_carry(psimd_t H, psimd_t a, psimd_t b, psimd_t s)
+{ return (a ^ ((a ^ s) & (a ^ b))) & H; }
+PSIMD_INLINE psimd_t psimd_any_ge(psimd_t H, psimd_t a, psimd_t b, psimd_t t)
+{ return (t ^ ((t ^ a) & (a ^ b))) & H; }
+/* With signs only one thing changes: where the upper bits differ, a is the
+   larger one exactly if b is negative, so b's bit decides.  */
+PSIMD_INLINE psimd_t psimd_any_ge_signed(psimd_t H, psimd_t a, psimd_t b, psimd_t t)
+{ return (t ^ ((t ^ b) & (a ^ b))) & H; }
+
 /* ---- eight lanes of 8 bits ---------------------------------------------- */
+
+/* Bytes are 0..255 as they are in memory, unless a name ends with _signed:
+   then they are -128..127.  The examples hold
+
+     a      c8 10 80 ff 00 64 7f 3c     200  16 128 255   0 100 127  60
+     b      64 20 80 01 05 c8 01 3c     100  32 128   1   5 200   1  60  */
 
 /* a + b modulo 256 in each byte.  The upper bit of every byte stays out of
    the addition, so that no carry can leave the byte.  ^ puts it back in:
@@ -712,9 +893,122 @@ PSIMD_INLINE void psimd_join_rgb(const psimd_k *k, psimd_t r, psimd_t g, psimd_t
 PSIMD_INLINE psimd_t psimd_add8(const psimd_k *k, psimd_t a, psimd_t b)
 { return ((a & k->l7) + (b & k->l7)) ^ ((a ^ b) & k->h1); }
 
+/* a - b modulo 256 in each byte (SSE2: psubb).  The upper bit of a is set and
+   that of b left out, so that no byte borrows from the next one, and the
+   last ^ puts it right: ~((a ^ b) | l7) is the upper bit where a and b have
+   the same one.  */
+PSIMD_INLINE psimd_t psimd_sub8(const psimd_k *k, psimd_t a, psimd_t b)
+{ return ((a | k->h1) - (b & k->l7)) ^ ~((a ^ b) | k->l7); }
+
 /* (a + b) / 2, rounded down, in each byte.  See psimd_avg.  */
 PSIMD_INLINE psimd_t psimd_avg8(const psimd_k *k, psimd_t a, psimd_t b)
 { return (a & b) + (((a ^ b) >> 1) & k->l7); }
+
+/* (a + b + 1) / 2 (SSE2: pavgb).  See psimd_avg_up.  Video decoders and the
+   scaling of pictures want this one.  */
+PSIMD_INLINE psimd_t psimd_avg8_up(const psimd_k *k, psimd_t a, psimd_t b)
+{ return (a | b) - (((a ^ b) >> 1) & k->l7); }
+
+/* (a + b + c + d + 2) / 4 in each byte, exact: a pixel of a picture half as
+   large, or a place between four pixels.  The sum needs ten bits.  So every
+   byte is taken apart: the upper six bits add up to 252 at most, the lower
+   two with the rounding to 14.  psimd_avg8_up of two psimd_avg8_up is
+   shorter, but one too large for some numbers.  */
+PSIMD_INLINE psimd_t psimd_avg8_of4(const psimd_k *k, psimd_t a, psimd_t b, psimd_t c, psimd_t d)
+{
+  const psimd_t two = k->one8 << 1, l2 = two | k->one8,         /* 02 and 03 in each byte */
+                l6 = k->l7 ^ (k->one8 << 6);                    /* 3f in each byte */
+  psimd_t upper = ((a >> 2) & l6) + ((b >> 2) & l6) + ((c >> 2) & l6) + ((d >> 2) & l6),
+          lower = (a & l2) + (b & l2) + (c & l2) + (d & l2) + two;
+  return upper + ((lower >> 2) & l2);
+}
+
+/* (3 * a + b + round) / 4 in each byte, exact, in the same way.  round is the
+   same for all bytes, PSIMD_ALL8 (0) to PSIMD_ALL8 (3): what makes a colour
+   picture of half the width smooth again.  */
+PSIMD_INLINE psimd_t psimd_avg8_3to1(const psimd_k *k, psimd_t a, psimd_t b, psimd_t round)
+{
+  const psimd_t l2 = (k->one8 << 1) | k->one8, l6 = k->l7 ^ (k->one8 << 6);
+  psimd_t au = (a >> 2) & l6, al = a & l2,
+          upper = au + (au << 1) + ((b >> 2) & l6),             /* at most 4 * 63 */
+          lower = al + (al << 1) + (b & l2) + round;            /* at most 9 + 3 + 3 */
+  return upper + ((lower >> 2) & l2);
+}
+
+/* 0xFF for each 0x80 of psimd_zero8, psimd_ge8 and so on, for choosing with
+   psimd_select.  80 << 1 is the bit above the byte, 80 >> 7 its lowest one,
+   and their difference is every bit between.  All other bits have to be 0.  */
+PSIMD_INLINE psimd_t psimd_mask8(psimd_t f)
+{ return (f << 1) - (f >> 7); }
+
+/* 0x80 for each byte with a >= b, otherwise 0.  a > b is the opposite of
+   psimd_ge8 (k, b, a): that ^ k->h1.  */
+PSIMD_INLINE psimd_t psimd_ge8(const psimd_k *k, psimd_t a, psimd_t b)
+{ return psimd_any_ge(k->h1, a, b, (a | k->h1) - (b & k->l7)); }        /* 80 00 80 80 00 00 80 80 */
+PSIMD_INLINE psimd_t psimd_ge8_signed(const psimd_k *k, psimd_t a, psimd_t b)
+{ return psimd_any_ge_signed(k->h1, a, b, (a | k->h1) - (b & k->l7)); }
+
+/* Larger and smaller of a and b (SSE2: pmaxub, pminub).  */
+PSIMD_INLINE psimd_t psimd_max8(const psimd_k *k, psimd_t a, psimd_t b)
+{ return psimd_select(psimd_mask8(psimd_ge8(k, a, b)), a, b); }         /* c8 20 80 ff 05 c8 7f 3c */
+PSIMD_INLINE psimd_t psimd_min8(const psimd_k *k, psimd_t a, psimd_t b)
+{ return psimd_select(psimd_mask8(psimd_ge8(k, a, b)), b, a); }         /* 64 10 80 01 00 64 01 3c */
+
+/* |a - b|: the larger one minus the smaller one, so that no byte borrows and
+   the subtraction needs no masks.  The larger ^ (a ^ b) is the smaller.  */
+PSIMD_INLINE psimd_t psimd_absdiff8(const psimd_k *k, psimd_t a, psimd_t b)
+{
+  psimd_t x = a ^ b, larger = b ^ (x & psimd_mask8(psimd_ge8(k, a, b)));
+  return larger - (larger ^ x);                                         /* 64 10 00 fe 05 64 7e 00 */
+}
+
+/* a + b, but 255 where the sum is larger (SSE2: paddusb): light on a picture.  */
+PSIMD_INLINE psimd_t psimd_add_sat8(const psimd_k *k, psimd_t a, psimd_t b)
+{
+  psimd_t s = (a & k->l7) + (b & k->l7);                /* ac 30 00 80 05 ac 80 78  without the upper bits */
+  return (s ^ ((a ^ b) & k->h1))                        /* 2c 30 00 00 05 2c 80 78  the sum modulo 256 */
+         | psimd_mask8(psimd_any_carry(k->h1, a, b, s));/* ff 00 ff ff 00 ff 00 00  where it went over */
+}                                                       /* ff 30 ff ff 05 ff 80 78 */
+
+/* a - b, but 0 where b is larger (SSE2: psubusb): shadow.  */
+PSIMD_INLINE psimd_t psimd_sub_sat8(const psimd_k *k, psimd_t a, psimd_t b)
+{
+  psimd_t t = (a | k->h1) - (b & k->l7);                /* 64 70 80 fe 7b 9c fe 80 */
+  return (t ^ ~((a ^ b) | k->l7))                       /* 64 f0 00 fe fb 9c 7e 00  the difference modulo 256 */
+         & psimd_mask8(psimd_any_ge(k->h1, a, b, t));   /* ff 00 ff ff 00 00 ff ff  where a >= b */
+}                                                       /* 64 00 00 fe 00 00 7e 00 */
+
+/* a + b and a - b for bytes -128..127, limited to that (SSE2: paddsb,
+   psubsb): the filters that smooth the edges of the blocks in video.  See
+   psimd_add_sat; the limit is 7f, or 80 where a is negative.  */
+PSIMD_INLINE psimd_t psimd_add_sat8_signed(const psimd_k *k, psimd_t a, psimd_t b)
+{
+  psimd_t s = psimd_add8(k, a, b), over = (a ^ s) & (b ^ s) & k->h1;
+  return psimd_select(psimd_mask8(over), k->l7 + ((a >> 7) & k->one8), s);
+}
+PSIMD_INLINE psimd_t psimd_sub_sat8_signed(const psimd_k *k, psimd_t a, psimd_t b)
+{
+  psimd_t d = psimd_sub8(k, a, b), over = (a ^ b) & (a ^ d) & k->h1;
+  return psimd_select(psimd_mask8(over), k->l7 + ((a >> 7) & k->one8), d);
+}
+
+/* Each byte shifted by a constant n from 0 to 7: to the left, to the right,
+   and to the right for bytes with a sign, rounding down.  The mask removes
+   what came from the neighbour.  */
+PSIMD_INLINE psimd_t psimd_shl8(psimd_t x, int n)
+{ return (x << n) & PSIMD_ALL8((0xFF << n) & 0xFF); }
+PSIMD_INLINE psimd_t psimd_shr8(psimd_t x, int n)
+{ return (x >> n) & PSIMD_ALL8(0xFF >> n); }
+PSIMD_INLINE psimd_t psimd_shr8_signed(const psimd_k *k, psimd_t x, int n)
+{
+  psimd_t sign = x & k->h1;                             /* 80 or 00 */
+  /* 80 - (80 >> n) is n ones below bit 7, and << 1 moves them to the top.  */
+  return ((x >> n) & PSIMD_ALL8(0xFF >> n)) | ((sign - (sign >> n)) << 1);
+}
+
+/* The sum of the eight bytes, 0 to 2040.  */
+PSIMD_INLINE unsigned int psimd_total8(const psimd_k *k, psimd_t x)
+{ return psimd_total((x & k->low) + ((x >> 8) & k->low)); }
 
 /* 0xFF for each byte that is not 0, otherwise 0.  */
 PSIMD_INLINE psimd_t psimd_nonzero8(const psimd_k *k, psimd_t s)
@@ -727,7 +1021,7 @@ PSIMD_INLINE psimd_t psimd_nonzero8(const psimd_k *k, psimd_t s)
 
 /* 0x80 for each byte that is 0, otherwise 0.  Two instructions less than
    the full mask of psimd_nonzero8, and enough for "is any byte 0?".
-   (m - (m >> 7)) | m makes 0xFF of every 0x80 if a mask is needed.  */
+   psimd_mask8 makes 0xFF of every 0x80 if a mask is needed.  */
 PSIMD_INLINE psimd_t psimd_zero8(const psimd_k *k, psimd_t s)
 {                                       /* 00 41 00 00 00 ff 01 00 */
   return ~(((s & k->l7) + k->l7) | s)   /* 7f c1 7f 7f 7f ff 81 7f  below 80 only where the byte is 0 */
@@ -748,6 +1042,41 @@ PSIMD_INLINE psimd_t psimd_full8(const psimd_k *k, psimd_t s)
 {                                       /* 00 41 7f ff 80 ff fe ff */
   return ((s & k->l7) + k->one8)        /* 01 42 80 80 01 80 7f 80  80 where the lower 7 bits are all set */
          & s & k->h1;                   /* 00 00 00 80 00 80 00 80  and the upper one as well */
+}
+
+/* What the flags 0x80 of psimd_zero8, psimd_equal8, psimd_full8 and psimd_ge8
+   say, as a number.  All other bits have to be 0.
+
+   psimd_movemask8: eight bits, the byte at the upper end gives bit 7 (SSE2:
+   pmovmskb).  For a table with 256 entries.
+   psimd_count8: how many flags are set, 0 to 8.
+   psimd_first8: which byte in the order of the memory is the first one with
+   its flag set, 0 to 7, and 8 if there is none.  MIPS III and IV cannot count
+   zeros at the upper end of a register, so the flag is copied to all bytes
+   behind it, and these are counted.  */
+PSIMD_INLINE unsigned int psimd_movemask8(psimd_t f)
+{
+  f >>= 7;                              /* bit 0 of each byte */
+  f |= f >> 7;                          /* two flags together in the bytes 0, 2, 4, 6 */
+  f |= f >> 14;                         /* four in the bytes 0 and 4 */
+  f |= f >> 28;                         /* eight in byte 0 */
+  return (unsigned int) (f & 0xFF);
+}
+PSIMD_INLINE unsigned int psimd_count8(psimd_t f)
+{
+  f >>= 7;
+  f += f >> 8; f += f >> 16; f += f >> 32;
+  return (unsigned int) (f & 15);
+}
+PSIMD_INLINE unsigned int psimd_first8(const psimd_k *k, psimd_t f)
+{
+#if PSIMD_BIG_ENDIAN
+  (void) k;
+  f |= f >> 8; f |= f >> 16; f |= f >> 32;      /* the first flag and every byte behind it */
+  return 8 - psimd_count8(f);
+#else
+  return psimd_count8((f - 1) & ~f & k->h1);    /* the bytes in front of it */
+#endif
 }
 
 /* ---- two lanes of 32 bits ----------------------------------------------- */

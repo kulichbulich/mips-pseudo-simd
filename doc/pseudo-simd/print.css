@@ -7,6 +7,7 @@ body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; line-height: 1.38; c
 h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 8pt; }
 h2 { font-size: 13.5pt; margin: 16pt 0 5pt; border-bottom: .6pt solid #c2c2c2; padding-bottom: 2pt; }
 h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+h4 { font-size: 9.6pt; margin: 9pt 0 3pt; }
 hr { display: none; }
 p { margin: 5pt 0; orphans: 3; widows: 3; }
 li { margin: 2.5pt 0; }
@@ -37,6 +38,6 @@ th, td { border: .5pt solid #c8c8c8; padding: 2.5pt 5pt; text-align: left; verti
 th { background: #f3f3f3; }
 
 /* what belongs together stays on one page */
-h1, h2, h3 { break-after: avoid; }
+h1, h2, h3, h4 { break-after: avoid; }
 p:has(+ div.sourceCode), p:has(+ pre), p:has(+ table), p:has(+ ul), p:has(+ ol) { break-after: avoid; }
 h2#what-to-remember + ol { break-inside: avoid; }

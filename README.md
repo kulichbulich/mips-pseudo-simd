@@ -16,7 +16,7 @@ daddu a, b    │     11  │     22  │     33  │     44  │  one instructi
 
 It is plain C, with one routine of two instructions in assembler that a program can leave out. It needs the N32 or 64 ABI to be fast. With O32 the routines use their ordinary loops.
 
-This is version 0.1. The licence is MIT: [LICENSE](LICENSE).
+This is version 0.2. New in it are the operations on eight full bytes (adding with a limit, comparing, larger and smaller, distance, averages), the same for any four `short`, and 24-bit pixels. Everything of 0.1 works as before. The licence is MIT: [LICENSE](LICENSE).
 
 ## What is here
 
@@ -24,13 +24,13 @@ This is version 0.1. The licence is MIT: [LICENSE](LICENSE).
 |---|---|
 | [doc/pseudo-simd.md](doc/pseudo-simd.md) | How it works, every operation explained, and when it pays |
 | [src/pseudo_simd.h](src/pseudo_simd.h) | The operations, as inline functions |
-| [src/version.h](src/version.h) | `PSIMD_VERSION`, "0.1"; the header includes it |
+| [src/version.h](src/version.h) | `PSIMD_VERSION`, "0.2"; the header includes it |
 | [src/pseudo_simd.c](src/pseudo_simd.c) | The table of constants and twelve complete routines, each with its ordinary loop as a twin |
 | [src/will_write.s](src/will_write.s) | `psimd_will_write`: the instruction `pref` as a routine, for programs built for MIPS III and for MIPSpro |
 | [src/prefetch.c](src/prefetch.c) | `psimd_prefetch_helps`: is this a processor on which calling that routine pays? |
 | [examples/](examples/) | Ten small programs. Each prints what it does, checks its own results and ends with `ok` |
 | [test/test.c](test/test.c) | Every operation and routine against plain C, with random numbers |
-| [bench/bench.c](bench/bench.c) | Times of the routines against their ordinary loops |
+| [bench/bench.c](bench/bench.c) | Times of the routines and of single operations against ordinary loops |
 | [model/](model/) | Timing models of the R10000 and the R5000, their caches and memory: try instructions without an SGI, measure another SGI, collect the results |
 
 ## Building
@@ -107,14 +107,16 @@ Each function's comment in the header says which form it takes and gives.
 | Group | Functions |
 |---|---|
 | In and out | `psimd_set4`, `psimd_same4`, `psimd_ramp4`, `psimd_get4`, `psimd_lane4`, `psimd_from_memory`, `psimd_to_memory` |
-| Arithmetic | `+`, `-`, `<<`, `psimd_mul`, `psimd_shr`, `psimd_scale` (times a constant, divided by 256), `psimd_scale2` (the same with two factors, for stereo), `psimd_times` (times a constant up to 256, as shifts and additions), `psimd_fraction` (times a constant up to 256, divided by 256, without leaving the register), `psimd_fraction_down` and `psimd_fraction_up` (its middle, for numbers that already have the bias), `psimd_avg`, `psimd_total` |
-| Limits | `psimd_add_sat` (adds and limits to 16 bits), `psimd_positive`, `psimd_limit`, `psimd_limit511`, `psimd_outside255`, `psimd_max`, `psimd_min`, `psimd_abs` |
-| Comparing and choosing | `psimd_ge`, `psimd_ne`, `psimd_mask`, `psimd_mask15`, `psimd_select` |
-| Rearranging | `psimd_transpose`, `psimd_transpose_rows` |
-| Bytes and pixels | `psimd_bytes_to_lanes`, `psimd_lanes_to_bytes`, `psimd_even_bytes`, `psimd_odd_bytes`, `psimd_join_bytes`, `psimd_scale_pixels`, `psimd_mix_pixels`, `psimd_join_rgb` |
-| Eight lanes of 8 bits | `psimd_add8`, `psimd_avg8`, `psimd_nonzero8`, `psimd_zero8`, `psimd_equal8`, `psimd_full8` (which bytes are 0, the same, 255) |
+| Arithmetic | `+`, `-`, `<<`, `psimd_mul`, `psimd_shr`, `psimd_scale` (times a constant, divided by 256), `psimd_scale2` (the same with two factors, for stereo), `psimd_times` (times a constant up to 256, as shifts and additions), `psimd_fraction` (times a constant up to 256, divided by 256, without leaving the register), `psimd_fraction_down` and `psimd_fraction_up` (its middle, for numbers that already have the bias), `psimd_avg` and `psimd_avg_up` (rounded down, up), `psimd_div255`, `psimd_total`, `psimd_add_pairs` (sums of neighbours), `psimd_add16` and `psimd_sub16` (any numbers, modulo 65536) |
+| Limits | `psimd_add_sat` and `psimd_sub_sat` (add, subtract and limit to 16 bits), `psimd_positive`, `psimd_limit`, `psimd_limit511`, `psimd_outside255`, `psimd_max`, `psimd_min`, `psimd_abs`, `psimd_max16` and `psimd_min16` (for any numbers) |
+| Comparing and choosing | `psimd_ge`, `psimd_ge16` (for any numbers), `psimd_ne`, `psimd_mask`, `psimd_mask15`, `psimd_movemask4` (four bits, one for each lane), `psimd_select` |
+| Rearranging | `psimd_transpose`, `psimd_transpose_rows`, `psimd_swap_pairs`, `psimd_swap_halves`, `psimd_reverse4`, `psimd_swap_bytes16` |
+| Bytes and pixels | `psimd_bytes_to_lanes`, `psimd_lanes_to_bytes`, `psimd_even_bytes`, `psimd_odd_bytes`, `psimd_join_bytes`, `psimd_scale_pixels`, `psimd_mix_pixels`, `psimd_join_rgb` (32-bit pixels), `psimd_store_rgb24` and `psimd_store_rgb24_any` (eight 24-bit pixels) |
+| Eight lanes of 8 bits: calculating | `psimd_add8`, `psimd_sub8` (modulo 256), `psimd_add_sat8`, `psimd_sub_sat8` (limited to 0..255), `psimd_add_sat8_signed`, `psimd_sub_sat8_signed` (limited to -128..127), `psimd_avg8`, `psimd_avg8_up`, `psimd_avg8_of4`, `psimd_avg8_3to1` (3a + b), `psimd_max8`, `psimd_min8`, `psimd_absdiff8`, `psimd_shl8`, `psimd_shr8`, `psimd_shr8_signed`, `psimd_total8` |
+| Eight lanes of 8 bits: asking | `psimd_ge8`, `psimd_ge8_signed`, `psimd_zero8`, `psimd_equal8`, `psimd_full8`, `psimd_nonzero8` (which bytes are larger, 0, the same, 255, not 0), and what to do with the answer: `psimd_mask8` (a mask for `psimd_select`), `psimd_movemask8` (eight bits), `psimd_count8` (how many), `psimd_first8` (which is the first) |
+| Full lanes of any width | `psimd_any_carry`, `psimd_any_ge`, `psimd_any_ge_signed`: the bit that has no room in the lane |
 | Two lanes of 32 bits | `psimd_pair`, `psimd_same2` |
-| Memory | `PSIMD_LOAD`, `PSIMD_STORE` (addresses that are multiples of 8), `PSIMD_LOAD32`, `PSIMD_STORE32`, `PSIMD_LOAD_ANY`, `PSIMD_STORE_ANY` (any address), `psimd_load_first_up` (any address, the first byte at the upper end on every machine), `PSIMD_WILL_WRITE` (`pref` for a line that will be written, GCC with `-march=mips4`), `psimd_will_write` (the same as a routine, for every compiler and for MIPS III) with `psimd_prefetch_helps` (1 on an R10000 or later, where calling it pays) |
+| Memory | `PSIMD_LOAD`, `PSIMD_STORE` (addresses that are multiples of 8), `PSIMD_LOAD32`, `PSIMD_STORE32`, `PSIMD_LOAD_ANY`, `PSIMD_STORE_ANY`, `PSIMD_LOAD32_ANY`, `PSIMD_STORE32_ANY` (any address), `psimd_load_first_up` (any address, the first byte at the upper end on every machine), `PSIMD_WILL_WRITE` (`pref` for a line that will be written, GCC with `-march=mips4`), `psimd_will_write` (the same as a routine, for every compiler and for MIPS III) with `psimd_prefetch_helps` (1 on an R10000 or later, where calling it pays) |
 | Constants | `psimd_constants` (the table of masks, through a pointer the compiler cannot see through), `PSIMD_VALUES` (its numbers, to put first in a table of your own) |
 
 ## Routines and examples
@@ -193,13 +195,35 @@ An O2 with an R5000 at 200 MHz and 1 MB of second-level cache, the same programs
 - GCC: `-march=mips3` or `-march=mips4`, `-mtune=r5000 -O2 -fno-schedule-insns -mno-shared`. MIPSpro 7.4.4m: `-n32 -O3 -OPT:Olimit=0:alias=any:wrap_around_unsafe=off`.
 - The R4400 has not been measured. `bench` runs on it; please measure before you rely on it there.
 
+**Single operations.** `bench` also times loops around one operation: they load, calculate and store. The numbers are ns per byte or `short`, again **ordinary loop / lanes**, on the same two machines. The ordinary loops are plain C with `?:` for the limits. The data are noise: half of the sums go over the limit, and every comparison is a coin toss. That is the worst case for an ordinary loop with jumps, so with a real picture its times can be shorter. The lanes, except `psimd_sub_sat`, take the same time for all data.
+
+| Loop around | R10000, GCC 16, MIPS III | R10000, MIPSpro, `-mips3` | R5000, GCC 16, MIPS III | R5000, MIPSpro, `-mips3` |
+|---|---:|---:|---:|---:|
+| `psimd_add_sat8`: light | 26.2 / **7.1** | 36.6 / **6.9** | 66.6 / **14.4** | 66.5 / **14.2** |
+| `psimd_sub_sat8`: shadow | 26.1 / **7.2** | 28.2 / **6.9** | 66.6 / **14.9** | 71.9 / **14.3** |
+| `psimd_add_sat8_signed` | 42.8 / **9.0** | 48.2 / **8.8** | 97.5 / **18.0** | 97.3 / **17.9** |
+| `psimd_avg8_up` | 26.4 / **3.9** | 28.5 / **3.9** | 56.6 / **9.1** | 61.0 / **9.0** |
+| `psimd_avg8_of4` | 33.8 / **9.9** | 37.7 / **10.1** | 84.5 / **21.0** | 101.3 / **23.1** |
+| `psimd_avg8_3to1` | 30.2 / **7.9** | 32.9 / **8.4** | 66.6 / **16.3** | 76.5 / **16.2** |
+| `psimd_max8` | 26.4 / **6.6** | 31.3 / **6.6** | 66.6 / **13.8** | 61.2 / **13.6** |
+| `psimd_absdiff8` | 24.8 / **7.5** | 26.5 / **7.7** | 66.6 / **15.7** | 71.2 / **14.8** |
+| `psimd_ge8` with `psimd_mask8` | 21.1 / **5.9** | 29.5 / **6.2** | 51.2 / **12.6** | 71.2 / **12.5** |
+| `psimd_shr8_signed` | 15.7 / **4.2** | 16.0 / **4.1** | 30.7 / **9.1** | 35.5 / **9.0** |
+| `psimd_sub_sat`, `short` | 36.6 / **12.0** | 40.9 / **14.1** | 76.4 / **26.4** | 82.0 / **28.5** |
+| `psimd_max16`, `short` | 62.8 / **13.6** | 43.4 / **13.0** | 73.7 / **27.5** | 64.2 / **27.3** |
+| `psimd_swap_bytes16`, `short` | 21.0 / **7.3** | 25.8 / **7.1** | 46.5 / **15.9** | 55.7 / **15.7** |
+| two pictures mixed by a third, `psimd_div255` | 118.8 / **26.1** | 116.0 / **32.6** | 179.5 / **42.9** | 199.3 / **43.4** |
+| 24-bit pixels, `psimd_store_rgb24`, ns per pixel | 33.2 / **22.5** | 34.2 / **23.6** | 81.6 / **36.2** | 91.7 / **41.5** |
+
+Eight bytes at a time gain more than four 16-bit lanes: a factor of 3.3 to 7.3 on the R10000 and 3.4 to 6.8 on the R5000. With GCC's `-march=mips4` the lanes take the same time, within 8 %. MIPSpro's `-mips4` makes them slower than `-mips3`: 10 to 19 % for the bytes on the R5000, and for `psimd_sub_sat` 26 % on the R10000 and 38 % on the R5000.
+
 [model/](model/) calculates such times without an SGI. It holds a simulator of the R10000 and one of the R5000, each with its caches and memory and checked against measurements on an O2, and a package that measures any other SGI.
 
 ## Rules
 
 The full list with the reasons is in [pseudo-simd.md](doc/pseudo-simd.md#rules). The ones that are broken most often:
 
-1. Every number has to fit into its lane (-32768..32767) at the moment the lanes are taken apart. Nothing warns, and only `psimd_add_sat` limits by itself.
+1. Every number has to fit into its lane (-32768..32767) at the moment the lanes are taken apart. Nothing warns, and only the functions with `_sat` in their names limit by themselves.
 2. Shift right, mask, compare, choose and store in separate form only. `forms` ends with what happens otherwise.
 3. Use `unsigned long long`, never `long`: `long` has 32 bits in N32.
 4. `PSIMD_LOAD` and `PSIMD_STORE` need addresses that are multiples of 8, or the program ends with SIGBUS. Use the `_ANY` forms, or a head loop, when the address can be anything.
@@ -208,16 +232,20 @@ The full list with the reasons is in [pseudo-simd.md](doc/pseudo-simd.md#rules).
 
 ## How it was tested
 
+Version 0.2:
+
 | Where | What | Result |
 |---|---|---|
 | PC, GCC 14 | `make check`: test with 200,000 rounds, the ten examples, all pictures of the document calculated again | no error |
 | PC | the test with 4,000,000 rounds | no error |
 | PC | the test with 60,000 rounds and the audio example with `-fsanitize=address,undefined` | no error |
-| O2, R10000, IRIX 6.5.22 | GCC 16.2, `-march=mips3` and `-march=mips4`: 200,000 rounds and all examples | no error; the examples print the same as on the PC |
-| the same O2 | MIPSpro 7.4.4m, `-mips3` and `-mips4`, each with and without `-INLINE:all`: 60,000 rounds and all examples | no error; the same output |
-| O2, R5000, IRIX 6.5.22 | the same six builds, with the same numbers of rounds; MIPSpro compiled there | no error; the same output |
-| both O2s | `psimd_prefetch_helps()` | 1 on the R10000, 0 on the R5000 |
+| O2, R10000, IRIX 6.5.22 | GCC 16.2, `-march=mips3` and `-march=mips4`: 200,000 rounds; all examples | no error |
+| the same O2 | MIPSpro 7.4.4m, `-mips3` and `-mips4` with `-INLINE:all`: 60,000 rounds | no error |
+| O2, R5000, IRIX 6.5.22 | the same four builds; 100,000 rounds with GCC; MIPSpro compiled there | no error |
+| compared with 0.1 | the complete routines and the ten examples, GCC 16.2: the machine code | the same instructions |
 
-One round tests every operation and every routine with new random numbers against plain C. The test finds mistakes: four errors put into the loops of `psimd_mix_audio` on purpose were each reported.
+Version 0.1 was also tested with MIPSpro without `-INLINE:all`, all examples with MIPSpro, and `psimd_prefetch_helps()`: 1 on the R10000, 0 on the R5000.
+
+One round tests every operation and every routine with new random numbers against plain C. `psimd_div255` is tried with every possible number. The test finds mistakes: 18 errors put into the new functions of 0.2 on purpose, one at a time, were each reported, and so were four in the loops of `psimd_mix_audio`.
 
 Not tested: O32, the 64 ABI, and a real R4400.

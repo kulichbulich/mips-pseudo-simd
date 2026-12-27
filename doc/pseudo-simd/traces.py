@@ -147,6 +147,34 @@ z = ~((x & L7) + L7 | x) & H1 & M; assert data(z) == [0x80 * (b == 0) for b in d
 y = 0x00417FFF80FFFEFF; f = (y & L7) + ONE8 & y & H1; assert data(f) == [0x80 * (b == 255) for b in data(y)]
 T["bytes"] = box([("x", h8(x), ""), ("((x & L7) + L7) | x", h8((x & L7) + L7 | x), "below 80 only where the byte is 0"), ("~that & H1", h8(z), "80 in each byte that is 0"), None,
     ("y", h8(y), ""), ("(y & L7) + ONE8", h8((y & L7) + ONE8), "80 where the lower seven bits are all set"), ("that & y & H1", h8(f), "80 in each byte that is 255")], 22, None)
+def D8(v): return sum((x & 0xFF) << 8 * (7 - i) for i, x in enumerate(v))
+def pick(v, w): return [p if q else 0 for p, q in zip(v, w)]
+pa, pb = [200, 16, 128, 255, 0, 100, 127, 60], [100, 32, 128, 1, 5, 200, 1, 60]; a, b = D8(pa), D8(pb); differ = (a ^ b) & H1
+s = (a & L7) + (b & L7); assert s <= M and data(s ^ differ) == [p + q & 255 for p, q in zip(pa, pb)]
+T["add8"] = box([("a", h8(a), lst(pa)), ("b", h8(b), lst(pb)), None, ("s = (a & L7) + (b & L7)", h8(s), "at most 7f + 7f = fe: nothing leaves a byte"),
+    ("(a ^ b) & H1", h8(differ), "the two upper bits added, without a carry"), ("s ^ that", h8(s ^ differ), lst(data(s ^ differ)))], 24, None)
+carry = (a ^ ((a ^ s) & (a ^ b))) & H1; assert data(carry) == [0x80 * (p + q > 255) for p, q in zip(pa, pb)]
+mask = (carry << 1) - (carry >> 7) & M; r = (s ^ differ) | mask; assert data(r) == [min(p + q, 255) for p, q in zip(pa, pb)]
+T["carry8"] = box([("s ^ ((a ^ b) & H1)", h8(s ^ differ), "the sum modulo 256, as above"), ("carry", h8(carry), "80 where the sum is above 255"),
+    ("(carry << 1) - (carry >> 7)", h8(mask), "100 - 1 = ff: a mask"), ("both joined with |", h8(r), lst(data(r)))], 28, None)
+t = (a | H1) - (b & L7); assert t >= 0; ge = (t ^ ((t ^ a) & (a ^ b))) & H1; assert data(ge) == [0x80 * (p >= q) for p, q in zip(pa, pb)]
+mask = (ge << 1) - (ge >> 7) & M; c = b ^ ((a ^ b) & mask); assert data(c) == [max(p, q) for p, q in zip(pa, pb)]
+T["compare8"] = box([("a", h8(a), lst(pa)), ("b", h8(b), lst(pb)), None, ("t = (a | H1) - (b & L7)", h8(t), "80 and more: a's lower bits >= b's"),
+    ("ge", h8(ge), "80 where a >= b"), ("m = (ge << 1) - (ge >> 7)", h8(mask), "ff where a >= b"), ("b ^ ((a ^ b) & m)", h8(c), "the larger: " + lst(data(c)))], 26, None)
+sg = lambda v: [x - 256 if x > 127 else x for x in v]
+assert data((t ^ ((t ^ b) & (a ^ b))) & H1) == [0x80 * (p >= q) for p, q in zip(sg(pa), sg(pb))]
+d = (t ^ ~((a ^ b) | L7)) & M; assert data(d) == [p - q & 255 for p, q in zip(pa, pb)] and data(d & mask) == [max(p - q, 0) for p, q in zip(pa, pb)]
+big = c - (c ^ a ^ b); assert data(big) == [abs(p - q) for p, q in zip(pa, pb)]
+f = D8([0, 0, 0, 128, 0, 0, 128, 0]); g1 = f | f >> 8; g2 = g1 | g1 >> 16; g3 = g2 | g2 >> 32; o = g3 >> 7; o2 = o + (o >> 8); o3 = o2 + (o2 >> 16); o4 = o3 + (o3 >> 32); assert 8 - (o4 & 15) == 3
+T["first8"] = box([("f", h8(f), "from a test: bytes 3 and 6 (from 0) passed it"), ("f |= f >> 8", h8(g1), "each flag also in the byte behind it"),
+    ("f |= f >> 16", h8(g2), "and in the next two"), ("f |= f >> 32", h8(g3), "the first flag and everything behind it"), None,
+    ("f >>= 7", h8(o), "ones, to be counted"), ("f += f >> 8", h8(o2), "pairs"), ("f += f >> 16", h8(o3), "groups of four"),
+    ("f += f >> 32", h8(o4), "the last byte is the sum: 5, and 8 - 5 = 3")], 13, None)
+q4 = [[200, 16, 128, 255, 0, 100, 127, 60], [100, 32, 128, 255, 5, 200, 1, 60], [101, 33, 127, 255, 0, 100, 0, 61], [102, 35, 128, 254, 0, 100, 0, 61]]
+L2, L6, TWO = 3 * ONE8, 0x3F * ONE8, 2 * ONE8; v = [D8(x) for x in q4]; up = sum(x >> 2 & L6 for x in v); lo = sum(x & L2 for x in v) + TWO; r = up + (lo >> 2 & L2)
+want = [(sum(x) + 2) >> 2 for x in zip(*q4)]; assert data(r) == want and max(data(up)) <= 252 and max(data(lo)) <= 14
+T["quarter"] = box([(n, h8(x), lst(p)) for n, x, p in zip("abcd", v, q4)] + [None, ("upper", h8(up), "the four (x >> 2) & 3f added: at most fc"),
+    ("lower", h8(lo), "the four x & 03 added, and 2: at most 0e"), ("upper + ((lower >> 2) & 03)", h8(r), lst(want))], 28, None)
 p4 = [60, 0, 90, 10]; x = sum(p << 8 * (3 - i) for i, p in enumerate(p4)); y = (x | x << 16) & EVEN; z = (y | y << 8) & LOW; assert lanes(z) == p4
 T["expand"] = box([("x", h8(x), "four bytes from memory: " + lst(p4)), ("x | (x << 16)", h8(x | x << 16), "a copy two bytes further up"), ("& EVEN", h8(y), "two bytes in each half"),
     ("x | (x << 8)", h8(y | y << 8), "a copy one byte further up"), ("& LOW", h8(z), "one byte in each lane: " + lst(p4))], 16)
@@ -166,6 +194,14 @@ rg = r | g << 8; t = (rg >> 16 ^ b) & EVEN; p, q = b ^ t, rg ^ t << 16
 assert nm(p) == "00 B3 G3 R3 00 B1 G1 R1".split() and nm(q) == "00 B2 G2 R2 00 B0 G0 R0".split()
 T["pixels"] = box([("r", nm(r), "red, 0..255 in each lane"), ("g", nm(g), "green"), ("b", nm(b), "blue"), None, ("r |= g << 8", nm(rg), "green moved into the empty bytes"), None,
     ("p", nm(p), "pixels 3 and 1"), ("q", nm(q), "pixels 2 and 0")], 13)
+def four(base, ch, first):                                # the colour of the pixels first, first + 2, ...
+    return total([name.setdefault(base + i, f"{ch}{i}") and base + i for i in range(first, 8, 2)])
+a, b, c = four(16, "R", 0) << 8 | four(32, "G", 0), four(48, "B", 0) << 8 | four(16, "R", 1), four(32, "G", 1) << 8 | four(48, "B", 1)
+p, q, r = a & ODD | b >> 16 & EVEN, c & ODD | a & EVEN, b << 16 & ODD | c & EVEN; v = [nm(x) for x in (p, q, r)]
+assert v[0][:4] + v[1][:4] + v[2][:4] + v[0][4:] + v[1][4:] + v[2][4:] == [f"{ch}{i}" for i in range(8) for ch in "RGB"]
+T["rgb24"] = box([("a = re << 8 | ge", nm(a), "red and green of the pixels 0, 2, 4, 6"), ("b = be << 8 | ro", nm(b), "their blue, and red of 1, 3, 5, 7"),
+    ("c = go << 8 | bo", nm(c), "green and blue of 1, 3, 5, 7"), None, ("p", v[0], "the first and the fourth word of the picture"),
+    ("q", v[1], "the second and the fifth"), ("r", v[2], "the third and the sixth")], 17, None)
 
 # ---- other widths ----
 z, dz = 0x00401234, 0x00019000; zs = [z + i * dz for i in range(4)]; a, b = zs[0] << 32 | zs[2], zs[1] << 32 | zs[3]; r = a & ODD | b >> 16 & EVEN

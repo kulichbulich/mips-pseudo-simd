@@ -5,7 +5,7 @@
 #define PSIMD_VERSION_H
 
 #define PSIMD_VERSION_MAJOR 0
-#define PSIMD_VERSION_MINOR 1
-#define PSIMD_VERSION "0.1"
+#define PSIMD_VERSION_MINOR 2
+#define PSIMD_VERSION "0.2"
 
 #endif
